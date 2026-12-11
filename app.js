@@ -261,11 +261,20 @@ function route() {
     else if (h[0] === 'insigne') { view = {}; nav('insigne'); accent('#ffd84c'); renderBadges(); }
     else if (h[0] === 'blind') { view = {}; nav('blind'); accent('#7ee08a'); G ? bRound() : renderBlind(); }
     else { nav('home'); accent(HOMEC); view = {}; renderHome(); }
+    setTitle(h);
     countUp();
   };
   if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(go); else go();
 }
 window.addEventListener('hashchange', route);
+function setTitle(h) {
+  const T = 'Lada cu discografii', P = { stats: 'Statistici', top: 'Top', vs: 'Comparații', insigne: 'Insigne', blind: 'Blind test' };
+  let t = T + ': discografii rap complete, bifate album cu album';
+  if (h[0] === 'a' && A[h[1]]) t = `${A[h[1]].name}: discografie completă | ${T}`;
+  else if (h[0] === 'al') { const it = ITEM[decodeURIComponent(h[1] || '')]; if (it) t = `${it.t} – ${A[it.a].name} | ${T}`; }
+  else if (P[h[0]]) t = `${P[h[0]]} | ${T}`;
+  document.title = t;
+}
 
 /* ---------- carduri ---------- */
 function card(it, opts = {}, i) {

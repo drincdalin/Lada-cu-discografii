@@ -856,3 +856,6 @@ body[data-page=home] .kpis{margin-bottom:0}
 .syl .sy{position:static;box-shadow:none}
 :root[data-theme=light] .amsg.err{color:#a3182b}:root[data-theme=light] .amsg.ok{color:#1d6b2a}
 .aform .obi{padding:0 14px}
+
+/* bloc static pentru SEO, inlocuit de aplicatie la pornire */
+.seo-home{max-width:900px;margin:60px auto;padding:0 20px;color:var(--mut)}.seo-home h1{font:clamp(44px,7vw,80px)/.95 var(--disp);text-transform:uppercase;color:var(--tx);margin:0 0 14px}.seo-home h2{font:24px var(--disp);text-transform:uppercase;color:var(--tx)}.seo-home ul{columns:3 200px;padding-left:18px}.seo-home a:hover{color:var(--ac)}
