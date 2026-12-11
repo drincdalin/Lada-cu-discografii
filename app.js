@@ -371,6 +371,7 @@ function renderHome() {
     <div class="kpi"><b>${Math.round(g.leftMin / 60)} h</b><span>îți mai rămân de ascultat</span></div>
   </div>
   ${pickSection()}
+  <div id="homefr"></div>
   <h2 class="sec">Cele mai noi lansări <small>din toți cei ${L.artists.length} artiști</small></h2><div class="strip">${newest.map(it => card(it, { who: 1, meta: it.d ? fmtDate(it.d) : String(it.y) })).join('')}</div>
   ${recent.length ? `<h2 class="sec">Ultimele ascultate</h2><div class="strip">${recent.map(it => card(it, { who: 1 })).join('')}</div>` : ''}
   <h2 class="sec">Artiștii <small>apasă pe unul ca să intri în discografie</small></h2>
@@ -381,7 +382,7 @@ function renderHome() {
       <div class="ci"><h3${a.name.length > 15 ? ' class="long"' : a.name.length > 11 ? ' class="mid"' : ''}>${esc(a.name)}</h3><div class="bar"><i style="width:${s.p ? s.pd / s.p * 100 : 0}%"></i></div>
       <div class="cm"><span>${s.pd}/${s.p} proiecte</span><span>${s.avg != null ? 'scor mediu ' + Math.round(s.avg * 100) + '%' : 'fără scoruri'}</span></div></div></a>`;
   }).join('')}</div>`;
-  bindPick(app);
+  bindPick(app); homeFriends();
   if (pickPending) { pickPending = false; setTimeout(() => { const el = $('#alege'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); }
 }
 
@@ -775,6 +776,7 @@ function renderAlbum(id, keep) {
           ${it.av === 'sc' ? `<a class="btn" href="${esc(scLink(it))}" target="_blank" rel="noopener">${ic.ext} SoundCloud</a>` : ''}
           <a class="btn ghost" href="#" data-act="fb" data-id="${esc(it.id)}" title="Raportează o problemă la albumul ăsta">⚑ Raportează</a></div>
         <div class="bigscore" id="bs"></div>
+        <div class="alfr" id="alfr"></div>
       </div>
     </div>
     <div class="alp-body">
@@ -829,6 +831,7 @@ function renderAlbum(id, keep) {
   });
   markPlaying();
   loadAnim(it);
+  albumFriends(id);
   coverColor(it, col => { if (!col || dlgId !== id) return; const el = $('#alp'); if (el) { el.style.setProperty('--c', col); accent(col); } });
 }
 
@@ -1434,7 +1437,8 @@ async function renderProfile(uname) {
       const bl = badgeList(), got = bl.filter(b => (O.unl || {})[b.id] || b.cur >= b.max);
       const recent = uq(Object.keys(O.checks).map(id => ITEM[id]).filter(it => it && it.kind === 'p' && (O.checks[CK(it.id)] || {}).done)).sort((x, y) => (O.checks[CK(y.id)].ts || 0) - (O.checks[CK(x.id)].ts || 0)).slice(0, 12);
       const tiers = showT ? TIERS.map(([t, c]) => [t, c, uq(Object.keys(O.tiers).filter(id => O.tiers[id] === t).map(id => ITEM[id]).filter(Boolean))]) : null;
-      return { g, arts, bl, got, recent, tiers };
+      const notes = uq(Object.keys(O.checks).filter(id => O.checks[id].note && ITEM[id]).map(id => ITEM[id])).map(it => [it, O.checks[CK(it.id)]]).sort((x, y) => (y[1].ts || 0) - (x[1].ts || 0)).slice(0, 6);
+      return { g, arts, bl, got, recent, tiers, notes };
     });
     const g = R.g;
     body += `<div class="kpis pk4">
@@ -1445,6 +1449,7 @@ async function renderProfile(uname) {
     if (R.recent.length) body += `<h2 class="sec">Ascultate recent</h2><div class="prec">${R.recent.map(it => `<a class="prc" href="#/al/${esc(it.id)}" style="--c:${A[it.a].color}"><span class="cv">${cover(it, 200)}</span><b>${esc(it.t)}</b><span>${esc(A[it.a].name)}</span></a>`).join('')}</div>`;
     if (R.tiers) body += `<h2 class="sec">Tier list</h2>${R.tiers.some(x => x[2].length) ? `<div class="ptiers">${R.tiers.map(([t, c, L2]) => `<div class="ptr" style="--tc:${c}"><b>${t}</b><div>${L2.map(it => `<a href="#/al/${esc(it.id)}" title="${esc(it.t)} · ${esc(A[it.a].name)}">${cover(it, 120)}</a>`).join('') || '<em>—</em>'}</div></div>`).join('')}</div>` : '<p class="d">Încă nimic în tier list.</p>'}`;
     else body += lockCard('Tier list-ul și scorurile', P, can.tiers, true);
+    if (R.notes.length) body += `<h2 class="sec">Note</h2><div class="pnotes">${R.notes.map(([it, c]) => `<a class="pnote" href="#/al/${esc(it.id)}" style="--c:${A[it.a].color}"><span class="cv">${cover(it, 120)}</span><span><b>${esc(it.t)}</b><small>${esc(A[it.a].name)}</small><q>${esc(c.note)}</q></span></a>`).join('')}</div>`;
     if (R.arts.length) body += `<h2 class="sec">Progres pe artiști</h2><div class="parts">${R.arts.map(([a, s]) => `<a class="par" href="#/a/${a.key}" style="--c:${a.color}"><b>${esc(a.name)}</b><span class="bar"><i style="width:${s.p ? s.pd / s.p * 100 : 0}%"></i></span><em>${s.pd}/${s.p}</em></a>`).join('')}</div>`;
     if (R.got.length) body += `<h2 class="sec">Insigne <small>${R.got.length} deblocate</small></h2><div class="pbdg">${R.got.map(b => `<span title="${esc(b.t)}: ${esc(b.d)}" style="--c:${b.c || 'var(--ac)'}"><i>${b.ic}</i>${esc(b.t)}</span>`).join('')}</div>`;
     if (!g.pd && !g.sd && !g.fd) body += `<div class="pempty"><b>Lada e goală deocamdată</b><p>${mine ? 'Bifează primele albume și apar aici.' : esc(P.name) + ' n-a bifat încă nimic.'}</p></div>`;
@@ -1532,9 +1537,12 @@ async function renderFriends() {
     const inn = FR.filter(f => f.rel === 'in'), fr = FR.filter(f => f.rel === 'friends'), out = FR.filter(f => f.rel === 'out');
     const q = $('#frq') ? $('#frq').value : '';
     app.innerHTML = head + `<p class="pgd">Prietenii îți văd ce ai pus pe „Prieteni” în setări, iar tu pe al lor. Cererile se acceptă de ambele părți.</p>
+      ${inn.length ? `<h2 class="sec">Cereri primite <small>${inn.length}</small></h2><div class="frl">${inn.map(f => frRow(f)).join('')}</div>` : ''}
+      <div class="fgrid"><div><h2 class="sec">Activitate</h2><div class="feed" id="fdx">${FEED ? feedHtml() : '<p class="d">Se încarcă…</p>'}</div></div>
+      <div><h2 class="sec">Clasament</h2><div id="lbx">${FEED ? lbHtml() : '<p class="d">Se încarcă…</p>'}</div></div></div>
+      <h2 class="sec">Găsește prieteni</h2>
       <div class="frsr"><input id="frq" placeholder="Caută după username sau nume…" autocomplete="off" value="${esc(q)}"><div id="frres"></div></div>
       <div class="frshare"><span>Link-ul tău: <b>${esc(profLink(PROF.username).replace(/^https?:\/\//, ''))}</b></span><button class="btn sm" data-fa="copy">Copiază</button></div>
-      ${inn.length ? `<h2 class="sec">Cereri primite <small>${inn.length}</small></h2><div class="frl">${inn.map(f => frRow(f)).join('')}</div>` : ''}
       <h2 class="sec">Prietenii tăi <small>${fr.length}</small></h2>
       ${fr.length ? `<div class="frl grid2">${fr.map(f => frRow(f)).join('')}</div>` : '<p class="d">Încă n-ai prieteni pe Lada. Caută-i mai sus sau trimite-le link-ul tău.</p>'}
       ${out.length ? `<h2 class="sec">Cereri trimise <small>${out.length}</small></h2><div class="frl">${out.map(f => frRow(f)).join('')}</div>` : ''}</section>`;
@@ -1559,7 +1567,93 @@ async function renderFriends() {
     await frAct(b.dataset.fa, b.dataset.fid, b.dataset.fu);
     if (location.hash === '#/prieteni') { const y = scrollY; draw(); scrollTo(0, y); }
   };
-  await loadFriends(); if (location.hash === '#/prieteni') draw();
+  bindLb(app);
+  await Promise.all([loadFriends(), loadFeed(true)]); if (location.hash === '#/prieteni') { const y = scrollY; draw(); scrollTo(0, y); }
+}
+function feedHtml() {
+  const ev = feedEvents(30);
+  if (ev.length) return ev.map(evHtml).join('');
+  return FR.some(f => f.rel === 'friends') ? '<p class="d">Prietenii tăi n-au bifat nimic de curând (sau își țin activitatea privată).</p>' : '<p class="d">Aici apare ce ascultă prietenii tăi. Adaugă câțiva mai jos.</p>';
+}
+
+/* ---------- feed și clasament (faza 3–4) ---------- */
+let FEED = null, feedT = 0, lbPer = 'month', lbMet = 'p';
+async function loadFeed(force) {
+  if (!SB || !USER || !PROF) { FEED = null; return null; }
+  if (!force && FEED && Date.now() - feedT < 120000) return FEED;
+  try { const { data, error } = await SB.rpc('friends_feed'); if (error) throw error; FEED = data || []; feedT = Date.now(); } catch (e) { console.warn('feed', e); FEED = FEED || []; }
+  return FEED;
+}
+function myFeedRow() { // eu, din datele locale (mereu la zi)
+  const ch = {}; for (const k in S.checks) { const c = S.checks[k]; if (c.done) ch[k] = { ts: c.ts, d: c.date, k: c.kept, t: c.total }; }
+  return { id: USER.id, username: PROF.username, name: PROF.display_name, avatar: PROF.avatar_url, me: true, prog: true, act: true, sc: true, checks: ch, tiers: S.tiers };
+}
+function feedPeople() { if (!FEED) return []; return [myFeedRow(), ...FEED.filter(p => !p.me)]; }
+const fmtAgo = ts => { const s = (Date.now() - ts) / 1000; if (s < 60) return 'acum'; if (s < 3600) return `acum ${Math.floor(s / 60)} min`; if (s < 86400) return `acum ${Math.floor(s / 3600)} h`; const d = Math.floor(s / 86400); return d === 1 ? 'ieri' : d < 7 ? `acum ${d} zile` : fmtDate(new Date(ts).toISOString().slice(0, 10)); };
+function feedEvents(limit = 40, withMe = false) {
+  const ev = [];
+  feedPeople().forEach(p => {
+    if (!p.act || (p.me && !withMe)) return;
+    const seen = new Set();
+    for (const id in p.checks) {
+      const it = ITEM[id], c = p.checks[id]; if (!it || it.kind !== 'p' || !c.ts) continue;
+      const k = CK(id); if (seen.has(k)) continue; seen.add(k);
+      ev.push({ p, it: ITEM[k] || it, c, tier: p.tiers ? p.tiers[k] : null, ts: c.ts });
+    }
+  });
+  return ev.sort((x, y) => y.ts - x.ts).slice(0, limit);
+}
+function evHtml(e) {
+  const sc = e.c.k != null && (e.c.t || e.it.n) ? `${e.c.k}/${e.c.t || e.it.n} piese · ${Math.round(e.c.k / (e.c.t || e.it.n) * 100)}%` : '';
+  const tc = e.tier ? (TIERS.find(t => t[0] === e.tier) || [])[1] : null;
+  return `<div class="fev" style="--c:${A[e.it.a].color}">
+    <a class="fev-av" href="#/u/${esc(e.p.username)}">${avHtml(e.p.name, e.p.avatar)}</a>
+    <div class="fev-t"><p><a href="#/u/${esc(e.p.username)}"><b>${esc(e.p.me ? 'Tu' : e.p.name)}</b></a> ${e.p.me ? 'ai' : 'a'} ascultat <a href="#/al/${esc(e.it.id)}"><b>${esc(e.it.t)}</b></a> <span class="fa">· ${esc(A[e.it.a].name)}</span></p>
+      <small>${fmtAgo(e.ts)}${sc ? ' · ' + sc : ''}</small></div>
+    ${tc ? `<span class="ftier" style="--tc:${tc}">${e.tier}</span>` : ''}
+    <a class="fev-cv" href="#/al/${esc(e.it.id)}">${cover(e.it, 160)}</a></div>`;
+}
+function lbRows() {
+  const now = new Date(), mk = now.toISOString().slice(0, 7), m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  return feedPeople().filter(p => p.prog).map(p => {
+    const seen = new Set(); let n = 0, min = 0;
+    for (const id in p.checks) {
+      const it = ITEM[id], c = p.checks[id]; if (!it || it.kind !== 'p') continue;
+      const k = CK(id); if (seen.has(k)) continue; seen.add(k);
+      if (lbPer === 'month' && !((c.d && String(c.d).slice(0, 7) === mk) || (!c.d && (c.ts || 0) >= m0))) continue;
+      n++; min += it.min || 0;
+    }
+    return { p, v: lbMet === 'p' ? n : Math.round(min / 6) / 10, n, min };
+  }).sort((x, y) => y.v - x.v || y.n - x.n);
+}
+function lbHtml() {
+  const R = lbRows(), mx = Math.max(1, ...R.map(r => r.v));
+  return `<div class="lbh"><div class="seg" data-lbp>${[['month', 'Luna asta'], ['all', 'Total']].map(([v, l]) => `<button data-v="${v}" class="${lbPer === v ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="seg" data-lbm>${[['p', 'Proiecte'], ['h', 'Ore']].map(([v, l]) => `<button data-v="${v}" class="${lbMet === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+    ${R.length > 1 ? `<div class="lb">${R.map((r, i) => `<a class="lbr ${r.p.me ? 'mine' : ''}" href="#/u/${esc(r.p.username)}"><span class="lbn">${['🥇', '🥈', '🥉'][i] || i + 1}</span>${avHtml(r.p.name, r.p.avatar)}<b>${esc(r.p.me ? 'Tu' : r.p.name)}</b><span class="bar"><i style="width:${r.v / mx * 100}%"></i></span><em>${lbMet === 'p' ? r.v : r.v + ' h'}</em></a>`).join('')}</div>`
+    : '<p class="d">Clasamentul apare când ai prieteni care își arată progresul.</p>'}`;
+}
+function bindLb(root) {
+  if (root.dataset.lb) return; root.dataset.lb = 1;
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-lbp] button,[data-lbm] button'); if (!b) return;
+    if (b.closest('[data-lbp]')) lbPer = b.dataset.v; else lbMet = b.dataset.v;
+    const box = $('#lbx', root); if (box) box.innerHTML = lbHtml();
+  });
+}
+async function homeFriends() { // secțiunea „Ce ascultă prietenii” de pe Acasă
+  const box = $('#homefr'); if (!box || !USER || !PROF) return;
+  await loadFeed(); if (!$('#homefr')) return;
+  const ev = feedEvents(6);
+  if (!ev.length) { box.innerHTML = ''; return; }
+  box.innerHTML = `<h2 class="sec">Ce ascultă prietenii <a class="more" href="#/prieteni">tot feed-ul →</a></h2><div class="feed hf">${ev.map(evHtml).join('')}</div>`;
+}
+async function albumFriends(id) {
+  const box = $('#alfr'); if (!box || !USER || !PROF) return;
+  await loadFeed(); if (!$('#alfr') || dlgId !== id) return;
+  const k = CK(id), who = feedPeople().filter(p => !p.me && p.checks && Object.keys(p.checks).some(x => CK(x) === k));
+  if (!who.length) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="alfr-in"><span class="avs">${who.slice(0, 5).map(p => `<a href="#/u/${esc(p.username)}" title="${esc(p.name)}">${avHtml(p.name, p.avatar)}</a>`).join('')}</span><span>${who.length === 1 ? `<b>${esc(who[0].name)}</b> l-a ascultat` : `<b>${esc(who[0].name)}</b> și încă ${who.length - 1} ${who.length - 1 === 1 ? 'prieten' : 'prieteni'} l-au ascultat`}</span></div>`;
 }
 
 /* ---------- temă ---------- */
@@ -2006,7 +2100,7 @@ async function onUser(u, ev) {
   const was = USER && USER.id;
   USER = u || null;
   AUTHK = true;
-  if (!USER) { PROF = null; ADMIN = false; FR = []; frBadge(); S = fresh(); snap(); nav(''); refresh(); if (location.hash.startsWith('#/u/')) return; return onboarding(); }
+  if (!USER) { PROF = null; ADMIN = false; FR = []; FEED = null; frBadge(); S = fresh(); snap(); nav(''); refresh(); if (location.hash.startsWith('#/u/')) return; return onboarding(); }
   if (was !== USER.id) {
     loadState(); if ($('.onb', layer)) { layer.innerHTML = ''; document.body.style.overflow = ''; }
     await loadProfile(); route(); loadFriends(); await pull(true); checkBadges();
