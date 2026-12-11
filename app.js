@@ -20,6 +20,11 @@ L.artists.forEach(a => {
     a[k].forEach(it => { it.kind = kind; it.a = a.key; ITEM[it.id] = it; }));
 });
 let ALL = Object.values(ITEM);
+// colaborări: același album/piesă la mai mulți artiști are un singur progres (id-ul canonic)
+const ALIAS = {};
+ALL.forEach(it => { if (it.g && ITEM[it.g]) ALIAS[it.id] = it.g; });
+const CK = id => ALIAS[id] || id;
+const uq = arr => { const seen = new Set(); return arr.filter(p => { const k = CK(p.id); if (seen.has(k)) return false; seen.add(k); return true; }); };
 
 /* ---------- cont + sincronizare (Supabase) ---------- */
 // curățenie: profilele locale vechi nu mai există
@@ -32,14 +37,22 @@ const ckey = () => 'lada-acc:' + (USER ? USER.id : 'x');
 const fresh = () => ({ v: 3, checks: {}, tiers: {}, tt: {}, del: {}, blind: {}, meta: {}, unl: {}, resetAt: 0 });
 let S = fresh();
 let SNAP = { c: {}, t: {} };
-function norm(x) { const o = Object.assign(fresh(), x || {}); ['checks', 'tiers', 'tt', 'del', 'blind', 'meta', 'unl'].forEach(k => { if (!o[k] || typeof o[k] !== 'object') o[k] = {}; }); return o; }
+function norm(x) {
+  const o = Object.assign(fresh(), x || {}); ['checks', 'tiers', 'tt', 'del', 'blind', 'meta', 'unl'].forEach(k => { if (!o[k] || typeof o[k] !== 'object') o[k] = {}; });
+  // mută progresul salvat pe id-ul vechi al unei colaborări pe id-ul comun (păstrează varianta mai nouă)
+  for (const id in o.checks) { const k = CK(id); if (k === id) continue; const a = o.checks[id], b = o.checks[k]; if (!b || (a.ts || 0) > (b.ts || 0)) o.checks[k] = a; delete o.checks[id]; }
+  for (const id in o.tiers) { const k = CK(id); if (k === id) continue; if (!o.tiers[k] || (o.tt[id] || 0) > (o.tt[k] || 0)) { o.tiers[k] = o.tiers[id]; if (o.tt[id]) o.tt[k] = o.tt[id]; } delete o.tiers[id]; }
+  for (const id in o.tt) if (CK(id) !== id) { o.tt[CK(id)] = Math.max(o.tt[CK(id)] || 0, o.tt[id]); delete o.tt[id]; }
+  for (const id in o.del) if (CK(id) !== id) { if (!o.checks[CK(id)]) o.del[CK(id)] = Math.max(o.del[CK(id)] || 0, o.del[id]); delete o.del[id]; }
+  return o;
+}
 function snap() { SNAP = { c: Object.fromEntries(Object.entries(S.checks).map(([k, v]) => [k, v.ts || 0])), t: { ...S.tiers } }; }
 function stamp() { // marchează ștergeri și schimbări de tier, ca să se poată uni corect între dispozitive
   const now = Date.now();
-  for (const id in SNAP.c) if (!S.checks[id]) S.del[id] = now;
-  for (const id in S.checks) if (S.del[id] && (S.checks[id].ts || 0) >= S.del[id]) delete S.del[id];
+  for (const id in SNAP.c) if (!S.checks[CK(id)]) S.del[CK(id)] = now;
+  for (const id in S.checks) if (S.del[CK(id)] && (S.checks[CK(id)].ts || 0) >= S.del[CK(id)]) delete S.del[CK(id)];
   const ids = new Set([...Object.keys(SNAP.t), ...Object.keys(S.tiers)]);
-  ids.forEach(id => { if (SNAP.t[id] !== S.tiers[id]) S.tt[id] = now; });
+  ids.forEach(id => { if (SNAP.t[id] !== S.tiers[CK(id)]) S.tt[CK(id)] = now; });
   snap();
 }
 function merge(A1, B1) {
@@ -123,19 +136,19 @@ function applyEnrich() {
       const r = EN[it.id];
       if (r && r.ok) { Object.assign(it, r.d); it.unc = false; it.av = 'am'; }
       // nu e pe Spotify RO: îl ascund, dar nu dacă e deja bifat în profilul tău
-      if (it.nosp && !S.checks[it.id]) { delete ITEM[it.id]; return false; }
+      if (it.nosp && !S.checks[CK(it.id)]) { delete ITEM[it.id]; return false; }
       return true;
     });
   }));
   ALL = Object.values(ITEM);
 }
 applyEnrich();
-const st = id => S.checks[id] || {};
+const st = id => S.checks[CK(id)] || {};
 const done = id => !!st(id).done;
 function setCheck(id, patch) {
   const cur = { ...st(id), ...patch, ts: Date.now() };
-  if (!cur.done && cur.kept == null && !cur.note && !(cur.hearts || []).length) delete S.checks[id];
-  else S.checks[id] = cur;
+  if (!cur.done && cur.kept == null && !cur.note && !(cur.hearts || []).length) delete S.checks[CK(id)];
+  else S.checks[CK(id)] = cur;
   save();
 }
 const pct = it => { const c = st(it.id); const tot = c.total || it.n; return c.done && c.kept != null && tot ? c.kept / tot : null; };
@@ -200,21 +213,22 @@ const ic = {
 };
 
 /* ---------- calcule ---------- */
-function aStats(a) {
-  const P = a.projects, pd = P.filter(p => done(p.id));
+function aStats(a, solo) {
+  const own = L2 => solo ? L2.filter(x => CK(x.id) === x.id) : L2;
+  const P = own(a.projects), pd = P.filter(p => done(p.id));
   const sc = pd.map(pct).filter(x => x != null);
   const kept = pd.reduce((s, p) => s + (st(p.id).kept || 0), 0), tot = pd.reduce((s, p) => s + ((st(p.id).kept != null && (st(p.id).total || p.n)) || 0), 0);
   const left = P.filter(p => !done(p.id));
   return {
-    p: P.length, pd: pd.length, s: a.singles.length, sd: a.singles.filter(x => done(x.id)).length,
-    f: a.features.length, fd: a.features.filter(x => done(x.id)).length,
+    p: P.length, pd: pd.length, s: own(a.singles).length, sd: own(a.singles).filter(x => done(x.id)).length,
+    f: own(a.features).length, fd: own(a.features).filter(x => done(x.id)).length,
     avg: sc.length ? sc.reduce((x, y) => x + y, 0) / sc.length : null, kept, tot,
     min: pd.reduce((s, p) => s + (p.min || 0), 0), leftMin: left.reduce((s, p) => s + (p.min || 0), 0),
   };
 }
 function gStats() {
   const r = { p: 0, pd: 0, s: 0, sd: 0, f: 0, fd: 0, min: 0, leftMin: 0, kept: 0, tot: 0 };
-  L.artists.forEach(a => { const s = aStats(a); for (const k in r) r[k] += s[k]; });
+  L.artists.forEach(a => { const s = aStats(a, true); for (const k in r) r[k] += s[k]; });
   return r;
 }
 
@@ -333,7 +347,7 @@ function renderHome() {
   const g = gStats();
   const share = g.p ? g.pd / g.p : 0;
   const dk = p => p.d || (p.y + '-01-01');
-  const newest = L.artists.flatMap(a => a.projects).filter(p => p.y && !p.nosp).sort((x, y) => dk(y).localeCompare(dk(x))).slice(0, 16);
+  const newest = uq(L.artists.flatMap(a => a.projects)).filter(p => p.y && !p.nosp).sort((x, y) => dk(y).localeCompare(dk(x))).slice(0, 16);
   const recent = Object.entries(S.checks).filter(([id, c]) => c.done && ITEM[id] && ITEM[id].kind === 'p').sort((x, y) => (y[1].ts || 0) - (x[1].ts || 0) || (y[1].date || '').localeCompare(x[1].date || '')).slice(0, 14).map(([id]) => ITEM[id]);
   app.innerHTML = `
   <section class="hero">
@@ -473,7 +487,7 @@ function quickTick(id, el) {
   if (v && el) { const r = el.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2, A[it.a].color); }
   const host = el && el.closest('.card,.row');
   if (host) { host.classList.toggle('done', v); host.classList.add('pop'); setTimeout(() => host.classList.remove('pop'), 600); }
-  if (it.kind === 'p' && !v) { delete S.tiers[id]; save(); toast('Debifat'); refresh(); }
+  if (it.kind === 'p' && !v) { delete S.tiers[CK(id)]; save(); toast('Debifat'); refresh(); }
 }
 
 /* ---------- player ---------- */
@@ -525,7 +539,7 @@ function openPick() {
   pickPending = true; location.hash = '#/';
 }
 function pickSection() {
-  const left = L.artists.filter(a => pickSet.arts.has(a.key)).flatMap(a => a.projects).filter(p => !done(p.id) && p.min && p.av !== 'uk').length;
+  const left = uq(L.artists.filter(a => pickSet.arts.has(a.key)).flatMap(a => a.projects)).filter(p => !done(p.id) && p.min && p.av !== 'uk').length;
   return `<section class="pk" id="alege">
     <div class="pk-l"><div class="pk-deck"><div class="disc" id="pD"><div class="lbl"></div></div><div class="arm"></div></div></div>
     <div class="pk-r">
@@ -544,7 +558,7 @@ function pickSection() {
 }
 function bindPick(o) {
   const sec = $('#alege', o); if (!sec) return;
-  const upd = () => { const n = L.artists.filter(a => pickSet.arts.has(a.key)).flatMap(a => a.projects).filter(p => !done(p.id) && p.min && p.av !== 'uk').length; $('#pLeft', sec).textContent = n + ' proiecte nebifate'; $$('[data-pa]', sec).forEach(b => b.classList.toggle('on', pickSet.arts.has(b.dataset.pa))); };
+  const upd = () => { const n = uq(L.artists.filter(a => pickSet.arts.has(a.key)).flatMap(a => a.projects)).filter(p => !done(p.id) && p.min && p.av !== 'uk').length; $('#pLeft', sec).textContent = n + ' proiecte nebifate'; $$('[data-pa]', sec).forEach(b => b.classList.toggle('on', pickSet.arts.has(b.dataset.pa))); };
   const setM = m => { pickSet.mins = m; $('#pM', sec).textContent = m; $('#pR', sec).value = m; $$('[data-pm]', sec).forEach(b => b.classList.toggle('on', +b.dataset.pm === m)); };
   $('#pR', sec).oninput = e => setM(+e.target.value);
   $$('[data-pm]', sec).forEach(b => b.onclick = () => setM(+b.dataset.pm));
@@ -555,7 +569,7 @@ function bindPick(o) {
 }
 function choose() {
   const m = pickSet.mins;
-  const pool = L.artists.filter(a => pickSet.arts.has(a.key)).flatMap(a => a.projects).filter(p => !done(p.id) && p.min && p.av !== 'uk');
+  const pool = uq(L.artists.filter(a => pickSet.arts.has(a.key)).flatMap(a => a.projects)).filter(p => !done(p.id) && p.min && p.av !== 'uk');
   const fresh = pool.filter(p => !pickSet.seen.has(p.id));
   const P = fresh.length ? fresh : (pickSet.seen.clear(), pool);
   const lo = m - Math.max(6, m * .15), hi = m + Math.max(4, m * .08);
@@ -624,7 +638,7 @@ function bars(rows, c) {
 }
 function renderStats() {
   const g = gStats();
-  const projDone = L.artists.flatMap(a => a.projects.filter(p => done(p.id)));
+  const projDone = uq(L.artists.flatMap(a => a.projects.filter(p => done(p.id))));
   // lună de lună (ultimele 12 luni)
   const now = new Date(); const months = [];
   for (let i = 11; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({ k: d.toISOString().slice(0, 7), l: MONTHS[d.getMonth()], y: d.getFullYear() }); }
@@ -644,7 +658,7 @@ function renderStats() {
   // top & fun facts
   const ranked = projDone.filter(p => pct(p) != null).sort((x, y) => pct(y) - pct(x) || (st(y.id).total || y.n) - (st(x.id).total || x.n));
   const longest = projDone.filter(p => p.min).sort((x, y) => y.min - x.min)[0];
-  const shortTodo = L.artists.flatMap(a => a.projects).filter(p => !done(p.id) && p.min).sort((x, y) => x.min - y.min)[0];
+  const shortTodo = uq(L.artists.flatMap(a => a.projects)).filter(p => !done(p.id) && p.min).sort((x, y) => x.min - y.min)[0];
   const typeCnt = {}; projDone.forEach(p => typeCnt[p.ty] = (typeCnt[p.ty] || 0) + 1);
   app.innerHTML = `<section style="padding:40px 0 10px"><h1 style="font:clamp(52px,8vw,96px)/.9 var(--disp);text-transform:uppercase;margin:0">Statistici</h1><p style="color:var(--mut);margin:10px 0 24px">Calculate din bifele și scorurile tale. Minutele vin din duratele oficiale ale pieselor.</p></section>
   <div class="kpis">
@@ -672,19 +686,19 @@ function renderStats() {
 let topMode = 'rank', selTok = null, rankSort = 'pct';
 function renderTop(mode) {
   topMode = mode;
-  const projDone = L.artists.flatMap(a => a.projects.filter(p => done(p.id)));
+  const projDone = uq(L.artists.flatMap(a => a.projects.filter(p => done(p.id))));
   const head = `<section style="padding:40px 0 10px"><h1 style="font:clamp(52px,8vw,96px)/.9 var(--disp);text-transform:uppercase;margin:0">${mode === 'tier' ? 'Tier list' : 'Clasament'}</h1>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 22px"><div class="seg"><button class="${mode === 'rank' ? 'on' : ''}" data-go="#/top/rank">Clasament</button><button class="${mode === 'tier' ? 'on' : ''}" data-go="#/top/tier">Tier list</button></div>
     ${mode === 'rank' ? `<div class="seg">${[['pct', 'După scor'], ['kept', 'După piese păstrate'], ['date', 'După dată']].map(s => `<button data-rs="${s[0]}" class="${rankSort === s[0] ? 'on' : ''}">${s[1]}</button>`).join('')}</div>` : `<span style="color:var(--mut);font-size:13.5px">Trage albumele în rânduri. Pe telefon: apasă pe album, apoi pe rând.</span>`}</div></section>`;
   if (mode === 'rank') {
     const sorters = { pct: (x, y) => (pct(y) ?? -1) - (pct(x) ?? -1) || (st(y.id).total || y.n || 0) - (st(x.id).total || x.n || 0), kept: (x, y) => (st(y.id).kept || 0) - (st(x.id).kept || 0), date: (x, y) => (st(y.id).date || '').localeCompare(st(x.id).date || '') };
     const L2 = projDone.slice().sort(sorters[rankSort]);
-    app.innerHTML = head + `<div class="rows toplist" style="max-width:900px">${L2.map((p, i) => { const c = st(p.id), v = pct(p); return `<div class="row" data-open="${esc(p.id)}" style="--c:${A[p.a].color};grid-template-columns:40px 56px 1fr auto auto"><span class="rk" style="font-size:${i < 3 ? 34 : 24}px;color:${i < 3 ? A[p.a].color : 'var(--dim)'}">${i + 1}</span>${p.art ? `<img src="${esc(size(p.art, 160))}" style="width:56px;height:56px" alt="" data-fb="${esc(p.id)}">` : `<span class="ph" style="width:56px;height:56px">${gen(p)}</span>`}<div class="rt"><b>${esc(p.t)}</b><span><span style="color:${A[p.a].color}">${esc(A[p.a].name)}</span> · ${p.y}${c.date ? ' · ascultat ' + fmtDate(c.date) : ''}</span></div><span class="yr">${S.tiers[p.id] ? `<span class="badge" style="background:${TIERS.find(t => t[0] === S.tiers[p.id])[1]};color:#000">${S.tiers[p.id]}</span>` : ''}</span><span class="yr" style="min-width:90px;text-align:right">${c.kept != null ? `${c.kept}/${c.total || p.n} · <b style="color:var(--tx)">${v != null ? Math.round(v * 100) + '%' : ''}</b>` : 'fără scor'}</span></div>`; }).join('')}</div>`;
+    app.innerHTML = head + `<div class="rows toplist" style="max-width:900px">${L2.map((p, i) => { const c = st(p.id), v = pct(p); return `<div class="row" data-open="${esc(p.id)}" style="--c:${A[p.a].color};grid-template-columns:40px 56px 1fr auto auto"><span class="rk" style="font-size:${i < 3 ? 34 : 24}px;color:${i < 3 ? A[p.a].color : 'var(--dim)'}">${i + 1}</span>${p.art ? `<img src="${esc(size(p.art, 160))}" style="width:56px;height:56px" alt="" data-fb="${esc(p.id)}">` : `<span class="ph" style="width:56px;height:56px">${gen(p)}</span>`}<div class="rt"><b>${esc(p.t)}</b><span><span style="color:${A[p.a].color}">${esc(A[p.a].name)}</span> · ${p.y}${c.date ? ' · ascultat ' + fmtDate(c.date) : ''}</span></div><span class="yr">${S.tiers[CK(p.id)] ? `<span class="badge" style="background:${TIERS.find(t => t[0] === S.tiers[CK(p.id)])[1]};color:#000">${S.tiers[CK(p.id)]}</span>` : ''}</span><span class="yr" style="min-width:90px;text-align:right">${c.kept != null ? `${c.kept}/${c.total || p.n} · <b style="color:var(--tx)">${v != null ? Math.round(v * 100) + '%' : ''}</b>` : 'fără scor'}</span></div>`; }).join('')}</div>`;
     return;
   }
   const tok = p => `<div class="tk ${selTok === p.id ? 'sel' : ''}" draggable="true" data-tk="${esc(p.id)}" title="${esc(p.t)} · ${esc(A[p.a].name)}">${p.art ? `<img src="${esc(size(p.art, 160))}" alt="" draggable="false" data-fb="${esc(p.id)}">` : gen(p)}<span class="k">${esc(p.t)}</span></div>`;
-  app.innerHTML = head + `<div class="tiers">${TIERS.map(([t, c]) => `<div class="tier" style="--tc:${c}"><div class="lb">${t}</div><div class="dz" data-dz="${t}">${projDone.filter(p => S.tiers[p.id] === t).map(tok).join('')}</div></div>`).join('')}</div>
-    <div class="pool"><h3 class="grp">Nesortate <small>albumele ascultate care n-au încă tier</small></h3><div class="dz" data-dz="">${projDone.filter(p => !S.tiers[p.id]).map(tok).join('')}</div></div>`;
+  app.innerHTML = head + `<div class="tiers">${TIERS.map(([t, c]) => `<div class="tier" style="--tc:${c}"><div class="lb">${t}</div><div class="dz" data-dz="${t}">${projDone.filter(p => S.tiers[CK(p.id)] === t).map(tok).join('')}</div></div>`).join('')}</div>
+    <div class="pool"><h3 class="grp">Nesortate <small>albumele ascultate care n-au încă tier</small></h3><div class="dz" data-dz="">${projDone.filter(p => !S.tiers[CK(p.id)]).map(tok).join('')}</div></div>`;
   $$('.tk').forEach(t => {
     t.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', t.dataset.tk); e.dataTransfer.effectAllowed = 'move'; t.style.opacity = .4; });
     t.addEventListener('dragend', () => t.style.opacity = '');
@@ -698,7 +712,7 @@ function renderTop(mode) {
     z.addEventListener('click', () => { if (selTok) { setTier(selTok, z.dataset.dz); selTok = null; } });
   });
 }
-function setTier(id, t) { if (!ITEM[id]) return; if (t) S.tiers[id] = t; else delete S.tiers[id]; save(); renderTop('tier'); }
+function setTier(id, t) { if (!ITEM[id]) return; if (t) S.tiers[CK(id)] = t; else delete S.tiers[CK(id)]; save(); renderTop('tier'); }
 
 /* ---------- meniu, export/import, ajutor ---------- */
 function openMenu() {
@@ -763,7 +777,7 @@ function renderAlbum(id, keep) {
         <div class="fr"><label>Păstrate<input type="number" id="dK" min="0" value="${c.kept ?? ''}"></label><span class="big">/</span><label>Total<input type="number" id="dT" min="1" value="${c.total || it.n || ''}"></label></div>
         <div class="fr"><label>Data<input type="date" id="dD" value="${c.date || ''}" ${c.done && !c.date ? 'disabled' : ''}></label><label class="cb"><input type="checkbox" id="dNo" ${c.done && !c.date ? 'checked' : ''}> Nu țin minte</label></div>
         <div class="fr"><label class="wide">Notă<textarea id="dN" placeholder="Ce ți-a plăcut, ce n-a mers…">${esc(c.note || '')}</textarea></label></div>
-        <div class="fr"><label>Tier</label><div class="tiers-mini">${TIERS.map(([t, tc]) => `<button data-tier="${t}" style="--tc:${tc}" class="${S.tiers[id] === t ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+        <div class="fr"><label>Tier</label><div class="tiers-mini">${TIERS.map(([t, tc]) => `<button data-tier="${t}" style="--tc:${tc}" class="${S.tiers[CK(id)] === t ? 'on' : ''}">${t}</button>`).join('')}</div></div>
         <p class="hint" style="margin:14px 0 0">Se salvează singur în contul tău.</p>
       </aside>
     </div>
@@ -772,13 +786,13 @@ function renderAlbum(id, keep) {
   let isDone = !!c.done;
   const big = () => {
     const k = K.value === '' ? null : +K.value, t = +T.value;
-    const tier = S.tiers[id];
+    const tier = S.tiers[CK(id)];
     $('#bs').innerHTML = isDone ? `<div class="bsn">${k != null && t ? Math.round(k / t * 100) + '<small>%</small>' : '✓'}</div><div class="bsl">${k != null && t ? `${k} din ${t} piese păstrate` : 'ascultat, fără scor'}${c.date || D.value ? ' · ' + fmtDate(D.value) : ''}</div>${tier ? `<span class="tierb" style="background:${TIERS.find(x => x[0] === tier)[1]}">${tier}</span>` : ''}`
       : `<div class="bsn off">—</div><div class="bsl">încă nu l-ai ascultat</div>`;
   };
   const persist = (silent) => {
     setCheck(id, { done: isDone, kept: K.value === '' ? null : +K.value, total: T.value === '' ? null : +T.value, date: isDone ? (NO.checked ? null : D.value || null) : null, note: $('#dN').value.trim() || undefined, hearts: [...hearts] });
-    if (!isDone && S.tiers[id]) { delete S.tiers[id]; save(); $$('[data-tier]').forEach(x => x.classList.remove('on')); }
+    if (!isDone && S.tiers[CK(id)]) { delete S.tiers[CK(id)]; save(); $$('[data-tier]').forEach(x => x.classList.remove('on')); }
     big(); if (!silent) { const sv = $('#sv'); sv.textContent = 'salvat ✓'; sv.classList.add('on'); clearTimeout(saveT); saveT = setTimeout(() => sv.classList.remove('on'), 1400); }
   };
   big();
@@ -801,8 +815,8 @@ function renderAlbum(id, keep) {
   });
   $$('.trk .t').forEach(r => r.onclick = () => playItem(id, +r.dataset.ti));
   $$('[data-tier]').forEach(b => b.onclick = () => {
-    const t = b.dataset.tier; if (S.tiers[id] === t) delete S.tiers[id]; else { S.tiers[id] = t; if (!isDone) { isDone = true; DN.classList.add('on'); if (!D.value && !NO.checked) D.value = today(); persist(true); } }
-    save(); $$('[data-tier]').forEach(x => x.classList.toggle('on', S.tiers[id] === x.dataset.tier)); big();
+    const t = b.dataset.tier; if (S.tiers[CK(id)] === t) delete S.tiers[CK(id)]; else { S.tiers[CK(id)] = t; if (!isDone) { isDone = true; DN.classList.add('on'); if (!D.value && !NO.checked) D.value = today(); persist(true); } }
+    save(); $$('[data-tier]').forEach(x => x.classList.toggle('on', S.tiers[CK(id)] === x.dataset.tier)); big();
   });
   markPlaying();
   loadAnim(it);
@@ -1142,7 +1156,7 @@ function renderVsPick(k1, k2) {
 function renderVs(k1, k2) {
   if (!A[k1] || !A[k2] || k1 === k2) return renderVsPick(A[k1] ? k1 : null, A[k2] && k2 !== k1 ? k2 : null);
   const a1 = A[k1], a2 = A[k2];
-  const m = a => { const s = aStats(a); const ys = a.projects.map(p => p.y); return { ...s, share: s.p ? s.pd / s.p : 0, sf: s.sd + s.fd, top: a.projects.filter(p => ['S', 'A'].includes(S.tiers[p.id])).length, y0: Math.min(...ys), y1: Math.max(...ys) }; };
+  const m = a => { const s = aStats(a); const ys = a.projects.map(p => p.y); return { ...s, share: s.p ? s.pd / s.p : 0, sf: s.sd + s.fd, top: a.projects.filter(p => ['S', 'A'].includes(S.tiers[CK(p.id)])).length, y0: Math.min(...ys), y1: Math.max(...ys) }; };
   const m1 = m(a1), m2 = m(a2);
   const pc = v => v == null ? '—' : Math.round(v * 100) + '%';
   const rows = [
@@ -1414,7 +1428,7 @@ function openRemoved() {
 /* ---------- insigne ---------- */
 function badgeList() {
   const g = gStats();
-  const pd = L.artists.flatMap(a => a.projects.filter(p => done(p.id)));
+  const pd = uq(L.artists.flatMap(a => a.projects.filter(p => done(p.id))));
   const pcts = pd.map(pct).filter(x => x != null);
   const tiers = Object.keys(S.tiers).filter(id => ITEM[id]);
   const B = S.blind || {}, M = S.meta || {};
@@ -1440,7 +1454,7 @@ function badgeList() {
     ['perf5', '✨', 'Gust impecabil', '5 albume cu toate piesele păstrate', pcts.filter(x => x >= 1).length, 5, 'gust', 3],
     ['critic', '🧊', 'Critic dur', 'Un album cu sub 40% piese păstrate', pcts.filter(x => x < .4).length, 1, 'gust', 2],
     ['tier10', '🏆', 'Tier master', '10 albume puse în tier list', tiers.length, 10, 'gust', 2],
-    ['tierS', '👑', 'Doar legende', '3 albume în tier S', tiers.filter(id => S.tiers[id] === 'S').length, 3, 'gust', 2],
+    ['tierS', '👑', 'Doar legende', '3 albume în tier S', tiers.filter(id => S.tiers[CK(id)] === 'S').length, 3, 'gust', 2],
     ['sf50', '🎯', 'Vânător de single-uri', '50 de single-uri și featuring-uri bifate', g.sd + g.fd, 50, 'sf', 2],
     ['sf200', '📻', 'Radio ambulant', '200 de single-uri și featuring-uri bifate', g.sd + g.fd, 200, 'sf', 3],
     ['sf500', '🛰️', 'Antena satelit', '500 de single-uri și featuring-uri bifate', g.sd + g.fd, 500, 'sf', 4],
@@ -1531,7 +1545,7 @@ let G = null;
 function blindPool() {
   const arts = BL.arts || new Set(L.artists.map(a => a.key));
   const er = BERAS.find(e => e[0] === BL.era) || BERAS[0];
-  let P = L.artists.filter(a => arts.has(a.key)).flatMap(a => a.projects).filter(p => p.ty !== 'other' && p.tr && p.tr.filter(t => t[2]).length >= 2)
+  let P = uq(L.artists.filter(a => arts.has(a.key)).flatMap(a => a.projects)).filter(p => p.ty !== 'other' && p.tr && p.tr.filter(t => t[2]).length >= 2)
     .filter(p => BL.types === 'all' || p.ty === BL.types || (BL.types === 'mixtape' && p.ty === 'compilation'))
     .filter(p => p.y >= er[2] && p.y <= er[3]);
   if (BL.easy) { const e = P.filter(p => done(p.id)); if (e.length >= 4) return { P: e, all: P }; }
@@ -1682,7 +1696,7 @@ document.addEventListener('click', e => {
     if (k === 'bquit') { bau.pause(); clearInterval(bTimer); G = null; return renderBlind(); }
     if (k === 'playalb') return playItem(dlgId, 0);
     if (k === 'playall') { const a = A[view.artist]; const P = filt(view.tab === 's' ? a.singles : a.features); return playQueue(P.map(it => trackOf(it.id))); }
-    if (k === 'tickvis') { const a = A[view.artist]; const P = filt(view.tab === 's' ? a.singles : a.features).filter(x => !done(x.id)); if (!P.length) return toast('Totul e deja bifat'); if (!confirm(`Bifez ${P.length} ${view.tab === 's' ? 'single-uri' : 'featuring-uri'}?`)) return; P.forEach(x => S.checks[x.id] = { done: true, date: null, ts: Date.now() }); save(); renderList(); return toast(`${P.length} bifate`); }
+    if (k === 'tickvis') { const a = A[view.artist]; const P = filt(view.tab === 's' ? a.singles : a.features).filter(x => !done(x.id)); if (!P.length) return toast('Totul e deja bifat'); if (!confirm(`Bifez ${P.length} ${view.tab === 's' ? 'single-uri' : 'featuring-uri'}?`)) return; P.forEach(x => S.checks[CK(x.id)] = { done: true, date: null, ts: Date.now() }); save(); renderList(); return toast(`${P.length} bifate`); }
   }
   const op = t.closest('[data-open]'); if (op) { if (layer.innerHTML && t.closest('.sres')) return goTo(op.dataset.open); if (layer.innerHTML && t.closest('.res')) { closeLayer(); } return openItem(op.dataset.open); }
   if (t.closest('.ma') && layer.innerHTML) { setTimeout(closeLayer, 0); }
