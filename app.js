@@ -241,27 +241,30 @@ function nav(cur) {
     <a href="#/top" class="${cur === 'top' ? 'on' : ''}">Clasament</a>
     <a href="#/vs" class="${cur === 'vs' ? 'on' : ''}">Comparații</a>
     <a href="#/blind" class="${cur === 'blind' ? 'on' : ''}">Blind test</a>
-    <a href="#/insigne" class="${cur === 'insigne' ? 'on' : ''}">Insigne</a>`;
-  const more = ['stats', 'vs', 'blind', 'insigne'].includes(cur);
+    <a href="#/insigne" class="${cur === 'insigne' ? 'on' : ''}">Insigne</a>
+    <a href="#/prieteni" class="${cur === 'prieteni' ? 'on' : ''}">Prieteni<i class="frn"></i></a>`;
+  const more = ['stats', 'vs', 'blind', 'insigne', 'prieteni', 'profile'].includes(cur);
   const tb = $('#tabbar');
   if (tb) tb.innerHTML = `<a href="#/" class="${cur === 'home' ? 'on' : ''}"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Acasă</span></a>
     <button data-act="artists" class="${ca ? 'on' : ''}" style="--c:${ca ? ca.color : 'var(--ac)'}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>${ca ? esc(ca.name.length > 10 ? ca.name.split(' ')[0] : ca.name) : 'Artiști'}</span></button>
     <button data-act="pick" class="mid"><i><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></svg></i><span>Alege-mi</span></button>
     <a href="#/top" class="${cur === 'top' ? 'on' : ''}"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Clasament</span></a>
-    <button data-act="more" class="${more ? 'on' : ''}"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>${more ? ({ stats: 'Statistici', vs: 'Comparații', blind: 'Blind test', insigne: 'Insigne' })[cur] : 'Mai mult'}</span></button>`;
+    <button data-act="more" class="${more ? 'on' : ''}"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><i class="frn"></i><span>${more ? ({ stats: 'Statistici', vs: 'Comparații', blind: 'Blind test', insigne: 'Insigne', prieteni: 'Prieteni', profile: 'Profil' })[cur] : 'Mai mult'}</span></button>`;
+  setTimeout(frBadge, 0);
   const m = me();
   $('#bMe').innerHTML = m ? `<span class="av${m.avatar ? ' img' : ''}">${m.avatar ? `<img src="${esc(m.avatar)}" alt="" data-i="${esc(m.name.trim()[0] || '?').toUpperCase()}" onerror="this.parentNode.classList.remove('img');this.replaceWith(this.dataset.i)">` : esc(m.name.trim()[0] || '?').toUpperCase()}<i class="sy ${syncSt}"></i></span><span class="nm">${esc(m.name)}</span>` : '<span class="av">?</span><span class="nm">Intră</span>';
 }
 function openMore() {
   const cur = document.body.dataset.page;
-  const L2 = [['#/stats', 'stats', 'Statistici', 'Progres, ore, scoruri', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
+  const L2 = [['#/prieteni', 'prieteni', 'Prieteni', 'Cereri, prieteni, caută oameni', '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/>'],
+    ['#/stats', 'stats', 'Statistici', 'Progres, ore, scoruri', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
     ['#/vs', 'vs', 'Comparații', 'Doi artiști față în față', '<path d="M7 7h11l-3-3M17 17H6l3 3"/>'],
     ['#/blind', 'blind', 'Blind test', 'Ghicește piesa după 30s', '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/>'],
     ['#/insigne', 'insigne', 'Insigne', 'Ce ai deblocat până acum', '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>']];
   layer.innerHTML = `<div class="ovl sheet"><div class="sht"><i class="grab"></i>
-    <div class="shg">${L2.map(x => `<a href="${x[0]}" class="${cur === x[1] ? 'on' : ''}"><svg viewBox="0 0 24 24">${x[4]}</svg><b>${x[2]}</b><span>${x[3]}</span></a>`).join('')}</div>
-    <div class="shl">${me() && me().user ? `<a href="#/u/${esc(me().user)}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profilul meu</a>` : ''}<button data-act="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Caută</button><a href="/discografie"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Toate discografiile</a><button data-act="theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>Schimbă tema</button><button data-act="fb"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1 4 1 4H5"/></svg>Feedback</button></div></div></div>`;
-  document.body.style.overflow = 'hidden';
+    <div class="shg">${L2.map(x => `<a href="${x[0]}" class="${cur === x[1] ? 'on' : ''}"><svg viewBox="0 0 24 24">${x[4]}</svg>${x[1] === 'prieteni' ? '<i class="frn"></i>' : ''}<b>${x[2]}</b><span>${x[3]}</span></a>`).join('')}${me() && me().user ? `<a href="#/u/${esc(me().user)}" class="${cur === 'profile' ? 'on' : ''}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>Profilul meu</b><span>@${esc(me().user)}</span></a>` : ''}</div>
+    <div class="shl"><button data-act="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Caută</button><a href="/discografie"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Toate discografiile</a><button data-act="theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>Schimbă tema</button><button data-act="fb"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1 4 1 4H5"/></svg>Feedback</button></div></div></div>`;
+  document.body.style.overflow = 'hidden'; frBadge();
   const o = $('.ovl', layer); o.addEventListener('click', e => { if (e.target === o || e.target.closest('.shg a,.shl a')) closeLayer(); });
 }
 function accent(c) { document.documentElement.style.setProperty('--ac', c); }
@@ -292,6 +295,7 @@ function route() {
     else if (h[0] === 'top') { view = {}; nav('top'); accent('#ffd84c'); renderTop(h[1] || 'rank'); }
     else if (h[0] === 'vs') { view = {}; nav('vs'); accent('#ff6a9a'); renderVs(h[1], h[2]); S.meta = S.meta || {}; if (!S.meta.vs) { S.meta.vs = 1; save(); } }
     else if (h[0] === 'insigne') { view = {}; nav('insigne'); accent('#ffd84c'); renderBadges(); }
+    else if (h[0] === 'prieteni') { view = {}; nav('prieteni'); accent(HOMEC); renderFriends(); }
     else if (h[0] === 'u' && h[1]) { view = {}; nav('profile'); accent(HOMEC); renderProfile(decodeURIComponent(h[1]).toLowerCase()); }
     else if (h[0] === 'blind') { view = {}; nav('blind'); accent('#7ee08a'); G ? bRound() : renderBlind(); }
     else { nav('home'); accent(HOMEC); view = {}; renderHome(); }
@@ -301,9 +305,10 @@ function route() {
   if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(go); else go();
 }
 window.addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && USER && PROF && Date.now() - frT > 60000) loadFriends(); });
 window.addEventListener('hashchange', () => { if (SB && AUTHK && !USER && !location.hash.startsWith('#/u/') && !$('.onb', layer)) onboarding(); });
 function setTitle(h) {
-  const T = 'Lada cu discografii', P = { stats: 'Statistici', top: 'Top', vs: 'Comparații', insigne: 'Insigne', blind: 'Blind test' };
+  const T = 'Lada cu discografii', P = { stats: 'Statistici', top: 'Top', vs: 'Comparații', insigne: 'Insigne', blind: 'Blind test', prieteni: 'Prieteni' };
   let t = T + ': discografii rap complete, bifate album cu album';
   if (h[0] === 'a' && A[h[1]]) t = `${A[h[1]].name}: discografie completă | ${T}`;
   else if (h[0] === 'al') { const it = ITEM[decodeURIComponent(h[1] || '')]; if (it) t = `${it.t} – ${A[it.a].name} | ${T}`; }
@@ -730,6 +735,7 @@ function openMenu() {
     <hr>
     <small>Date: Apple Music (RO) + research, actualizate ${esc(L.built)}. Bifele stau în browserul ăsta.</small>
   </div></div>`;
+  frBadge();
   const o = $('.ovl', layer); o.addEventListener('mousedown', e => { if (e.target === o) closeLayer(); });
   $('#imp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const j = JSON.parse(t); if (!j.checks) throw 0; S = { v: 2, checks: j.checks, tiers: j.tiers || {} }; save(); toast('Bife încărcate ✓'); closeLayer(); route(); } catch (err) { toast('Fișierul nu pare o copie a lăzii'); } }); };
 }
@@ -1273,7 +1279,7 @@ function openMe() {
   layer.innerHTML = `<div class="ovl" style="background:transparent;backdrop-filter:none;display:block"><div class="menu" style="top:${r.bottom + 8}px">
     <div class="mehead">${avHtml(m.name, m.avatar, 'big')}<div><b>${esc(m.name)}</b><small>${m.user ? '@' + esc(m.user) : esc(m.email || '')}</small></div></div>
     <div class="syl"><i class="sy ${syncSt}"></i>${stTxt}</div>
-    ${m.user ? `<a href="#/u/${esc(m.user)}" data-close>Profilul meu</a>` : ''}
+    ${m.user ? `<a href="#/u/${esc(m.user)}">Profilul meu</a><a href="#/prieteni">Prieteni <i class="frn" style="margin-left:auto"></i></a>` : ''}
     <button data-act="editprof">${m.user ? 'Editează profilul și confidențialitatea' : 'Fă-ți profilul'}</button>
     <hr>
     <button data-act="theme">${document.documentElement.dataset.theme === 'light' ? 'Temă întunecată' : 'Temă luminoasă'} <kbd style="margin-left:auto">L</kbd></button>
@@ -1349,7 +1355,7 @@ function openProfileEdit(first) {
     <label class="pf">Despre tine <small>(opțional)</small><textarea name="bio" maxlength="160" rows="2" placeholder="Ce asculți, ce artist e top 1…">${esc(p.bio || '')}</textarea></label>
     <h3>Cine vede ce</h3>
     <div class="pvl">${PRIV.map(([k, t, d]) => `<div class="pvr"><div><b>${t}</b><small>${d}</small></div><div class="seg" data-pv="${k}">${PLV.map(([v, l]) => `<button type="button" data-v="${v}" class="${pv[k] === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>`).join('')}</div>
-    <p class="d small">„Prieteni” înseamnă prietenii acceptați (vin în curând). Până atunci, doar tu vezi ce ai pus pe „Prieteni”.</p>
+    <p class="d small">„Prieteni” înseamnă doar oamenii cu care ai acceptat o cerere de prietenie.</p>
     <div class="amsg" id="pfMsg"></div>
     <div class="pfb">${first ? '' : '<button type="button" class="btn" data-x>Anulează</button>'}<button class="btn pri" type="submit">${first ? 'Gata, intră în ladă' : 'Salvează'}</button></div>
   </form></div>`;
@@ -1400,7 +1406,7 @@ function openProfileEdit(first) {
       if (error) throw error;
       PROF = data || { ...(PROF || {}), ...row, id: USER.id };
       closeLayer(); nav(document.body.dataset.page === 'a' ? view.artist : document.body.dataset.page);
-      toast(first ? `Bun venit, @${PROF.username}!` : 'Profil salvat');
+      toast(first ? `Bun venit, @${PROF.username}!` : 'Profil salvat'); if (first) loadFriends();
       if (location.hash.startsWith('#/u/')) location.hash = '#/u/' + PROF.username;
     } catch (err) {
       const m = String(err.message || err);
@@ -1447,8 +1453,10 @@ async function renderProfile(uname) {
     <div class="phead">${avHtml(P.name, P.avatar, 'xl')}<div class="pht">
       <h1>${esc(P.name)}</h1><p class="pu">@${esc(P.username)}${P.banned ? ' <span class="pban">suspendat</span>' : ''}</p>
       ${P.bio ? `<p class="pbio">${esc(P.bio)}</p>` : ''}
-      <p class="psince">Pe Lada din ${fmtDate(String(P.since || '').slice(0, 10))}</p>
+      <p class="psince">Pe Lada din ${fmtDate(String(P.since || '').slice(0, 10))}${P.friends != null ? ` · <a href="${mine ? '#/prieteni' : '#'}" ${mine ? '' : 'onclick="return false"'}>${P.friends} ${P.friends === 1 ? 'prieten' : 'prieteni'}</a>` : ''}</p>
       <div class="pact">${mine ? '<button class="btn sm pri" data-pa="edit">Editează profilul</button>' : ''}
+        ${!mine && USER && PROF && P.rel ? frBtns(P.rel, P.id, P.username) : ''}
+        ${!mine && USER && !PROF ? '<button class="btn sm pri" data-act="editprof">Fă-ți profil ca să-l adaugi</button>' : ''}
         <button class="btn sm" data-pa="link">Copiază link-ul</button>
         ${!mine && USER ? '<button class="btn sm ghost" data-pa="report">⚑ Raportează</button>' : ''}
         ${ADMIN && !mine ? `<button class="btn sm ghost danger" data-pa="${P.banned ? 'unban' : 'ban'}">${P.banned ? 'Ridică ban-ul' : 'Ban'}</button>` : ''}</div>
@@ -1457,6 +1465,8 @@ async function renderProfile(uname) {
     ${!USER ? `<div class="pcta"><span>Și tu poți avea lada ta: bifezi albume, faci tier list, deblochezi insigne.</span><button class="btn pri sm" data-pa="join">Fă-ți cont gratuit</button></div>` : ''}
     ${body}</section>`;
   app.onclick = async e => {
+    const fb = e.target.closest('[data-fa]');
+    if (fb) { e.preventDefault(); fb.disabled = true; await frAct(fb.dataset.fa, fb.dataset.fid, fb.dataset.fu); return renderProfile(P.username); }
     const b = e.target.closest('[data-pa]'); if (!b) return; e.preventDefault();
     const k = b.dataset.pa;
     if (k === 'edit') return openProfileEdit(false);
@@ -1478,7 +1488,78 @@ async function renderProfile(uname) {
 renderProfile.t = 0;
 function lockCard(what, P, open, pl) {
   if (open) return '';
-  return `<div class="plock"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>${what} lui ${esc(P.name)} ${pl ? 'nu sunt publice' : 'nu e public'}</b><span>${USER ? 'Se ' + (pl ? 'văd' : 'vede') + ' doar de prieteni. Prieteniile vin curând pe Lada.' : 'Intră în cont ca să vezi mai mult.'}</span></div></div>`;
+  return `<div class="plock"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>${what} lui ${esc(P.name)} ${pl ? 'nu sunt publice' : 'nu e public'}</b><span>${USER ? (P.rel === 'friends' ? esc(P.name) + ' a ales să nu le arate nimănui.' : 'Se ' + (pl ? 'văd' : 'vede') + ' doar de prieteni. Trimite-i o cerere de prietenie.') : 'Intră în cont ca să vezi mai mult.'}</span></div></div>`;
+}
+
+/* ---------- prieteni (faza 2) ---------- */
+let FR = [], frT = 0;
+async function loadFriends() {
+  if (!SB || !USER || !PROF) { FR = []; return frBadge(); }
+  try { const { data, error } = await SB.rpc('friends_list'); if (!error) FR = data || []; } catch (e) {}
+  frT = Date.now(); frBadge();
+}
+const frIn = () => FR.filter(f => f.rel === 'in').length;
+function frBadge() { const n = frIn(); document.body.classList.toggle('frq', n > 0); $$('.frn').forEach(x => x.textContent = n ? n : ''); }
+async function frAct(k, id, uname) {
+  if (!USER) return onboarding();
+  if (!PROF) { toast('Fă-ți întâi profilul'); return openProfileEdit(true); }
+  if (k === 'remove' && !confirm(`Îl ștergi pe @${uname} din prieteni? Nu mai vedeți ce e pus pe „Prieteni” unul la altul.`)) return false;
+  let r;
+  if (k === 'add') r = await SB.from('friendships').insert({ requester: USER.id, addressee: id });
+  else if (k === 'accept') r = await SB.from('friendships').update({ status: 'accepted', accepted_at: new Date().toISOString() }).eq('requester', id).eq('addressee', USER.id);
+  else r = await SB.from('friendships').delete().or(`and(requester.eq.${USER.id},addressee.eq.${id}),and(requester.eq.${id},addressee.eq.${USER.id})`);
+  const error = r && r.error;
+  if (error) toast(/duplicate|unique/i.test(error.message) ? 'Există deja o cerere între voi' : 'N-a mers: ' + error.message);
+  else toast({ add: 'Cerere trimisă', accept: `Acum ești prieten cu @${uname}!`, decline: 'Cerere refuzată', cancel: 'Cerere anulată', remove: 'Șters din prieteni' }[k]);
+  await loadFriends();
+  return !error;
+}
+function frBtns(rel, id, u, sm = 'sm') {
+  const d = `data-fid="${esc(id)}" data-fu="${esc(u)}"`;
+  if (rel === 'friends') return `<button class="btn ${sm} frok" data-fa="remove" ${d} title="Apasă ca să-l ștergi din prieteni"><span>✓ Prieteni</span></button>`;
+  if (rel === 'out') return `<button class="btn ${sm}" data-fa="cancel" ${d}>Cerere trimisă · anulează</button>`;
+  if (rel === 'in') return `<button class="btn ${sm} pri" data-fa="accept" ${d}>Acceptă</button><button class="btn ${sm} ghost" data-fa="decline" ${d}>Refuză</button>`;
+  return `<button class="btn ${sm} pri" data-fa="add" ${d}>+ Adaugă prieten</button>`;
+}
+function frRow(f, btns = true) {
+  return `<div class="frw"><a href="#/u/${esc(f.username)}" class="frp">${avHtml(f.name, f.avatar)}<span><b>${esc(f.name)}</b><small>@${esc(f.username)}</small></span></a>${btns ? `<div class="frb">${frBtns(f.rel, f.id, f.username)}</div>` : ''}</div>`;
+}
+async function renderFriends() {
+  if (!USER) { app.innerHTML = ''; return onboarding(); }
+  const head = `<section class="frs"><h1 class="pgt">Prieteni</h1>`;
+  if (!PROF) { app.innerHTML = head + `<div class="pempty"><b>Întâi profilul</b><p>Ca să-ți găsească prietenii, ai nevoie de un username.</p><button class="btn pri" data-act="editprof">Fă-ți profilul</button></div></section>`; return; }
+  const draw = () => {
+    const inn = FR.filter(f => f.rel === 'in'), fr = FR.filter(f => f.rel === 'friends'), out = FR.filter(f => f.rel === 'out');
+    const q = $('#frq') ? $('#frq').value : '';
+    app.innerHTML = head + `<p class="pgd">Prietenii îți văd ce ai pus pe „Prieteni” în setări, iar tu pe al lor. Cererile se acceptă de ambele părți.</p>
+      <div class="frsr"><input id="frq" placeholder="Caută după username sau nume…" autocomplete="off" value="${esc(q)}"><div id="frres"></div></div>
+      <div class="frshare"><span>Link-ul tău: <b>${esc(profLink(PROF.username).replace(/^https?:\/\//, ''))}</b></span><button class="btn sm" data-fa="copy">Copiază</button></div>
+      ${inn.length ? `<h2 class="sec">Cereri primite <small>${inn.length}</small></h2><div class="frl">${inn.map(f => frRow(f)).join('')}</div>` : ''}
+      <h2 class="sec">Prietenii tăi <small>${fr.length}</small></h2>
+      ${fr.length ? `<div class="frl grid2">${fr.map(f => frRow(f)).join('')}</div>` : '<p class="d">Încă n-ai prieteni pe Lada. Caută-i mai sus sau trimite-le link-ul tău.</p>'}
+      ${out.length ? `<h2 class="sec">Cereri trimise <small>${out.length}</small></h2><div class="frl">${out.map(f => frRow(f)).join('')}</div>` : ''}</section>`;
+    const inp = $('#frq'); let t;
+    const search = async () => {
+      const v = inp.value.trim(), box = $('#frres');
+      if (v.length < 2) { box.innerHTML = ''; return; }
+      box.innerHTML = '<p class="d">Caut…</p>';
+      const { data, error } = await SB.rpc('search_profiles', { q: v });
+      if (inp.value.trim() !== v) return;
+      box.innerHTML = error ? '<p class="d">Căutarea n-a mers.</p>' : (data || []).length ? `<div class="frl">${data.map(f => frRow(f)).join('')}</div>` : `<p class="d">Nimeni cu „${esc(v)}”. Verifică username-ul.</p>`;
+    };
+    inp.oninput = () => { clearTimeout(t); t = setTimeout(search, 300); };
+    if (q) search();
+    return inp;
+  };
+  draw();
+  app.onclick = async e => {
+    const b = e.target.closest('[data-fa]'); if (!b) return; e.preventDefault();
+    if (b.dataset.fa === 'copy') { try { await navigator.clipboard.writeText(profLink(PROF.username)); toast('Link copiat'); } catch (err) { prompt('Copiază link-ul:', profLink(PROF.username)); } return; }
+    b.disabled = true;
+    await frAct(b.dataset.fa, b.dataset.fid, b.dataset.fu);
+    if (location.hash === '#/prieteni') { const y = scrollY; draw(); scrollTo(0, y); }
+  };
+  await loadFriends(); if (location.hash === '#/prieteni') draw();
 }
 
 /* ---------- temă ---------- */
@@ -1925,10 +2006,10 @@ async function onUser(u, ev) {
   const was = USER && USER.id;
   USER = u || null;
   AUTHK = true;
-  if (!USER) { PROF = null; ADMIN = false; S = fresh(); snap(); nav(''); refresh(); if (location.hash.startsWith('#/u/')) return; return onboarding(); }
+  if (!USER) { PROF = null; ADMIN = false; FR = []; frBadge(); S = fresh(); snap(); nav(''); refresh(); if (location.hash.startsWith('#/u/')) return; return onboarding(); }
   if (was !== USER.id) {
     loadState(); if ($('.onb', layer)) { layer.innerHTML = ''; document.body.style.overflow = ''; }
-    await loadProfile(); route(); await pull(true); checkBadges();
+    await loadProfile(); route(); loadFriends(); await pull(true); checkBadges();
     if (!PROF && loadProfile.ok) openProfileEdit(true); else if (!was && ev === 'SIGNED_IN') toast(`Salut, ${me().name}!`);
   }
   else nav(document.body.dataset.page === 'a' ? view.artist : '');
