@@ -32,7 +32,7 @@ try { Object.keys(localStorage).filter(k => k === 'lada-profiles' || k === 'lada
 const CFG = window.LADA_CFG || {};
 const SB = (window.supabase && CFG.url && CFG.key && !/PUNE_AICI/.test(CFG.url + CFG.key)) ? window.supabase.createClient(CFG.url, CFG.key, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
 let USER = null;
-const me = () => USER ? { id: USER.id, name: (USER.user_metadata && (USER.user_metadata.name || USER.user_metadata.full_name)) || (USER.email || '?').split('@')[0], email: USER.email, since: (USER.created_at || '').slice(0, 10) } : null;
+const me = () => USER ? { id: USER.id, name: (typeof PROF !== 'undefined' && PROF && PROF.display_name) || (USER.user_metadata && (USER.user_metadata.name || USER.user_metadata.full_name)) || (USER.email || '?').split('@')[0], email: USER.email, since: (USER.created_at || '').slice(0, 10), user: typeof PROF !== 'undefined' && PROF ? PROF.username : null, avatar: typeof PROF !== 'undefined' && PROF ? PROF.avatar_url : null } : null;
 const ckey = () => 'lada-acc:' + (USER ? USER.id : 'x');
 const fresh = () => ({ v: 3, checks: {}, tiers: {}, tt: {}, del: {}, blind: {}, meta: {}, unl: {}, resetAt: 0 });
 let S = fresh();
@@ -250,7 +250,7 @@ function nav(cur) {
     <a href="#/top" class="${cur === 'top' ? 'on' : ''}"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Clasament</span></a>
     <button data-act="more" class="${more ? 'on' : ''}"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>${more ? ({ stats: 'Statistici', vs: 'Comparații', blind: 'Blind test', insigne: 'Insigne' })[cur] : 'Mai mult'}</span></button>`;
   const m = me();
-  $('#bMe').innerHTML = m ? `<span class="av">${esc(m.name.trim()[0] || '?').toUpperCase()}<i class="sy ${syncSt}"></i></span><span class="nm">${esc(m.name)}</span>` : '<span class="av">?</span><span class="nm">Intră</span>';
+  $('#bMe').innerHTML = m ? `<span class="av${m.avatar ? ' img' : ''}">${m.avatar ? `<img src="${esc(m.avatar)}" alt="" data-i="${esc(m.name.trim()[0] || '?').toUpperCase()}" onerror="this.parentNode.classList.remove('img');this.replaceWith(this.dataset.i)">` : esc(m.name.trim()[0] || '?').toUpperCase()}<i class="sy ${syncSt}"></i></span><span class="nm">${esc(m.name)}</span>` : '<span class="av">?</span><span class="nm">Intră</span>';
 }
 function openMore() {
   const cur = document.body.dataset.page;
@@ -260,7 +260,7 @@ function openMore() {
     ['#/insigne', 'insigne', 'Insigne', 'Ce ai deblocat până acum', '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>']];
   layer.innerHTML = `<div class="ovl sheet"><div class="sht"><i class="grab"></i>
     <div class="shg">${L2.map(x => `<a href="${x[0]}" class="${cur === x[1] ? 'on' : ''}"><svg viewBox="0 0 24 24">${x[4]}</svg><b>${x[2]}</b><span>${x[3]}</span></a>`).join('')}</div>
-    <div class="shl"><button data-act="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Caută</button><a href="/discografie"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Toate discografiile</a><button data-act="theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>Schimbă tema</button><button data-act="fb"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1 4 1 4H5"/></svg>Feedback</button></div></div></div>`;
+    <div class="shl">${me() && me().user ? `<a href="#/u/${esc(me().user)}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profilul meu</a>` : ''}<button data-act="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Caută</button><a href="/discografie"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Toate discografiile</a><button data-act="theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>Schimbă tema</button><button data-act="fb"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1 4 1 4H5"/></svg>Feedback</button></div></div></div>`;
   document.body.style.overflow = 'hidden';
   const o = $('.ovl', layer); o.addEventListener('click', e => { if (e.target === o || e.target.closest('.shg a,.shl a')) closeLayer(); });
 }
@@ -292,6 +292,7 @@ function route() {
     else if (h[0] === 'top') { view = {}; nav('top'); accent('#ffd84c'); renderTop(h[1] || 'rank'); }
     else if (h[0] === 'vs') { view = {}; nav('vs'); accent('#ff6a9a'); renderVs(h[1], h[2]); S.meta = S.meta || {}; if (!S.meta.vs) { S.meta.vs = 1; save(); } }
     else if (h[0] === 'insigne') { view = {}; nav('insigne'); accent('#ffd84c'); renderBadges(); }
+    else if (h[0] === 'u' && h[1]) { view = {}; nav('profile'); accent(HOMEC); renderProfile(decodeURIComponent(h[1]).toLowerCase()); }
     else if (h[0] === 'blind') { view = {}; nav('blind'); accent('#7ee08a'); G ? bRound() : renderBlind(); }
     else { nav('home'); accent(HOMEC); view = {}; renderHome(); }
     setTitle(h);
@@ -300,12 +301,14 @@ function route() {
   if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(go); else go();
 }
 window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => { if (SB && AUTHK && !USER && !location.hash.startsWith('#/u/') && !$('.onb', layer)) onboarding(); });
 function setTitle(h) {
   const T = 'Lada cu discografii', P = { stats: 'Statistici', top: 'Top', vs: 'Comparații', insigne: 'Insigne', blind: 'Blind test' };
   let t = T + ': discografii rap complete, bifate album cu album';
   if (h[0] === 'a' && A[h[1]]) t = `${A[h[1]].name}: discografie completă | ${T}`;
   else if (h[0] === 'al') { const it = ITEM[decodeURIComponent(h[1] || '')]; if (it) t = `${it.t} – ${A[it.a].name} | ${T}`; }
   else if (P[h[0]]) t = `${P[h[0]]} | ${T}`;
+  else if (h[0] === 'u') return;
   document.title = t;
 }
 
@@ -1268,9 +1271,10 @@ function openMe() {
   const r = $('#bMe').getBoundingClientRect();
   const stTxt = { ok: 'Sincronizat cu contul', wait: 'Se sincronizează…', off: 'Offline: se sincronizează când revine netul', err: 'Eroare la sincronizare, reîncerc' }[syncSt];
   layer.innerHTML = `<div class="ovl" style="background:transparent;backdrop-filter:none;display:block"><div class="menu" style="top:${r.bottom + 8}px">
-    <div class="mehead"><span class="av big">${esc(m.name[0].toUpperCase())}</span><div><b>${esc(m.name)}</b><small>${esc(m.email || '')}</small></div></div>
+    <div class="mehead">${avHtml(m.name, m.avatar, 'big')}<div><b>${esc(m.name)}</b><small>${m.user ? '@' + esc(m.user) : esc(m.email || '')}</small></div></div>
     <div class="syl"><i class="sy ${syncSt}"></i>${stTxt}</div>
-    <button data-act="rename">Schimbă numele</button>
+    ${m.user ? `<a href="#/u/${esc(m.user)}" data-close>Profilul meu</a>` : ''}
+    <button data-act="editprof">${m.user ? 'Editează profilul și confidențialitatea' : 'Fă-ți profilul'}</button>
     <hr>
     <button data-act="theme">${document.documentElement.dataset.theme === 'light' ? 'Temă întunecată' : 'Temă luminoasă'} <kbd style="margin-left:auto">L</kbd></button>
     <button data-act="export">Salvează o copie a progresului (.json)</button>
@@ -1293,6 +1297,188 @@ async function profAct(k) {
     if (!confirm('Ștergi TOT progresul din cont (bife, scoruri, tier list, insigne, blind test), pe toate dispozitivele? Nu se poate anula.')) return;
     const r = Date.now(); S = fresh(); S.resetAt = r; snap(); save(); closeLayer(); refresh(); toast('Progresul a fost șters');
   }
+}
+
+/* ---------- profiluri (faza 1) ---------- */
+let PROF = null, ADMIN = false, AUTHK = false;
+const PRIV = [['progress', 'Progres și statistici', 'Ce ai ascultat, ore, progres pe artiști, insigne'], ['tiers', 'Tier list și scoruri', 'Tier list-ul și cât ai păstrat din fiecare album'], ['activity', 'Activitate', 'Ce ai ascultat recent, în feed-ul prietenilor'], ['notes', 'Notele de la albume', 'Ce scrii la „Notă” pe fiecare album']];
+const PDEF = { progress: 'friends', tiers: 'friends', activity: 'friends', notes: 'private' };
+const PLV = [['public', 'Public'], ['friends', 'Prieteni'], ['private', 'Doar eu']];
+const RESERVED = new Set(['admin', 'admini', 'root', 'lada', 'discografie', 'discografii', 'api', 'u', 'null', 'undefined', 'support', 'help', 'login', 'settings', 'setari', 'profil']);
+const profLink = u => `${location.origin}/u/${u}`;
+function avHtml(name, url, cls = '') {
+  const i = esc((name || '?').trim()[0] || '?').toUpperCase();
+  return url ? `<span class="av img ${cls}"><img src="${esc(url)}" alt="" data-i="${i}" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('img');this.replaceWith(this.dataset.i)"></span>` : `<span class="av ${cls}">${i}</span>`;
+}
+async function loadProfile() {
+  PROF = null; ADMIN = false; loadProfile.ok = false;
+  if (!SB || !USER) return;
+  try {
+    const { data, error } = await SB.from('profiles').select('*').eq('id', USER.id).maybeSingle();
+    if (error) throw error;
+    PROF = data || null; loadProfile.ok = true;
+    const r = await SB.rpc('is_admin'); ADMIN = !!(r && r.data);
+  } catch (e) { console.warn('profil', e); }
+}
+async function imgToBlob(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const s = Math.min(img.naturalWidth, img.naturalHeight), N = 320, c = document.createElement('canvas'); c.width = c.height = N;
+    c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, N, N);
+    let b = await new Promise(ok => c.toBlob(ok, 'image/webp', .85));
+    if (!b || b.type !== 'image/webp') b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .86));
+    return b;
+  } finally { URL.revokeObjectURL(url); }
+}
+function openProfileEdit(first) {
+  if (!SB || !USER) return onboarding();
+  if (PROF && PROF.banned) return toast('Profilul tău a fost suspendat. Scrie-ne la feedback dacă e o greșeală.');
+  const p = PROF || {}, pv = { ...PDEF, ...(p.privacy || {}) };
+  const sug = (p.username || (me().name || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9_.]/g, '')).slice(0, 20);
+  let avBlob = null, avDel = false;
+  layer.innerHTML = `<div class="ovl ${first ? 'onb' : ''} pedit-o"><form class="pedit" autocomplete="off">
+    <h2>${first ? 'Fă-ți profilul' : 'Editează profilul'}</h2>
+    ${first ? '<p class="d">Așa te găsesc prietenii. Username-ul îl poți schimba oricând.</p>' : ''}
+    <div class="pav">${avHtml(p.display_name || me().name, p.avatar_url, 'xl')}
+      <div><label class="btn sm">Alege o poză<input type="file" accept="image/*" id="pfFile" hidden></label>
+      ${p.avatar_url ? '<button type="button" class="btn sm ghost" id="pfDel">Scoate poza</button>' : ''}
+      <small>Orice poză vrei. Pozele explicite sau jignitoare înseamnă ban.</small></div></div>
+    <label class="pf">Nume afișat<input name="dname" maxlength="40" required value="${esc(p.display_name || me().name || '')}"></label>
+    <label class="pf">Username<div class="unw"><span>@</span><input name="user" maxlength="20" required value="${esc(sug)}" spellcheck="false" autocapitalize="off"></div><em id="pfU"></em></label>
+    <label class="pf">Despre tine <small>(opțional)</small><textarea name="bio" maxlength="160" rows="2" placeholder="Ce asculți, ce artist e top 1…">${esc(p.bio || '')}</textarea></label>
+    <h3>Cine vede ce</h3>
+    <div class="pvl">${PRIV.map(([k, t, d]) => `<div class="pvr"><div><b>${t}</b><small>${d}</small></div><div class="seg" data-pv="${k}">${PLV.map(([v, l]) => `<button type="button" data-v="${v}" class="${pv[k] === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>`).join('')}</div>
+    <p class="d small">„Prieteni” înseamnă prietenii acceptați (vin în curând). Până atunci, doar tu vezi ce ai pus pe „Prieteni”.</p>
+    <div class="amsg" id="pfMsg"></div>
+    <div class="pfb">${first ? '' : '<button type="button" class="btn" data-x>Anulează</button>'}<button class="btn pri" type="submit">${first ? 'Gata, intră în ladă' : 'Salvează'}</button></div>
+  </form></div>`;
+  document.body.style.overflow = 'hidden';
+  const f = $('.pedit', layer), msg = (t, ok) => { const m = $('#pfMsg', f); m.textContent = t; m.className = 'amsg ' + (ok ? 'ok' : 'err'); m.style.display = t ? 'block' : 'none'; };
+  const uIn = f.user, uMsg = $('#pfU', f);
+  let uT, uOk = true;
+  const chkU = async () => {
+    const u = uIn.value.trim().toLowerCase(); uIn.value = u.replace(/[^a-z0-9_.]/g, '');
+    const v = uIn.value;
+    if (!/^[a-z0-9_.]{3,20}$/.test(v)) { uOk = false; uMsg.textContent = 'Între 3 și 20 de caractere: litere mici, cifre, _ și .'; uMsg.className = 'bad'; return; }
+    if (RESERVED.has(v)) { uOk = false; uMsg.textContent = 'Username rezervat, alege altul'; uMsg.className = 'bad'; return; }
+    if (p.username === v) { uOk = true; uMsg.textContent = profLink(v).replace(/^https?:\/\//, ''); uMsg.className = ''; return; }
+    uMsg.textContent = 'Verific…'; uMsg.className = '';
+    const { data } = await SB.from('profiles').select('id').eq('username', v).maybeSingle();
+    if (uIn.value !== v) return;
+    uOk = !data; uMsg.textContent = uOk ? '✓ Liber · ' + profLink(v).replace(/^https?:\/\//, '') : 'Username-ul e luat'; uMsg.className = uOk ? 'good' : 'bad';
+  };
+  uIn.oninput = () => { clearTimeout(uT); uT = setTimeout(chkU, 350); }; chkU();
+  f.addEventListener('click', e => {
+    const b = e.target.closest('[data-pv] button'); if (b) { $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); return; }
+    if (e.target.closest('[data-x]')) return closeLayer();
+    if (e.target.closest('#pfDel')) { avDel = true; avBlob = null; $('.pav .av', f).outerHTML = avHtml(f.dname.value, null, 'xl'); e.target.closest('#pfDel').remove(); }
+  });
+  $('#pfFile', f).onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    if (file.size > 15e6) return msg('Poza e prea mare (maxim 15 MB).');
+    try { avBlob = await imgToBlob(file); avDel = false; $('.pav .av', f).outerHTML = avHtml(f.dname.value, URL.createObjectURL(avBlob), 'xl'); msg(''); }
+    catch (err) { msg('N-am putut citi poza. Încearcă JPG sau PNG.'); }
+  };
+  if (!first) { const o = $('.ovl', layer); o.addEventListener('mousedown', e => { if (e.target === o) closeLayer(); }); }
+  f.onsubmit = async e => {
+    e.preventDefault();
+    await chkU(); if (!uOk) return msg('Alege alt username.');
+    const btn = $('button[type=submit]', f); btn.disabled = true; msg('');
+    const privacy = Object.fromEntries($$('[data-pv]', f).map(s => [s.dataset.pv, $('button.on', s).dataset.v]));
+    const row = { username: uIn.value, display_name: f.dname.value.trim().slice(0, 40), bio: f.bio.value.trim().slice(0, 160) || null, privacy };
+    try {
+      if (avBlob) {
+        const path = `${USER.id}/avatar`;
+        const up = await SB.storage.from('avatars').upload(path, avBlob, { upsert: true, contentType: avBlob.type, cacheControl: '3600' });
+        if (up.error) throw up.error;
+        row.avatar_url = SB.storage.from('avatars').getPublicUrl(path).data.publicUrl + '?v=' + Date.now();
+      } else if (avDel) { row.avatar_url = null; await SB.storage.from('avatars').remove([`${USER.id}/avatar`]); }
+      const q = PROF ? SB.from('profiles').update({ ...row, updated_at: new Date().toISOString() }).eq('id', USER.id).select().maybeSingle()
+                     : SB.from('profiles').insert({ id: USER.id, ...row }).select().maybeSingle();
+      const { data, error } = await q;
+      if (error) throw error;
+      PROF = data || { ...(PROF || {}), ...row, id: USER.id };
+      closeLayer(); nav(document.body.dataset.page === 'a' ? view.artist : document.body.dataset.page);
+      toast(first ? `Bun venit, @${PROF.username}!` : 'Profil salvat');
+      if (location.hash.startsWith('#/u/')) location.hash = '#/u/' + PROF.username;
+    } catch (err) {
+      const m = String(err.message || err);
+      msg(/duplicate|unique/i.test(m) ? 'Username-ul e luat. Alege altul.' : /mime|type/i.test(m) ? 'Formatul pozei nu e acceptat.' : /size|large/i.test(m) ? 'Poza e prea mare.' : 'Nu s-a putut salva: ' + m);
+    }
+    btn.disabled = false;
+  };
+}
+function withState(o, fn) { const saved = S; S = o; try { return fn(); } finally { S = saved; } }
+async function renderProfile(uname) {
+  app.innerHTML = `<section class="prof"><div class="phead sk"><span class="av xl"></span><div><h1>&nbsp;</h1><p>&nbsp;</p></div></div></section>`;
+  if (!SB) { app.innerHTML = '<section class="prof"><p class="d">Profilurile au nevoie de conexiune.</p></section>'; return; }
+  const tok = ++renderProfile.t;
+  const { data: P, error } = await SB.rpc('profile_view', { uname });
+  if (tok !== renderProfile.t || !location.hash.startsWith('#/u/')) return;
+  if (error || !P) { app.innerHTML = `<section class="prof"><div class="pempty"><b>Profil negăsit</b><p>Nu există niciun profil @${esc(uname)}${error ? ' (sau nu s-a putut încărca)' : ''}.</p><a class="btn" href="#/">Înapoi acasă</a></div></section>`; return; }
+  document.title = `${P.name} (@${P.username}) | Lada cu discografii`;
+  const mine = !!P.me, can = P.can || {};
+  let body = '';
+  if (P.checks || mine) {
+    const O = mine ? S : norm({ checks: P.checks, tiers: P.tiers || {}, unl: P.unl || {}, blind: P.blind || {}, meta: P.meta || {} });
+    const showT = mine || !!P.tiers;
+    const R = withState(O, () => {
+      const g = gStats(), arts = L.artists.map(a => [a, aStats(a)]).filter(x => x[1].pd || x[1].sd || x[1].fd).sort((x, y) => y[1].pd / y[1].p - x[1].pd / x[1].p);
+      const bl = badgeList(), got = bl.filter(b => (O.unl || {})[b.id] || b.cur >= b.max);
+      const recent = uq(Object.keys(O.checks).map(id => ITEM[id]).filter(it => it && it.kind === 'p' && (O.checks[CK(it.id)] || {}).done)).sort((x, y) => (O.checks[CK(y.id)].ts || 0) - (O.checks[CK(x.id)].ts || 0)).slice(0, 12);
+      const tiers = showT ? TIERS.map(([t, c]) => [t, c, uq(Object.keys(O.tiers).filter(id => O.tiers[id] === t).map(id => ITEM[id]).filter(Boolean))]) : null;
+      return { g, arts, bl, got, recent, tiers };
+    });
+    const g = R.g;
+    body += `<div class="kpis pk4">
+      <div class="kpi"><b>${g.pd}<small>/${g.p}</small></b><span>proiecte ascultate</span></div>
+      <div class="kpi"><b>${fmtMin(g.min) || '0 min'}</b><span>de muzică (proiecte)</span></div>
+      <div class="kpi"><b>${g.sd + g.fd}</b><span>single-uri și featuring-uri</span></div>
+      <div class="kpi"><b>${R.got.length}<small>/${R.bl.length}</small></b><span>insigne</span></div></div>`;
+    if (R.recent.length) body += `<h2 class="sec">Ascultate recent</h2><div class="prec">${R.recent.map(it => `<a class="prc" href="#/al/${esc(it.id)}" style="--c:${A[it.a].color}"><span class="cv">${cover(it, 200)}</span><b>${esc(it.t)}</b><span>${esc(A[it.a].name)}</span></a>`).join('')}</div>`;
+    if (R.tiers) body += `<h2 class="sec">Tier list</h2>${R.tiers.some(x => x[2].length) ? `<div class="ptiers">${R.tiers.map(([t, c, L2]) => `<div class="ptr" style="--tc:${c}"><b>${t}</b><div>${L2.map(it => `<a href="#/al/${esc(it.id)}" title="${esc(it.t)} · ${esc(A[it.a].name)}">${cover(it, 120)}</a>`).join('') || '<em>—</em>'}</div></div>`).join('')}</div>` : '<p class="d">Încă nimic în tier list.</p>'}`;
+    else body += lockCard('Tier list-ul și scorurile', P, can.tiers, true);
+    if (R.arts.length) body += `<h2 class="sec">Progres pe artiști</h2><div class="parts">${R.arts.map(([a, s]) => `<a class="par" href="#/a/${a.key}" style="--c:${a.color}"><b>${esc(a.name)}</b><span class="bar"><i style="width:${s.p ? s.pd / s.p * 100 : 0}%"></i></span><em>${s.pd}/${s.p}</em></a>`).join('')}</div>`;
+    if (R.got.length) body += `<h2 class="sec">Insigne <small>${R.got.length} deblocate</small></h2><div class="pbdg">${R.got.map(b => `<span title="${esc(b.t)}: ${esc(b.d)}" style="--c:${b.c || 'var(--ac)'}"><i>${b.ic}</i>${esc(b.t)}</span>`).join('')}</div>`;
+    if (!g.pd && !g.sd && !g.fd) body += `<div class="pempty"><b>Lada e goală deocamdată</b><p>${mine ? 'Bifează primele albume și apar aici.' : esc(P.name) + ' n-a bifat încă nimic.'}</p></div>`;
+  } else body += lockCard('Progresul', P, can.progress);
+  app.innerHTML = `<section class="prof">
+    <div class="phead">${avHtml(P.name, P.avatar, 'xl')}<div class="pht">
+      <h1>${esc(P.name)}</h1><p class="pu">@${esc(P.username)}${P.banned ? ' <span class="pban">suspendat</span>' : ''}</p>
+      ${P.bio ? `<p class="pbio">${esc(P.bio)}</p>` : ''}
+      <p class="psince">Pe Lada din ${fmtDate(String(P.since || '').slice(0, 10))}</p>
+      <div class="pact">${mine ? '<button class="btn sm pri" data-pa="edit">Editează profilul</button>' : ''}
+        <button class="btn sm" data-pa="link">Copiază link-ul</button>
+        ${!mine && USER ? '<button class="btn sm ghost" data-pa="report">⚑ Raportează</button>' : ''}
+        ${ADMIN && !mine ? `<button class="btn sm ghost danger" data-pa="${P.banned ? 'unban' : 'ban'}">${P.banned ? 'Ridică ban-ul' : 'Ban'}</button>` : ''}</div>
+    </div></div>
+    ${mine ? `<div class="pmine">Tu vezi tot. Ceilalți văd: ${PRIV.map(([k, t]) => `<span>${t.split(' ')[0]}: <b>${PLV.find(x => x[0] === ((P.privacy || PDEF)[k] || PDEF[k]))[1]}</b></span>`).join('')} <a href="#" data-pa="edit">schimbă</a></div>` : ''}
+    ${!USER ? `<div class="pcta"><span>Și tu poți avea lada ta: bifezi albume, faci tier list, deblochezi insigne.</span><button class="btn pri sm" data-pa="join">Fă-ți cont gratuit</button></div>` : ''}
+    ${body}</section>`;
+  app.onclick = async e => {
+    const b = e.target.closest('[data-pa]'); if (!b) return; e.preventDefault();
+    const k = b.dataset.pa;
+    if (k === 'edit') return openProfileEdit(false);
+    if (k === 'join') return onboarding('up');
+    if (k === 'link') { try { await navigator.clipboard.writeText(profLink(P.username)); toast('Link copiat'); } catch (err) { prompt('Copiază link-ul:', profLink(P.username)); } return; }
+    if (k === 'report') {
+      const why = prompt(`De ce raportezi profilul @${P.username}? (poză nepotrivită, nume jignitor…)`); if (why == null) return;
+      const { error } = await SB.from('feedback').insert({ user_id: USER.id, who: me().name, type: 'profil', item: '@' + P.username, message: ('Raport profil @' + P.username + ': ' + (why || '-')).slice(0, 4000), page: location.hash });
+      return toast(error ? 'N-am putut trimite raportul' : 'Mulțumim, ne uităm');
+    }
+    if (k === 'ban' || k === 'unban') {
+      if (!confirm(k === 'ban' ? `Dai ban lui @${P.username}? Profilul dispare pentru ceilalți și poza se șterge.` : `Ridici ban-ul lui @${P.username}?`)) return;
+      const { error } = await SB.rpc('admin_ban', { uname: P.username, ban: k === 'ban' });
+      if (!error && k === 'ban') await SB.storage.from('avatars').remove([`${P.id}/avatar`]);
+      toast(error ? 'Eroare: ' + error.message : k === 'ban' ? 'Ban dat' : 'Ban ridicat'); renderProfile(P.username);
+    }
+  };
+}
+renderProfile.t = 0;
+function lockCard(what, P, open, pl) {
+  if (open) return '';
+  return `<div class="plock"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>${what} lui ${esc(P.name)} ${pl ? 'nu sunt publice' : 'nu e public'}</b><span>${USER ? 'Se ' + (pl ? 'văd' : 'vede') + ' doar de prieteni. Prieteniile vin curând pe Lada.' : 'Intră în cont ca să vezi mai mult.'}</span></div></div>`;
 }
 
 /* ---------- temă ---------- */
@@ -1681,6 +1867,7 @@ document.addEventListener('click', e => {
     if (k === 'search') { closeLayer(); return openSearch(); }
     if (k === 'help') { closeLayer(); return openHelp(); }
     if (k === 'export') { closeLayer(); return exportJson(); }
+    if (k === 'editprof') { closeLayer(); return openProfileEdit(!PROF); }
     if (k === 'more') { if ($('.sheet', layer)) return closeLayer(); closeLayer(); return openMore(); }
     if (k === 'artists') { if ($('.mega', layer)) return closeLayer(); closeLayer(); return openArtists(); }
     if (k === 'theme') { closeLayer(); return toggleTheme(); }
@@ -1737,8 +1924,13 @@ route();
 async function onUser(u, ev) {
   const was = USER && USER.id;
   USER = u || null;
-  if (!USER) { S = fresh(); snap(); nav(''); refresh(); return onboarding(); }
-  if (was !== USER.id) { loadState(); if ($('.onb', layer)) { layer.innerHTML = ''; document.body.style.overflow = ''; } route(); await pull(true); checkBadges(); if (!was && ev === 'SIGNED_IN') toast(`Salut, ${me().name}!`); }
+  AUTHK = true;
+  if (!USER) { PROF = null; ADMIN = false; S = fresh(); snap(); nav(''); refresh(); if (location.hash.startsWith('#/u/')) return; return onboarding(); }
+  if (was !== USER.id) {
+    loadState(); if ($('.onb', layer)) { layer.innerHTML = ''; document.body.style.overflow = ''; }
+    await loadProfile(); route(); await pull(true); checkBadges();
+    if (!PROF && loadProfile.ok) openProfileEdit(true); else if (!was && ev === 'SIGNED_IN') toast(`Salut, ${me().name}!`);
+  }
   else nav(document.body.dataset.page === 'a' ? view.artist : '');
 }
 if (!SB) onboarding();
