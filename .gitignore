@@ -10,3 +10,6 @@ desktop.ini
 # originalele mari pentru coperte animate (se pastreaza doar <id>.mp4)
 animate/*_artwork_square*.mp4
 animate/*_animated_square*.mp4
+
+# reparații SQL de unică folosință (rulate deja în Supabase)
+supabase-fix-*.sql

@@ -16,6 +16,12 @@ create unique index if not exists friendships_pair on public.friendships (least(
 create index if not exists friendships_addr on public.friendships (addressee);
 alter table public.friendships enable row level security;
 
+-- numărul de cereri trimise și neacceptate (funcție separată, ca politica să nu se citească pe ea însăși)
+create or replace function public.my_pending_out() returns int
+language sql stable security definer set search_path = public as $$
+  select count(*)::int from public.friendships where requester = auth.uid() and status = 'pending';
+$$;
+
 drop policy if exists "prieteni: văd ce mă privește"    on public.friendships;
 drop policy if exists "prieteni: trimit cereri"          on public.friendships;
 drop policy if exists "prieteni: accept cererile primite" on public.friendships;
@@ -26,7 +32,7 @@ create policy "prieteni: trimit cereri" on public.friendships for insert to auth
   with check (requester = (select auth.uid()) and status = 'pending'
     and exists (select 1 from public.profiles where id = addressee and not banned)
     and exists (select 1 from public.profiles where id = (select auth.uid()) and not banned)
-    and (select count(*) from public.friendships f where f.requester = (select auth.uid()) and f.status = 'pending') < 50);
+    and public.my_pending_out() < 50);
 create policy "prieteni: accept cererile primite" on public.friendships for update to authenticated
   using (addressee = (select auth.uid()) and status = 'pending')
   with check (addressee = (select auth.uid()) and status = 'accepted');
