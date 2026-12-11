@@ -1,0 +1,93 @@
+// Datele și desenul cardului de profil (folosit de /api/og și /api/u)
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+export const SB_URL = 'https://bjonpwvdsbbpetfzuilc.supabase.co';
+export const SB_KEY = 'sb_publishable_oFJ1VJIZ08hxabXVRYEHSA_2DK-vHBv'; // cheie publică (aceeași ca în config.js)
+export const SITE = 'https://lada-cu-discografii.vercel.app';
+
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const cleanUser = u => String(u || '').toLowerCase().replace(/[^a-z0-9_.]/g, '').slice(0, 20);
+
+export async function getProfile(uname) {
+  if (!uname) return null;
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/profile_view`, {
+    method: 'POST', headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ uname })
+  });
+  if (!r.ok) return null;
+  const p = await r.json();
+  return p && p.username ? p : null;
+}
+
+export function summary(p) {
+  const out = [];
+  if (p.checks) {
+    const n = Object.entries(p.checks).filter(([k, v]) => k.includes('-p-') && v && v.done !== false).length;
+    out.push([n, n === 1 ? 'proiect ascultat' : 'proiecte ascultate']);
+    const b = Object.keys(p.unl || {}).length; if (b) out.push([b, b === 1 ? 'insignă' : 'insigne']);
+  }
+  if (p.friends != null) out.push([p.friends, p.friends === 1 ? 'prieten' : 'prieteni']);
+  return out;
+}
+
+let FONTS = null;
+export function fonts() {
+  if (FONTS) return FONTS;
+  const f = n => readFileSync(join(process.cwd(), 'fonts', n));
+  FONTS = [
+    { name: 'Anton', data: f('Anton-Regular.ttf'), weight: 400, style: 'normal' },
+    { name: 'Manrope', data: f('manrope-latin-500-normal.woff'), weight: 500, style: 'normal' },
+    { name: 'Manrope', data: f('manrope-latin-ext-500-normal.woff'), weight: 500, style: 'normal' },
+    { name: 'Manrope', data: f('manrope-latin-800-normal.woff'), weight: 800, style: 'normal' },
+    { name: 'Manrope', data: f('manrope-latin-ext-800-normal.woff'), weight: 800, style: 'normal' }
+  ];
+  return FONTS;
+}
+
+async function avatarData(url) { // satori nu citește webp, deci îl trimitem doar dacă e jpg/png
+  if (!url) return null;
+  try {
+    const r = await fetch(url); if (!r.ok) return null;
+    const t = (r.headers.get('content-type') || '').split(';')[0];
+    if (!/image\/(png|jpe?g)/.test(t)) return null;
+    return `data:${t};base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`;
+  } catch (e) { return null; }
+}
+
+const h = (type, style, ...children) => ({ type, props: { style, children: children.flat().filter(c => c !== null && c !== undefined && c !== false) } });
+const img = (src, style) => ({ type: 'img', props: { src, style } });
+const AC = '#5fd4ff';
+const TAG = { founder: ['FOUNDER', '✦', 'linear-gradient(135deg,#ffe58a,#f5b83d)', '#1a1200'], og: ['OG', '★', '#2a2a33', '#f1efe9'], mod: ['MODERATOR', '⚑', '#2a2a33', '#f1efe9'] };
+const CHECK = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#3ea6ff" d="M12 2l2.4 1.8 3-.2 1 2.8 2.6 1.6-.7 2.9L21.5 12l-1.2 2.7.7 2.9-2.6 1.6-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8L3 16l.7-2.9L2.5 12l1.2-2.7L3 6.4l2.6-1.6 1-2.8 3 .2z"/><path d="m8 12.2 2.7 2.7L16.2 9.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>').toString('base64');
+const LOGO = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#111"/><circle cx="32" cy="32" r="25" fill="none" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="32" cy="32" r="20" fill="none" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="32" cy="32" r="10" fill="#5fd4ff"/><circle cx="32" cy="32" r="2.5" fill="#111"/></svg>').toString('base64');
+
+// Desenul (1200×630) – același stil ca site-ul
+export async function cardTree(p) {
+  const av = p ? await avatarData(p.avatar) : null;
+  const name = p ? p.name : 'Lada cu discografii';
+  const big = name.length > 14 ? (name.length > 20 ? 64 : 80) : 104;
+  const stats = p ? summary(p) : [];
+  return h('div', { width: 1200, height: 630, display: 'flex', flexDirection: 'column', background: '#0b0b0d', color: '#f1efe9', fontFamily: 'Manrope', position: 'relative', padding: '46px 56px' },
+    h('div', { position: 'absolute', top: -260, right: -200, width: 760, height: 760, borderRadius: 760, background: 'radial-gradient(circle, rgba(95,212,255,.30), rgba(95,212,255,0) 68%)', display: 'flex' }),
+    h('div', { position: 'absolute', bottom: -300, left: -180, width: 640, height: 640, borderRadius: 640, background: 'radial-gradient(circle, rgba(255,90,140,.16), rgba(255,90,140,0) 70%)', display: 'flex' }),
+    // colț stânga sus: logo + nume platformă
+    h('div', { display: 'flex', alignItems: 'center', gap: 14 },
+      img(LOGO, { width: 46, height: 46 }),
+      h('div', { display: 'flex', fontFamily: 'Anton', fontSize: 30, letterSpacing: 1 }, h('span', { color: '#f1efe9' }, 'LADA'), h('span', { color: '#9a98a3', marginLeft: 10 }, 'CU DISCOGRAFII'))),
+    // mijloc: avatar + nume
+    h('div', { display: 'flex', alignItems: 'center', gap: 48, flex: 1 },
+      av ? img(av, { width: 250, height: 250, borderRadius: 250, objectFit: 'cover', border: `7px solid ${AC}` })
+         : h('div', { width: 250, height: 250, borderRadius: 250, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg,#5fd4ff,#c08cff)', color: '#000', fontFamily: 'Anton', fontSize: 130, border: `7px solid ${AC}` }, (name.trim()[0] || '?').toUpperCase()),
+      h('div', { display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 },
+        h('div', { display: 'flex', alignItems: 'center' },
+          h('div', { fontFamily: 'Anton', fontSize: big, lineHeight: 1, textTransform: 'uppercase', display: 'flex' }, name),
+          p && p.verified ? img(CHECK, { width: big * .55, height: big * .55, marginLeft: 14 }) : null),
+        p ? h('div', { fontSize: 34, fontWeight: 800, color: AC, marginTop: 10, display: 'flex' }, '@' + p.username) : h('div', { fontSize: 30, color: '#9a98a3', marginTop: 10, display: 'flex' }, 'Discografii rap complete, bifate album cu album'),
+        p && (p.tags || []).length ? h('div', { display: 'flex', gap: 10, marginTop: 16 }, (p.tags || []).map(t => { const [l, i, bg, fg] = TAG[t] || [String(t).toUpperCase(), '•', '#2a2a33', '#f1efe9']; return h('div', { display: 'flex', alignItems: 'center', gap: 8, padding: '7px 16px', borderRadius: 99, background: bg, color: fg, fontSize: 20, fontWeight: 800, letterSpacing: 2 }, l); })) : null,
+        stats.length ? h('div', { display: 'flex', gap: 34, marginTop: 26 }, stats.map(([n, l]) => h('div', { display: 'flex', flexDirection: 'column' }, h('div', { fontFamily: 'Anton', fontSize: 50, lineHeight: 1, display: 'flex' }, String(n)), h('div', { fontSize: 19, color: '#9a98a3', fontWeight: 500, display: 'flex' }, l)))) : null)),
+    // colțurile de jos: link + logo
+    h('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
+      h('div', { fontSize: 22, fontWeight: 800, color: AC, display: 'flex' }, p ? `lada-cu-discografii.vercel.app/u/${p.username}` : 'lada-cu-discografii.vercel.app'),
+      h('div', { display: 'flex', alignItems: 'center', gap: 10, color: '#9a98a3', fontSize: 18, fontWeight: 800, letterSpacing: 2 }, 'LADA', img(LOGO, { width: 30, height: 30 }))));
+}

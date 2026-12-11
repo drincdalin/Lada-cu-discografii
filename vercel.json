@@ -37,7 +37,12 @@
   "rewrites": [
     {
       "source": "/u/:name",
-      "destination": "/"
+      "destination": "/api/u?name=:name"
     }
-  ]
+  ],
+  "functions": {
+    "api/og.js": {
+      "includeFiles": "fonts/**"
+    }
+  }
 }

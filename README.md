@@ -4,7 +4,7 @@
 
 # Lada cu discografii
 
-**Un fel de Letterboxd pentru rap.** Bifezi ce ai ascultat, dai scor pieselor, îți faci tier list-ul și joci blind test, iar progresul e salvat în cont, pe orice dispozitiv.
+**Un fel de Letterboxd pentru rap.** Bifezi ce ai ascultat, dai scor pieselor, îți faci tier list-ul și joci blind test. Ai profil public, prieteni, feed cu ce ascultă ei și clasament între voi, iar progresul e salvat în cont, pe orice dispozitiv.
 
 [**🎧 Deschide site-ul →**](https://lada-cu-discografii.vercel.app)
 
@@ -36,6 +36,12 @@ Lada are discografia completă a 18 artiști de rap: albume de studio, mixtape-u
 | 🏅 **Insigne** | Bronz, argint, aur și diamant, plus câteva secrete. Se deblochează singure. |
 | 📊 **Statistici** | Progres pe artist, ore lună de lună, distribuția scorurilor, curiozități. |
 | ☁️ **Cont și sincronizare** | Email și parolă sau Google. Progresul se sincronizează între laptop, telefon și tabletă și merge și offline. |
+| 👤 **Profil public** | Username, poză, descriere și o pagină `/u/username` cu statistici, tier list, insigne și ce ai ascultat recent. Bifă albastră pentru emailul verificat. |
+| 🤝 **Prieteni** | Cereri de prietenie cu acceptare, căutare după username sau nume, listă de prieteni. |
+| 📰 **Feed** | Ce au ascultat prietenii, cu scor și tier, pe pagina Prieteni și pe Acasă. Pe fiecare album vezi și care prieteni l-au ascultat. |
+| 🥇 **Clasament între prieteni** | Pe luna asta sau total, după proiecte sau după ore ascultate. |
+| 🔒 **Confidențialitate** | Pentru progres, scoruri, activitate și note alegi Public, Prieteni sau Doar eu. Regulile sunt puse în baza de date, nu doar în site. |
+| 🔗 **Card de share** | Când trimiți link-ul de profil pe WhatsApp, Instagram sau Discord apare un card cu numele, poza, tag-urile și statisticile tale. |
 
 <!-- CAPTURI: când există docs/acasa.png, docs/album.png, docs/insigne.png și docs/blind.png, scoate comentariul din jurul blocului de mai jos.
 <div align="center">
@@ -49,6 +55,8 @@ Lada are discografia completă a 18 artiști de rap: albume de studio, mixtape-u
 - **Frontend:** HTML, CSS și JavaScript simplu, fără framework și fără build. `index.html` + `app.js` + `style.css`, iar datele stau în `data.js`.
 - **Date:** discografiile vin de pe Spotify (paginile publice), completate cu date de la Apple Music și research manual.
 - **Conturi și progres:** [Supabase](https://supabase.com). Auth cu email/parolă și Google, iar progresul fiecărui cont e un document JSON protejat cu Row Level Security. Sincronizarea unește modificările de pe mai multe dispozitive bifă cu bifă.
+- **Partea socială:** profiluri, prietenii și poze de profil tot în Supabase (tabele + Storage). Progresul altcuiva nu se citește niciodată direct: trece prin funcții SQL care îl filtrează după setările de confidențialitate și după prietenie.
+- **Carduri de share:** o funcție Vercel (`api/og.js`, cu `@vercel/og`) desenează imaginea de previzualizare pentru fiecare profil.
 - **Hosting:** [Vercel](https://vercel.com).
 
 ```
@@ -58,8 +66,11 @@ Lada are discografia completă a 18 artiști de rap: albume de studio, mixtape-u
 ├── data.js                 discografiile
 ├── config.js               adresa proiectului Supabase + cheia publică
 ├── animate/                coperți animate
+├── discografie/            pagini statice pe artist (pentru Google)
+├── api/                    funcțiile Vercel: previzualizarea profilurilor (/u/username)
+├── fonts/                  fonturile folosite de cardurile de share
 ├── confidentialitate.html  politica de confidențialitate
-└── supabase.sql            tabelele și regulile de acces pentru Supabase
+└── supabase*.sql           tabelele și regulile de acces pentru Supabase (conturi, profiluri, prieteni, activitate, tag-uri)
 ```
 
 ## Rulare locală
@@ -68,7 +79,7 @@ Lada are discografia completă a 18 artiști de rap: albume de studio, mixtape-u
 npx http-server -p 5500 -c-1
 ```
 
-Apoi deschide <http://127.0.0.1:5500>. Pe Windows merge și dublu-click pe `Porneste site-ul.bat`.
+Apoi deschide <http://127.0.0.1:5500>. Pe Windows merge și dublu-click pe `Porneste site-ul.bat`. Cardurile de share (`/api`) merg doar pe Vercel.
 
 ## Mulțumiri și drepturi
 

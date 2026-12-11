@@ -1,0 +1,9 @@
+{
+  "name": "lada-cu-discografii",
+  "private": true,
+  "type": "module",
+  "description": "Discografii rap complete, bifate album cu album. Funcțiile din /api fac previzualizarea profilurilor.",
+  "dependencies": {
+    "@vercel/og": "0.8.6"
+  }
+}

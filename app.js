@@ -534,6 +534,23 @@ au.onpause = () => { $('#plIcon').innerHTML = '<path d="M7 4v16l13-8z"/>'; docum
 au.ontimeupdate = () => { $('#plProg').style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + '%'; };
 au.onended = () => { if (qi < queue.length - 1) { qi++; playCur(); } else { au.pause(); } };
 $('#plPlay').onclick = () => au.paused ? au.play() : au.pause();
+// volum (salvat în browser; pe iPhone volumul îl controlează doar butoanele telefonului)
+let VOL = 0.8; try { const v = parseFloat(localStorage.getItem('lada-vol')); if (v >= 0 && v <= 1) VOL = v; } catch (e) {}
+function setVol(v, keep) {
+  VOL = Math.max(0, Math.min(1, v)); au.volume = VOL; try { bau.volume = VOL; } catch (e) {}
+  const r = $('#plVol'); if (r && !keep) r.value = VOL;
+  $('#plVolB').innerHTML = VOL === 0 ? '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></svg>' : `<svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/>${VOL > .05 ? '<path d="M15.5 8.5a5 5 0 0 1 0 7"/>' : ''}${VOL > .5 ? '<path d="M19 5a10 10 0 0 1 0 14"/>' : ''}</svg>`;
+  try { localStorage.setItem('lada-vol', VOL); } catch (e) {}
+}
+let VOL0 = VOL;
+$('#plVol').oninput = e => setVol(+e.target.value, true);
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+$('#plVolB').onclick = () => {
+  if (matchMedia('(pointer:coarse)').matches) { if (IOS) return toast('Pe iPhone volumul se reglează din butoanele telefonului'); $('.plVol').classList.toggle('open'); return; }
+  if (VOL > 0) { VOL0 = VOL; setVol(0); } else setVol(VOL0 || .8);
+};
+$('#player').addEventListener('wheel', e => { if (e.target.closest('.plVol')) { e.preventDefault(); setVol(VOL + (e.deltaY < 0 ? .05 : -.05)); } }, { passive: false });
+setVol(VOL);
 $('#plNext').onclick = () => { if (qi < queue.length - 1) { qi++; playCur(); } };
 $('#plPrev').onclick = () => { if (au.currentTime > 3 || qi === 0) au.currentTime = 0; else { qi--; playCur(); } };
 $('#plX').onclick = () => { au.pause(); au.removeAttribute('src'); nowId = null; nowIdx = -1; $('#player').hidden = true; document.body.classList.remove('pl', 'playing'); markPlaying(); };
@@ -807,7 +824,12 @@ function renderAlbum(id, keep) {
     big(); if (!silent) { const sv = $('#sv'); sv.textContent = 'salvat ✓'; sv.classList.add('on'); clearTimeout(saveT); saveT = setTimeout(() => sv.classList.remove('on'), 1400); }
   };
   big();
-  K.oninput = T.oninput = () => persist();
+  const fixKT = () => {
+    if (T.value !== '') { const t = Math.max(1, Math.round(+T.value) || 1); if (+T.value !== t) T.value = t; K.max = t; }
+    if (K.value !== '') { let k = Math.max(0, Math.round(+K.value) || 0); if (T.value !== '' && k > +T.value) { k = +T.value; toast(`Maxim ${k}: nu poți păstra mai multe piese decât are albumul`); } if (+K.value !== k) K.value = k; }
+  };
+  if (T.value !== '') K.max = T.value;
+  K.oninput = T.oninput = () => { fixKT(); persist(); };
   D.onchange = () => persist();
   NO.onchange = () => { D.disabled = NO.checked; if (NO.checked) D.value = ''; persist(); };
   let nT; $('#dN').oninput = () => { clearTimeout(nT); nT = setTimeout(persist, 500); };
@@ -1314,6 +1336,9 @@ const PRIV = [['progress', 'Progres și statistici', 'Ce ai ascultat, ore, progr
 const PDEF = { progress: 'friends', tiers: 'friends', activity: 'friends', notes: 'private' };
 const PLV = [['public', 'Public'], ['friends', 'Prieteni'], ['private', 'Doar eu']];
 const RESERVED = new Set(['admin', 'admini', 'root', 'lada', 'discografie', 'discografii', 'api', 'u', 'null', 'undefined', 'support', 'help', 'login', 'settings', 'setari', 'profil']);
+const VCHK = '<svg class="vchk" viewBox="0 0 24 24" aria-label="Verificat"><title>Email verificat</title><path d="M12 2l2.4 1.8 3-.2 1 2.8 2.6 1.6-.7 2.9L21.5 12l-1.2 2.7.7 2.9-2.6 1.6-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8L3 16l.7-2.9L2.5 12l1.2-2.7L3 6.4l2.6-1.6 1-2.8 3 .2z"/><path d="m8 12.2 2.7 2.7L16.2 9.4" class="ck"/></svg>';
+const TAGL = { founder: ['Founder', '✦'], og: ['OG', '★'], mod: ['Moderator', '⚑'] };
+const tagsHtml = t => (t || []).length ? `<span class="ptags">${t.map(x => { const [l, i] = TAGL[x] || [x, '•']; return `<span class="ptag t-${esc(x)}"><i>${i}</i>${esc(l)}</span>`; }).join('')}</span>` : '';
 const profLink = u => `${location.origin}/u/${u}`;
 function avHtml(name, url, cls = '') {
   const i = esc((name || '?').trim()[0] || '?').toUpperCase();
@@ -1335,9 +1360,7 @@ async function imgToBlob(file) {
     const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
     const s = Math.min(img.naturalWidth, img.naturalHeight), N = 320, c = document.createElement('canvas'); c.width = c.height = N;
     c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, N, N);
-    let b = await new Promise(ok => c.toBlob(ok, 'image/webp', .85));
-    if (!b || b.type !== 'image/webp') b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .86));
-    return b;
+    return await new Promise(ok => c.toBlob(ok, 'image/jpeg', .87)); // jpg: merge și în previzualizările de link
   } finally { URL.revokeObjectURL(url); }
 }
 function openProfileEdit(first) {
@@ -1353,6 +1376,7 @@ function openProfileEdit(first) {
       <div><label class="btn sm">Alege o poză<input type="file" accept="image/*" id="pfFile" hidden></label>
       ${p.avatar_url ? '<button type="button" class="btn sm ghost" id="pfDel">Scoate poza</button>' : ''}
       <small>Orice poză vrei. Pozele explicite sau jignitoare înseamnă ban.</small></div></div>
+    ${USER.email_confirmed_at ? '' : `<div class="pfv"><span>${VCHK}<b>Verifică-ți emailul</b> ca să primești bifa pe profil.</span><button type="button" class="btn sm" id="pfVer">Trimite-mi emailul</button></div>`}
     <label class="pf">Nume afișat<input name="dname" maxlength="40" required value="${esc(p.display_name || me().name || '')}"></label>
     <label class="pf">Username<div class="unw"><span>@</span><input name="user" maxlength="20" required value="${esc(sug)}" spellcheck="false" autocapitalize="off"></div><em id="pfU"></em></label>
     <label class="pf">Despre tine <small>(opțional)</small><textarea name="bio" maxlength="160" rows="2" placeholder="Ce asculți, ce artist e top 1…">${esc(p.bio || '')}</textarea></label>
@@ -1381,6 +1405,7 @@ function openProfileEdit(first) {
   f.addEventListener('click', e => {
     const b = e.target.closest('[data-pv] button'); if (b) { $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); return; }
     if (e.target.closest('[data-x]')) return closeLayer();
+    if (e.target.closest('#pfVer')) { const b2 = e.target.closest('#pfVer'); b2.disabled = true; SB.auth.resend({ type: 'signup', email: USER.email, options: { emailRedirectTo: location.origin + '/' } }).then(({ error }) => { msg(error ? 'N-am putut trimite emailul: ' + error.message : `Ți-am trimis un email pe ${USER.email}. Apasă pe link din el și bifa apare singură.`, !error); b2.disabled = false; }); }
     if (e.target.closest('#pfDel')) { avDel = true; avBlob = null; $('.pav .av', f).outerHTML = avHtml(f.dname.value, null, 'xl'); e.target.closest('#pfDel').remove(); }
   });
   $('#pfFile', f).onchange = async e => {
@@ -1417,6 +1442,33 @@ function openProfileEdit(first) {
     }
     btn.disabled = false;
   };
+}
+function openShare(P) {
+  const link = profLink(P.username), img = `/api/og?u=${encodeURIComponent(P.username)}&t=${Date.now() >> 16}`;
+  layer.innerHTML = `<div class="ovl"><div class="shr"><button class="ib shx" data-sx="x" title="Închide"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h3>Distribuie profilul</h3>
+    <div class="shc"><img src="${img}" alt="Cardul profilului ${esc(P.name)}" onerror="this.closest('.shc').classList.add('noimg')"><div class="shf">${avHtml(P.name, P.avatar, 'big')}<b>${esc(P.name)}${P.verified ? VCHK : ''}</b><span>@${esc(P.username)}</span></div></div>
+    <p class="d">Așa arată link-ul când îl trimiți pe WhatsApp, Instagram sau Discord.</p>
+    <div class="shb"><button class="btn pri" data-sx="send">Trimite</button><button class="btn" data-sx="copy">Copiază link-ul</button><a class="btn" data-sx="dl" href="${img}" download="lada-${esc(P.username)}.png">Descarcă cardul</a></div>
+    <code>${esc(link.replace(/^https?:\/\//, ''))}</code></div></div>`;
+  document.body.style.overflow = 'hidden';
+  const o = $('.ovl', layer);
+  o.addEventListener('click', async e => {
+    if (e.target === o || e.target.closest('[data-sx=x]')) return closeLayer();
+    const b = e.target.closest('[data-sx]'); if (!b) return;
+    const k = b.dataset.sx;
+    if (k === 'copy') { try { await navigator.clipboard.writeText(link); toast('Link copiat'); } catch (err) { prompt('Copiază link-ul:', link); } }
+    if (k === 'send') {
+      const data = { title: `${P.name} pe Lada cu discografii`, text: `Uite ce am ascultat pe Lada cu discografii:`, url: link };
+      try {
+        const r = await fetch(img); const blob = r.ok ? await r.blob() : null;
+        const file = blob && blob.type.startsWith('image/') ? new File([blob], `lada-${P.username}.png`, { type: blob.type }) : null;
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ ...data, files: [file] });
+        else if (navigator.share) await navigator.share(data);
+        else { await navigator.clipboard.writeText(link); toast('Link copiat (browserul nu are meniu de trimis)'); }
+      } catch (err) { if (err && err.name !== 'AbortError') { try { await navigator.clipboard.writeText(link); toast('Link copiat'); } catch (e2) {} } }
+    }
+  });
 }
 function withState(o, fn) { const saved = S; S = o; try { return fn(); } finally { S = saved; } }
 async function renderProfile(uname) {
@@ -1456,13 +1508,14 @@ async function renderProfile(uname) {
   } else body += lockCard('Progresul', P, can.progress);
   app.innerHTML = `<section class="prof">
     <div class="phead">${avHtml(P.name, P.avatar, 'xl')}<div class="pht">
-      <h1>${esc(P.name)}</h1><p class="pu">@${esc(P.username)}${P.banned ? ' <span class="pban">suspendat</span>' : ''}</p>
+      <h1>${esc(P.name)}${P.verified ? VCHK : ''}</h1><p class="pu">@${esc(P.username)}${P.banned ? ' <span class="pban">suspendat</span>' : ''}</p>
+      ${tagsHtml(P.tags)}
       ${P.bio ? `<p class="pbio">${esc(P.bio)}</p>` : ''}
       <p class="psince">Pe Lada din ${fmtDate(String(P.since || '').slice(0, 10))}${P.friends != null ? ` · <a href="${mine ? '#/prieteni' : '#'}" ${mine ? '' : 'onclick="return false"'}>${P.friends} ${P.friends === 1 ? 'prieten' : 'prieteni'}</a>` : ''}</p>
       <div class="pact">${mine ? '<button class="btn sm pri" data-pa="edit">Editează profilul</button>' : ''}
         ${!mine && USER && PROF && P.rel ? frBtns(P.rel, P.id, P.username) : ''}
         ${!mine && USER && !PROF ? '<button class="btn sm pri" data-act="editprof">Fă-ți profil ca să-l adaugi</button>' : ''}
-        <button class="btn sm" data-pa="link">Copiază link-ul</button>
+        <button class="btn sm" data-pa="share"><svg viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></svg> Distribuie</button>
         ${!mine && USER ? '<button class="btn sm ghost" data-pa="report">⚑ Raportează</button>' : ''}
         ${ADMIN && !mine ? `<button class="btn sm ghost danger" data-pa="${P.banned ? 'unban' : 'ban'}">${P.banned ? 'Ridică ban-ul' : 'Ban'}</button>` : ''}</div>
     </div></div>
@@ -1476,6 +1529,7 @@ async function renderProfile(uname) {
     const k = b.dataset.pa;
     if (k === 'edit') return openProfileEdit(false);
     if (k === 'join') return onboarding('up');
+    if (k === 'share') return openShare(P);
     if (k === 'link') { try { await navigator.clipboard.writeText(profLink(P.username)); toast('Link copiat'); } catch (err) { prompt('Copiază link-ul:', profLink(P.username)); } return; }
     if (k === 'report') {
       const why = prompt(`De ce raportezi profilul @${P.username}? (poză nepotrivită, nume jignitor…)`); if (why == null) return;
@@ -1527,9 +1581,10 @@ function frBtns(rel, id, u, sm = 'sm') {
   return `<button class="btn ${sm} pri" data-fa="add" ${d}>+ Adaugă prieten</button>`;
 }
 function frRow(f, btns = true) {
-  return `<div class="frw"><a href="#/u/${esc(f.username)}" class="frp">${avHtml(f.name, f.avatar)}<span><b>${esc(f.name)}</b><small>@${esc(f.username)}</small></span></a>${btns ? `<div class="frb">${frBtns(f.rel, f.id, f.username)}</div>` : ''}</div>`;
+  return `<div class="frw"><a href="#/u/${esc(f.username)}" class="frp">${avHtml(f.name, f.avatar)}<span><b>${esc(f.name)}${f.verified ? VCHK : ''}${(f.tags || []).includes('founder') ? ' <em class="ftag">Founder</em>' : ''}</b><small>@${esc(f.username)}</small></span></a>${btns ? `<div class="frb">${frBtns(f.rel, f.id, f.username)}</div>` : ''}</div>`;
 }
 async function renderFriends() {
+  feedN = 5;
   if (!USER) { app.innerHTML = ''; return onboarding(); }
   const head = `<section class="frs"><h1 class="pgt">Prieteni</h1>`;
   if (!PROF) { app.innerHTML = head + `<div class="pempty"><b>Întâi profilul</b><p>Ca să-ți găsească prietenii, ai nevoie de un username.</p><button class="btn pri" data-act="editprof">Fă-ți profilul</button></div></section>`; return; }
@@ -1561,6 +1616,7 @@ async function renderFriends() {
   };
   draw();
   app.onclick = async e => {
+    if (e.target.closest('[data-fmore]')) { feedN = Math.min(20, feedN + 5); $('#fdx').innerHTML = feedHtml(); return; }
     const b = e.target.closest('[data-fa]'); if (!b) return; e.preventDefault();
     if (b.dataset.fa === 'copy') { try { await navigator.clipboard.writeText(profLink(PROF.username)); toast('Link copiat'); } catch (err) { prompt('Copiază link-ul:', profLink(PROF.username)); } return; }
     b.disabled = true;
@@ -1570,9 +1626,10 @@ async function renderFriends() {
   bindLb(app);
   await Promise.all([loadFriends(), loadFeed(true)]); if (location.hash === '#/prieteni') { const y = scrollY; draw(); scrollTo(0, y); }
 }
+let feedN = 5;
 function feedHtml() {
-  const ev = feedEvents(30);
-  if (ev.length) return ev.map(evHtml).join('');
+  const ev = feedEvents(feedN + 1);
+  if (ev.length) return ev.slice(0, feedN).map(evHtml).join('') + (ev.length > feedN && feedN < 20 ? `<button class="btn sm fmore" data-fmore>Mai multe</button>` : '');
   return FR.some(f => f.rel === 'friends') ? '<p class="d">Prietenii tăi n-au bifat nimic de curând (sau își țin activitatea privată).</p>' : '<p class="d">Aici apare ce ascultă prietenii tăi. Adaugă câțiva mai jos.</p>';
 }
 
@@ -1644,7 +1701,7 @@ function bindLb(root) {
 async function homeFriends() { // secțiunea „Ce ascultă prietenii” de pe Acasă
   const box = $('#homefr'); if (!box || !USER || !PROF) return;
   await loadFeed(); if (!$('#homefr')) return;
-  const ev = feedEvents(6);
+  const ev = feedEvents(4);
   if (!ev.length) { box.innerHTML = ''; return; }
   box.innerHTML = `<h2 class="sec">Ce ascultă prietenii <a class="more" href="#/prieteni">tot feed-ul →</a></h2><div class="feed hf">${ev.map(evHtml).join('')}</div>`;
 }
@@ -1898,7 +1955,7 @@ function renderBadges() {
 }
 
 /* ---------- blind test ---------- */
-const bau = new Audio(); bau.preload = 'auto';
+const bau = new Audio(); bau.preload = 'auto'; bau.volume = typeof VOL === 'number' ? VOL : 1;
 let BL = { mode: 'album', easy: true, arts: null, rounds: 10, types: 'all', era: 'all' };
 const BTYPES = [['all', 'Tot'], ['album', 'Albume de studio'], ['mixtape', 'Mixtape-uri'], ['ep', 'EP-uri'], ['collab', 'Colaborări']];
 const BERAS = [['all', 'Toți anii', 0, 9999], ['new', '2024–2026', 2024, 9999], ['mid', '2020–2023', 2020, 2023], ['old', '2015–2019', 2015, 2019], ['og', 'Înainte de 2015', 0, 2014]];
@@ -2090,6 +2147,8 @@ document.addEventListener('keydown', e => {
   else if (k === '?') openHelp();
   else if (k === 'n') $('#plNext').click();
   else if (k === 'p') $('#plPrev').click();
+  else if (k === '+' || k === '=') { setVol(VOL + .1); toast('Volum ' + Math.round(VOL * 100) + '%'); }
+  else if (k === '-') { setVol(VOL - .1); toast('Volum ' + Math.round(VOL * 100) + '%'); }
   else if (/^[1-9]$/.test(k) && L.artists[+k - 1]) location.hash = '#/a/' + L.artists[+k - 1].key;
 });
 window.addEventListener('storage', e => { if (me() && e.key === ckey() && e.newValue) { try { S = norm(JSON.parse(e.newValue)); snap(); refresh(); } catch (err) {} } });
