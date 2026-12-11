@@ -1,0 +1,11 @@
+*.bat
+*.sql
+lada-*.json
+_raw
+_de_sters
+animate/CITESTE.txt
+CITESTE.txt
+docs
+README.md
+LICENSE
+.gitignore

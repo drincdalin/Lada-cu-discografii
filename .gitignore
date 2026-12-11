@@ -1,0 +1,8 @@
+# fișiere de lucru, nu țin de site
+lada-*.json
+_raw/
+_de_sters/
+.vercel/
+node_modules/
+Thumbs.db
+desktop.ini

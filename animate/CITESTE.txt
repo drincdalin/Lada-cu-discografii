@@ -1,0 +1,14 @@
+﻿COPERTI ANIMATE
+
+Pune aici copertile animate (mp4, webm sau gif).
+Numele fisierului = id-ul albumului, de ex. yeat-p-album-adl-2026.mp4
+Id-ul exact il vezi pe pagina albumului, la butonul cu stea din coltul copertei.
+
+Daca ai un fisier mare (zeci-sute de MB), pune-l aici cu orice nume si spune-i lui Claude:
+il comprima (1-5 MB) si il redenumeste. Originalul se poate sterge dupa aceea.
+
+Coperti animate acum (16):
+Yeat: ADL, AftërLyfe, 2093, 2093 (P2), Lyfë, 2 Alivë, 2 Alivë (Geëk Pack), Dangerous Summer
+Don Toliver: OCTANE, Life of a DON, Love Sick (Deluxe)
+Drake: Certified Lover Boy, Honestly Nevermind, Dark Lane Demo Tapes
+Future: I NEVER LIKED YOU, MIXTAPE PLUTO
