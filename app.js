@@ -228,8 +228,27 @@ function nav(cur) {
     <a href="#/vs" class="${cur === 'vs' ? 'on' : ''}">Comparații</a>
     <a href="#/blind" class="${cur === 'blind' ? 'on' : ''}">Blind test</a>
     <a href="#/insigne" class="${cur === 'insigne' ? 'on' : ''}">Insigne</a>`;
+  const more = ['stats', 'vs', 'blind', 'insigne'].includes(cur);
+  const tb = $('#tabbar');
+  if (tb) tb.innerHTML = `<a href="#/" class="${cur === 'home' ? 'on' : ''}"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Acasă</span></a>
+    <button data-act="artists" class="${ca ? 'on' : ''}" style="--c:${ca ? ca.color : 'var(--ac)'}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>${ca ? esc(ca.name.length > 10 ? ca.name.split(' ')[0] : ca.name) : 'Artiști'}</span></button>
+    <button data-act="pick" class="mid"><i><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></svg></i><span>Alege-mi</span></button>
+    <a href="#/top" class="${cur === 'top' ? 'on' : ''}"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Clasament</span></a>
+    <button data-act="more" class="${more ? 'on' : ''}"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>${more ? ({ stats: 'Statistici', vs: 'Comparații', blind: 'Blind test', insigne: 'Insigne' })[cur] : 'Mai mult'}</span></button>`;
   const m = me();
   $('#bMe').innerHTML = m ? `<span class="av">${esc(m.name.trim()[0] || '?').toUpperCase()}<i class="sy ${syncSt}"></i></span><span class="nm">${esc(m.name)}</span>` : '<span class="av">?</span><span class="nm">Intră</span>';
+}
+function openMore() {
+  const cur = document.body.dataset.page;
+  const L2 = [['#/stats', 'stats', 'Statistici', 'Progres, ore, scoruri', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
+    ['#/vs', 'vs', 'Comparații', 'Doi artiști față în față', '<path d="M7 7h11l-3-3M17 17H6l3 3"/>'],
+    ['#/blind', 'blind', 'Blind test', 'Ghicește piesa după 30s', '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/>'],
+    ['#/insigne', 'insigne', 'Insigne', 'Ce ai deblocat până acum', '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>']];
+  layer.innerHTML = `<div class="ovl sheet"><div class="sht"><i class="grab"></i>
+    <div class="shg">${L2.map(x => `<a href="${x[0]}" class="${cur === x[1] ? 'on' : ''}"><svg viewBox="0 0 24 24">${x[4]}</svg><b>${x[2]}</b><span>${x[3]}</span></a>`).join('')}</div>
+    <div class="shl"><button data-act="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Caută</button><a href="/discografie"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Toate discografiile</a><button data-act="theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>Schimbă tema</button><button data-act="fb"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1 4 1 4H5"/></svg>Feedback</button></div></div></div>`;
+  document.body.style.overflow = 'hidden';
+  const o = $('.ovl', layer); o.addEventListener('click', e => { if (e.target === o || e.target.closest('.shg a,.shl a')) closeLayer(); });
 }
 function accent(c) { document.documentElement.style.setProperty('--ac', c); }
 function openArtists() {
@@ -241,7 +260,7 @@ function openArtists() {
       <span class="mt2"><b>${esc(a.name)}</b><span>${s.pd}/${s.p} proiecte · ${s.avg != null ? Math.round(s.avg * 100) + '%' : '—'}</span><span class="bar"><i style="width:${s.p ? s.pd / s.p * 100 : 0}%"></i></span></span>
       ${i < 9 ? `<kbd>${i + 1}</kbd>` : ''}</a>`; }).join('')}</div></div></div>`;
   const o = $('.ovl', layer); o.addEventListener('mousedown', e => { if (e.target === o) closeLayer(); });
-  const q = $('#mq'); q.focus();
+  const q = $('#mq'); if (matchMedia('(pointer:fine)').matches) q.focus();
   q.oninput = () => $$('.ma', layer).forEach(x => x.hidden = !x.dataset.n.includes(q.value.toLowerCase().trim()));
   q.onkeydown = e => { if (e.key === 'Enter') { const f = $$('.ma', layer).find(x => !x.hidden); if (f) { location.hash = f.getAttribute('href'); } } };
 }
@@ -1648,6 +1667,7 @@ document.addEventListener('click', e => {
     if (k === 'search') { closeLayer(); return openSearch(); }
     if (k === 'help') { closeLayer(); return openHelp(); }
     if (k === 'export') { closeLayer(); return exportJson(); }
+    if (k === 'more') { if ($('.sheet', layer)) return closeLayer(); closeLayer(); return openMore(); }
     if (k === 'artists') { if ($('.mega', layer)) return closeLayer(); closeLayer(); return openArtists(); }
     if (k === 'theme') { closeLayer(); return toggleTheme(); }
     if (['rename', 'logout', 'delprof'].includes(k)) return profAct(k);
