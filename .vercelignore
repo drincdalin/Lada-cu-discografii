@@ -9,3 +9,5 @@ docs
 README.md
 LICENSE
 .gitignore
+animate/*_artwork_square*.mp4
+animate/*_animated_square*.mp4

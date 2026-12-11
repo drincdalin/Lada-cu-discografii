@@ -6,3 +6,7 @@ _de_sters/
 node_modules/
 Thumbs.db
 desktop.ini
+
+# originalele mari pentru coperte animate (se pastreaza doar <id>.mp4)
+animate/*_artwork_square*.mp4
+animate/*_animated_square*.mp4
