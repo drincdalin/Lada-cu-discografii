@@ -1,0 +1,60 @@
+# Backup săptămânal al bazei de date Supabase într-un repo PRIVAT („lada-backup”).
+# Are nevoie de două secrete în repo-ul ăsta (Settings -> Secrets and variables -> Actions):
+#   SUPABASE_DB_URL  = șirul „Session pooler” din Supabase (Connect), cu parola bazei de date
+#   BACKUP_TOKEN     = un token GitHub (fine-grained) cu drept de scriere DOAR pe repo-ul lada-backup
+# Se poate porni și de mână: Actions -> Backup Supabase -> Run workflow.
+name: Backup Supabase
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'   # luni, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verifică secretele
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          TK: ${{ secrets.BACKUP_TOKEN }}
+        run: |
+          if [ -z "$DB" ] || [ -z "$TK" ]; then echo "Lipsește SUPABASE_DB_URL sau BACKUP_TOKEN"; exit 1; fi
+
+      - name: Instalează pg_dump 17
+        run: |
+          sudo apt-get install -y postgresql-common >/dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          sudo apt-get install -y postgresql-client-17 >/dev/null
+          /usr/lib/postgresql/17/bin/pg_dump --version
+
+      - name: Exportă datele
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          D=$(date -u +%Y-%m-%d)
+          mkdir -p out
+          /usr/lib/postgresql/17/bin/pg_dump "$DB" --data-only --no-owner --no-privileges \
+            -t 'public.*' -t auth.users -t auth.identities \
+            | gzip -9 > "out/lada-$D.sql.gz"
+          ls -la out
+          test $(stat -c %s "out/lada-$D.sql.gz") -gt 500
+
+      - name: Pune backup-ul în repo-ul privat
+        env:
+          TK: ${{ secrets.BACKUP_TOKEN }}
+          REPO: ${{ github.repository_owner }}/lada-backup
+        run: |
+          git clone --depth 1 "https://x-access-token:${TK}@github.com/${REPO}.git" bk
+          cp out/*.sql.gz bk/
+          cd bk
+          ls -1 lada-*.sql.gz | sort -r | tail -n +13 | xargs -r git rm -q   # păstrează ultimele 12 săptămâni
+          git config user.name "lada-backup-bot"
+          git config user.email "lada-backup-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Backup $(date -u +%Y-%m-%d)" || echo "Nimic nou"
+          git push -q
