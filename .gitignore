@@ -13,3 +13,6 @@ animate/*_animated_square*.mp4
 
 # reparații SQL de unică folosință (rulate deja în Supabase)
 supabase-fix-*.sql
+
+# copia workflow-ului de backup (se pune pe GitHub din site)
+backup-pentru-github.yml

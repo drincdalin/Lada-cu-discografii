@@ -43,12 +43,13 @@ Lada are discografia completă a 18 artiști de rap: albume de studio, mixtape-u
 | 🔒 **Confidențialitate** | Pentru progres, scoruri, activitate și note alegi Public, Prieteni sau Doar eu. Regulile sunt puse în baza de date, nu doar în site. |
 | 🔗 **Card de share** | Când trimiți link-ul de profil pe WhatsApp, Instagram sau Discord apare un card cu numele, poza, tag-urile și statisticile tale. |
 
-<!-- CAPTURI: când există docs/acasa.png, docs/album.png, docs/insigne.png și docs/blind.png, scoate comentariul din jurul blocului de mai jos.
+## Cum arată
+
 <div align="center">
 <img src="docs/acasa.png" width="49%" alt="Acasă"> <img src="docs/album.png" width="49%" alt="Pagina unui album">
-<img src="docs/insigne.png" width="49%" alt="Insigne"> <img src="docs/blind.png" width="49%" alt="Blind test">
+<img src="docs/insigne.png" width="49%" alt="Insigne"> <img src="docs/blindtest.png" width="49%" alt="Blind test">
+<img src="docs/comparatii.png" width="70%" alt="Comparații">
 </div>
--->
 
 ## Cum e făcut
 

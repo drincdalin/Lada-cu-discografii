@@ -372,6 +372,7 @@ function renderHome() {
   </div>
   ${pickSection()}
   <div id="homefr"></div>
+  <div id="hometop"></div>
   <h2 class="sec">Cele mai noi lansări <small>din toți cei ${L.artists.length} artiști</small></h2><div class="strip">${newest.map(it => card(it, { who: 1, meta: it.d ? fmtDate(it.d) : String(it.y) })).join('')}</div>
   ${recent.length ? `<h2 class="sec">Ultimele ascultate</h2><div class="strip">${recent.map(it => card(it, { who: 1 })).join('')}</div>` : ''}
   <h2 class="sec">Artiștii <small>apasă pe unul ca să intri în discografie</small></h2>
@@ -381,8 +382,8 @@ function renderHome() {
     return `<a class="crate" href="#/a/${a.key}" style="--c:${a.color}"><div class="mos">${pics.map(p => `<img src="${esc(size(p.art, 300))}" alt="" loading="lazy" data-fb="${esc(p.id)}">`).join('')}</div><div class="ov"></div>
       <div class="ci"><h3${a.name.length > 15 ? ' class="long"' : a.name.length > 11 ? ' class="mid"' : ''}>${esc(a.name)}</h3><div class="bar"><i style="width:${s.p ? s.pd / s.p * 100 : 0}%"></i></div>
       <div class="cm"><span>${s.pd}/${s.p} proiecte</span><span>${s.avg != null ? 'scor mediu ' + Math.round(s.avg * 100) + '%' : 'fără scoruri'}</span></div></div></a>`;
-  }).join('')}</div>`;
-  bindPick(app); homeFriends();
+  }).join('')}<button class="crate ask" data-act="fbartist"><span>+</span><b>Lipsește un artist?</b><small>Spune-mi pe cine vrei pe Lada</small></button></div>`;
+  bindPick(app); homeFriends(); homeTop();
   if (pickPending) { pickPending = false; setTimeout(() => { const el = $('#alege'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); }
 }
 
@@ -907,20 +908,23 @@ function openAnim() {
 /* ---------- feedback ---------- */
 const FBKEY = 'lada-feedback';
 let FB = []; try { FB = JSON.parse(localStorage.getItem(FBKEY)) || []; } catch (e) {}
-const FBT = [['info', 'Info greșită'], ['lipsa', 'Lipsește ceva'], ['bug', 'Nu merge ceva'], ['idee', 'Idee']];
-function openFeedback(id) {
+const FBT = [['info', 'Info greșită'], ['lipsa', 'Lipsește ceva'], ['artist', 'Artist lipsă'], ['bug', 'Nu merge ceva'], ['idee', 'Idee']];
+function openFeedback(id, t0) {
   const it = id && ITEM[id];
   const o = openLayer(`<div class="dlg" style="width:min(620px,100%)"><button class="ib x" data-close>${ic.x}</button><div class="help">
     <h2>Trimite feedback</h2>
     <p style="color:var(--mut);margin:-4px 0 16px">Ai văzut o dată greșită, o piesă care lipsește, ceva ce nu merge sau ai o idee? Scrie aici.</p>
     ${it ? `<div class="fbit">${it.art ? `<img src="${esc(size(it.art, 120))}" alt="">` : `<span class="ph">${gen(it)}</span>`}<div><b>${esc(it.t)}</b><span>${esc(A[it.a].name)} · ${it.kind === 'p' ? TYPE1[it.ty] : it.kind === 's' ? 'Single' : 'Featuring'} · ${it.y}</span></div></div>` : ''}
-    <div class="seg fbt" style="margin:14px 0">${FBT.map(([k, l], i) => `<button data-fbt="${k}" class="${(it ? i === 0 : i === 3) ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="seg fbt" style="margin:14px 0">${FBT.map(([k, l], i) => `<button data-fbt="${k}" class="${(t0 ? k === t0 : it ? i === 0 : k === 'idee') ? 'on' : ''}">${l}</button>`).join('')}</div>
     <textarea id="fbM" class="fbm" placeholder="${it ? 'Ce e greșit? De exemplu: data corectă e 14 martie, lipsește piesa X…' : 'Scrie aici…'}"></textarea>
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><button class="btn" data-close>Renunță</button><button class="btn pri" id="fbS">Trimite</button></div>
     <p style="color:var(--dim);font-size:12.5px;margin:12px 0 0">Feedback-ul ajunge direct la Luca, împreună cu numele contului tău.</p>
   </div></div>`, it ? A[it.a].color : HOMEC);
-  let type = it ? 'info' : 'idee';
-  $$('[data-fbt]', o).forEach(b => b.onclick = () => { type = b.dataset.fbt; $$('[data-fbt]', o).forEach(x => x.classList.toggle('on', x === b)); });
+  let type = t0 || (it ? 'info' : 'idee');
+  const PH = { artist: 'Ce artist vrei pe Lada? Poți scrie mai mulți, plus de ce merită (opțional)…', bug: 'Ce nu merge? Pe ce pagină, de pe ce telefon sau browser?', idee: 'Scrie aici…', lipsa: 'Ce lipsește? Un album, o piesă, un featuring…' };
+  const setPH = () => { if (!it) $('#fbM', o).placeholder = PH[type] || 'Scrie aici…'; };
+  $$('[data-fbt]', o).forEach(b => b.onclick = () => { type = b.dataset.fbt; $$('[data-fbt]', o).forEach(x => x.classList.toggle('on', x === b)); setPH(); });
+  setPH();
   setTimeout(() => $('#fbM', o)?.focus(), 100);
   $('#fbS', o).onclick = () => {
     const m = $('#fbM', o).value.trim(); if (!m) { $('#fbM', o).classList.add('err'); return toast('Scrie ce vrei să ne spui'); }
@@ -1315,6 +1319,7 @@ function openMe() {
     <hr>
     <button data-act="logout">Ieși din cont</button>
     <button data-act="delprof" class="danger">Șterge tot progresul</button>
+    <button data-act="delacc" class="danger">Șterge-mi contul</button>
     <small>Date: Spotify + research, actualizate ${esc(L.built)}. Cont din ${fmtDate(m.since)}.</small>
   </div></div>`;
   const o = $('.ovl', layer); o.addEventListener('mousedown', e => { if (e.target === o) closeLayer(); });
@@ -1324,6 +1329,20 @@ async function profAct(k) {
   const m = me(); if (!m) return;
   if (k === 'rename') { const n = prompt('Numele nou:', m.name); if (n && n.trim()) { const { data, error } = await SB.auth.updateUser({ data: { name: n.trim().slice(0, 24) } }); if (error) return toast('N-am putut schimba numele'); USER = data.user; closeLayer(); nav(document.body.dataset.page === 'a' ? view.artist : ''); toast('Gata'); } return; }
   if (k === 'logout') { closeLayer(); await push(); await SB.auth.signOut(); return; }
+  if (k === 'delacc') {
+    const u = PROF ? PROF.username : (m.email || '').split('@')[0];
+    const t = prompt(`Îți ștergi DEFINITIV contul: profilul, poza, progresul, prieteniile. Nu se poate anula.\n\nCa să confirmi, scrie: ${u}`);
+    if (t == null) return;
+    if (t.trim().toLowerCase() !== String(u).toLowerCase()) return toast('Nu se potrivește, contul nu a fost șters');
+    closeLayer(); toast('Șterg contul…');
+    try { await SB.storage.from('avatars').remove([`${USER.id}/avatar`]); } catch (e) {}
+    const { error } = await SB.rpc('delete_my_account');
+    if (error) return toast('Nu s-a putut șterge: ' + error.message);
+    try { localStorage.removeItem(ckey()); localStorage.removeItem('lada-frseen:' + USER.id); } catch (e) {}
+    await SB.auth.signOut().catch(() => {});
+    location.hash = '#/'; toast('Contul a fost șters. Îți mulțumim că ai trecut pe la ladă!');
+    return;
+  }
   if (k === 'delprof') {
     if (!confirm('Ștergi TOT progresul din cont (bife, scoruri, tier list, insigne, blind test), pe toate dispozitivele? Nu se poate anula.')) return;
     const r = Date.now(); S = fresh(); S.resetAt = r; snap(); save(); closeLayer(); refresh(); toast('Progresul a fost șters');
@@ -1369,6 +1388,7 @@ function openProfileEdit(first) {
   const p = PROF || {}, pv = { ...PDEF, ...(p.privacy || {}) };
   const sug = (p.username || (me().name || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9_.]/g, '')).slice(0, 20);
   let avBlob = null, avDel = false;
+  const uLock = p.username_changed_at && Date.now() - new Date(p.username_changed_at).getTime() < 30 * 864e5 ? new Date(new Date(p.username_changed_at).getTime() + 30 * 864e5).toISOString().slice(0, 10) : null;
   layer.innerHTML = `<div class="ovl ${first ? 'onb' : ''} pedit-o"><form class="pedit" autocomplete="off">
     <h2>${first ? 'Fă-ți profilul' : 'Editează profilul'}</h2>
     ${first ? '<p class="d">Așa te găsesc prietenii. Username-ul îl poți schimba oricând.</p>' : ''}
@@ -1378,7 +1398,7 @@ function openProfileEdit(first) {
       <small>Orice poză vrei. Pozele explicite sau jignitoare înseamnă ban.</small></div></div>
     ${USER.email_confirmed_at ? '' : `<div class="pfv"><span>${VCHK}<b>Verifică-ți emailul</b> ca să primești bifa pe profil.</span><button type="button" class="btn sm" id="pfVer">Trimite-mi emailul</button></div>`}
     <label class="pf">Nume afișat<input name="dname" maxlength="40" required value="${esc(p.display_name || me().name || '')}"></label>
-    <label class="pf">Username<div class="unw"><span>@</span><input name="user" maxlength="20" required value="${esc(sug)}" spellcheck="false" autocapitalize="off"></div><em id="pfU"></em></label>
+    <label class="pf">Username<div class="unw"><span>@</span><input name="user" maxlength="20" required value="${esc(sug)}" spellcheck="false" autocapitalize="off" ${uLock ? 'readonly' : ''}></div><em id="pfU"></em>${uLock ? `<em>Username-ul se poate schimba o dată la 30 de zile. Următoarea dată: ${fmtDate(uLock)}.</em>` : p.username ? '<em>Atenție: după ce îl schimbi, poți să-l schimbi din nou abia peste 30 de zile.</em>' : ''}</label>
     <label class="pf">Despre tine <small>(opțional)</small><textarea name="bio" maxlength="160" rows="2" placeholder="Ce asculți, ce artist e top 1…">${esc(p.bio || '')}</textarea></label>
     <h3>Cine vede ce</h3>
     <div class="pvl">${PRIV.map(([k, t, d]) => `<div class="pvr"><div><b>${t}</b><small>${d}</small></div><div class="seg" data-pv="${k}">${PLV.map(([v, l]) => `<button type="button" data-v="${v}" class="${pv[k] === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>`).join('')}</div>
@@ -1438,6 +1458,8 @@ function openProfileEdit(first) {
       if (location.hash.startsWith('#/u/')) location.hash = '#/u/' + PROF.username;
     } catch (err) {
       const m = String(err.message || err);
+      const lim = m.match(/USERNAME_LIMIT:(\d{4}-\d\d-\d\d)/);
+      if (lim) { msg(`Username-ul se poate schimba o dată la 30 de zile. Următoarea dată: ${fmtDate(lim[1])}.`); btn.disabled = false; return; }
       msg(/duplicate|unique/i.test(m) ? 'Username-ul e luat. Alege altul.' : /mime|type/i.test(m) ? 'Formatul pozei nu e acceptat.' : /size|large/i.test(m) ? 'Poza e prea mare.' : 'Nu s-a putut salva: ' + m);
     }
     btn.disabled = false;
@@ -1555,7 +1577,18 @@ let FR = [], frT = 0;
 async function loadFriends() {
   if (!SB || !USER || !PROF) { FR = []; return frBadge(); }
   try { const { data, error } = await SB.rpc('friends_list'); if (!error) FR = data || []; } catch (e) {}
-  frT = Date.now(); frBadge();
+  frT = Date.now(); frBadge(); frAccepted();
+}
+function frAccepted() {
+  if (!USER) return;
+  const key = 'lada-frseen:' + USER.id; let seen = 0;
+  try { seen = +localStorage.getItem(key) || 0; } catch (e) {}
+  const acc = FR.filter(f => f.rel === 'friends' && f.sent);
+  const top = Math.max(0, ...FR.map(f => Date.parse(f.at) || 0));
+  if (!seen) { try { localStorage.setItem(key, String(top || Date.now())); } catch (e) {} return; }
+  const nou = acc.filter(f => (Date.parse(f.at) || 0) > seen);
+  if (nou.length) toast(nou.length === 1 ? `🤝 @${nou[0].username} ți-a acceptat cererea de prietenie` : `🤝 ${nou.length} oameni ți-au acceptat cererea: ${nou.slice(0, 3).map(f => '@' + f.username).join(', ')}`);
+  if (top > seen) try { localStorage.setItem(key, String(top)); } catch (e) {}
 }
 const frIn = () => FR.filter(f => f.rel === 'in').length;
 function frBadge() { const n = frIn(); document.body.classList.toggle('frq', n > 0); $$('.frn').forEach(x => x.textContent = n ? n : ''); }
@@ -1600,7 +1633,9 @@ async function renderFriends() {
       <div class="frshare"><span>Link-ul tău: <b>${esc(profLink(PROF.username).replace(/^https?:\/\//, ''))}</b></span><button class="btn sm" data-fa="copy">Copiază</button></div>
       <h2 class="sec">Prietenii tăi <small>${fr.length}</small></h2>
       ${fr.length ? `<div class="frl grid2">${fr.map(f => frRow(f)).join('')}</div>` : '<p class="d">Încă n-ai prieteni pe Lada. Caută-i mai sus sau trimite-le link-ul tău.</p>'}
-      ${out.length ? `<h2 class="sec">Cereri trimise <small>${out.length}</small></h2><div class="frl">${out.map(f => frRow(f)).join('')}</div>` : ''}</section>`;
+      ${out.length ? `<h2 class="sec">Cereri trimise <small>${out.length}</small></h2><div class="frl">${out.map(f => frRow(f)).join('')}</div>` : ''}
+      <div id="frnew"></div></section>`;
+    newProfiles();
     const inp = $('#frq'); let t;
     const search = async () => {
       const v = inp.value.trim(), box = $('#frres');
@@ -1713,6 +1748,26 @@ async function albumFriends(id) {
   box.innerHTML = `<div class="alfr-in"><span class="avs">${who.slice(0, 5).map(p => `<a href="#/u/${esc(p.username)}" title="${esc(p.name)}">${avHtml(p.name, p.avatar)}</a>`).join('')}</span><span>${who.length === 1 ? `<b>${esc(who[0].name)}</b> l-a ascultat` : `<b>${esc(who[0].name)}</b> și încă ${who.length - 1} ${who.length - 1 === 1 ? 'prieten' : 'prieteni'} l-au ascultat`}</span></div>`;
 }
 
+/* ---------- „Ce ascultă lumea” + oameni noi ---------- */
+let TOPW = null, topT = 0;
+async function homeTop() {
+  const box = $('#hometop'); if (!box || !SB) return;
+  if (!TOPW || Date.now() - topT > 600000) { try { const { data, error } = await SB.rpc('top_week'); if (!error) { TOPW = data || []; topT = Date.now(); } } catch (e) {} }
+  if (!$('#hometop') || !TOPW) return;
+  const m = new Map(); TOPW.forEach(x => { const k = CK(x.id); if (ITEM[k]) m.set(k, Math.max(m.get(k) || 0, x.n)); });
+  const L2 = [...m].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  if (!L2.length) { box.innerHTML = ''; return; }
+  box.innerHTML = `<h2 class="sec">Ce ascultă lumea <small>cele mai bifate albume de pe Lada în ultimele 7 zile</small></h2>
+    <div class="strip wtop">${L2.map(([id, n], i) => { const it = ITEM[id]; return `<a class="wt" href="#/al/${esc(id)}" style="--c:${A[it.a].color}"><span class="cv">${cover(it, 300)}<i>${i + 1}</i></span><b>${esc(it.t)}</b><span>${esc(A[it.a].name)}</span><em>bifat de ${n} ${n === 1 ? 'om' : 'oameni'}</em></a>`; }).join('')}</div>`;
+}
+async function newProfiles() {
+  const box = $('#frnew'); if (!box || !SB || !USER) return;
+  const { data, error } = await SB.from('profiles').select('id,username,display_name,avatar_url,tags,created_at').eq('banned', false).order('created_at', { ascending: false }).limit(16);
+  if (error || !$('#frnew')) return;
+  const known = new Map(FR.map(f => [f.id, f.rel]));
+  const L2 = (data || []).filter(p => p.id !== USER.id && known.get(p.id) !== 'friends').slice(0, 8);
+  box.innerHTML = L2.length ? `<h2 class="sec">Oameni noi pe Lada <small>cei care și-au făcut profil de curând</small></h2><div class="frl grid2">${L2.map(p => frRow({ id: p.id, username: p.username, name: p.display_name, avatar: p.avatar_url, tags: p.tags, rel: known.get(p.id) || 'none' })).join('')}</div>` : '';
+}
 /* ---------- temă ---------- */
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
@@ -2103,10 +2158,11 @@ document.addEventListener('click', e => {
     if (k === 'more') { if ($('.sheet', layer)) return closeLayer(); closeLayer(); return openMore(); }
     if (k === 'artists') { if ($('.mega', layer)) return closeLayer(); closeLayer(); return openArtists(); }
     if (k === 'theme') { closeLayer(); return toggleTheme(); }
-    if (['rename', 'logout', 'delprof'].includes(k)) return profAct(k);
+    if (['rename', 'logout', 'delprof', 'delacc'].includes(k)) return profAct(k);
     if (k === 'removed') { closeLayer(); return openRemoved(); }
     if (k === 'reshuf') { e.preventDefault(); const y = scrollY; renderHome(); scrollTo(0, y); return; }
     if (k === 'fb') { e.preventDefault(); closeLayer(); return openFeedback(act.dataset.id); }
+    if (k === 'fbartist') { e.preventDefault(); closeLayer(); return openFeedback(null, 'artist'); }
     if (k === 'fblist') { closeLayer(); return openFeedbackList(); }
     if (k === 'recheck') { REMOVED.forEach(it => delete EN[it.id]); saveEN(); closeLayer(); toast('Verific din nou…'); return location.reload(); }
     if (k === 'bstart') return bStart();
