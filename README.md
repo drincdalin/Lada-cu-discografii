@@ -71,7 +71,10 @@ Lada are discografia completă a 26 de artiști de rap: albume de studio, mixtap
 ├── api/                    funcțiile Vercel: previzualizarea profilurilor (/u/username)
 ├── fonts/                  fonturile folosite de cardurile de share
 ├── confidentialitate.html  politica de confidențialitate
-└── supabase*.sql           tabelele și regulile de acces pentru Supabase (conturi, profiluri, prieteni, activitate, tag-uri)
+├── llms.txt                descrierea site-ului pentru asistenții AI
+├── docs/                   capturi de ecran pentru README și notițe
+├── sql/                    tabelele și regulile de acces pentru Supabase (conturi, profiluri, prieteni, activitate, tag-uri, fondator)
+└── unelte/                 scripturi pentru Windows (pornire locală, curățenie)
 ```
 
 ## Rulare locală
@@ -80,10 +83,10 @@ Lada are discografia completă a 26 de artiști de rap: albume de studio, mixtap
 npx http-server -p 5500 -c-1
 ```
 
-Apoi deschide <http://127.0.0.1:5500>. Pe Windows merge și dublu-click pe `Porneste site-ul.bat`. Cardurile de share (`/api`) merg doar pe Vercel.
+Apoi deschide <http://127.0.0.1:5500>. Pe Windows merge și dublu-click pe `unelte/Porneste site-ul.bat`. Cardurile de share (`/api`) merg doar pe Vercel.
 
 ## Mulțumiri și drepturi
 
-Copertele, preview-urile și numele pieselor aparțin artiștilor și caselor de discuri. Le folosim doar ca să arătăm ce e în discografie, iar fiecare intrare duce spre Spotify. Proiectul e personal și necomercial și nu e afiliat cu Spotify, Apple sau vreun artist.
+Copertele, preview-urile și numele pieselor aparțin artiștilor și caselor de discuri. Le folosim doar ca să arătăm ce e în discografie, iar fiecare intrare duce spre Spotify. Lada e un proiect-hobby făcut de [Luca Zima](https://zimaluca.ro/). Proiectul e personal și necomercial și nu e afiliat cu Spotify, Apple sau vreun artist.
 
 Codul e sub licență MIT (vezi `LICENSE`).

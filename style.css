@@ -625,6 +625,9 @@ code.fn{font:600 13px ui-monospace,Consolas,monospace;background:var(--inp);bord
 #foot .fr2{display:flex;gap:18px;flex-wrap:wrap}
 #foot .fr2 a{color:var(--tx);font-weight:700}
 #foot .fr2 a:first-child{color:var(--ac)}
+#foot .byme{flex-basis:100%;margin:2px 0 0;font-size:12.5px;color:var(--dim);max-width:760px;line-height:1.5}
+#foot .byme a{color:var(--mut);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+#foot .byme a:hover{color:var(--tx)}
 body.pl #foot{padding-bottom:110px}
 @media (prefers-reduced-motion:reduce){.alp-art .cov.alive>img{animation:none}}
 
@@ -674,10 +677,33 @@ body.pl #foot{padding-bottom:110px}
 .pk-time .mins{font-size:64px}
 .pk-pre{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .pk input[type=range]{width:100%;max-width:620px;margin:10px 0 18px;accent-color:var(--ac)}
-.pk-ah{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-size:13.5px}
+.pk-ah{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-size:13.5px;max-width:560px}
 .pk-ah span{color:var(--mut)}.pk-ah a{color:var(--ac);text-decoration:underline}
 .pk-ah em{margin-left:auto;font-style:normal;color:var(--mut);font-weight:700}
 .pk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;justify-content:flex-start}
+.pk-asel{position:relative;max-width:560px;margin:0 0 20px}
+.pk-ab{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--w03);color:var(--tx);font:700 14.5px var(--ui);cursor:pointer;text-align:left}
+.pk-ab:hover,.pk-ab[aria-expanded=true]{border-color:var(--ac)}
+.pk-ab .cv{width:18px;height:18px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}.pk-ab[aria-expanded=true] .cv{transform:rotate(180deg)}
+.pk-as{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pk-dots{display:flex;flex:none}.pk-dots i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--bg2);margin-left:-5px}.pk-dots i:first-child{margin-left:0}
+.pk-pop{margin-top:6px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px #0006;padding:10px}
+.pk-pop[hidden]{display:none}
+.pk-ph{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.pk-ph input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--tx);font:600 14px var(--ui)}
+.pk-ph .chip{--c:var(--ac);flex:none}
+.pk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2px;max-height:264px;overflow:auto;padding-right:2px}
+.pk-it{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--mut);min-width:0}
+.pk-it[hidden]{display:none}
+.pk-it:hover{background:var(--w05)}
+.pk-it input{position:absolute;opacity:0;pointer-events:none}
+.pk-it i{flex:none;width:16px;height:16px;border-radius:5px;border:2px solid var(--c);display:grid;place-items:center}
+.pk-it input:checked+i{background:var(--c)}
+.pk-it input:checked+i:after{content:'';width:4px;height:8px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.pk-it input:checked~span{color:var(--tx)}
+.pk-it input:focus-visible+i{outline:2px solid var(--ac);outline-offset:2px}
+.pk-it span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-pf{display:flex;justify-content:flex-end;margin-top:8px;padding-top:8px;border-top:1px solid var(--w08)}
 .btn.big{height:52px;padding:0 26px;font-size:16px}
 .pk-out{grid-column:1/-1}
 .pk-out:empty{display:none}
@@ -1137,3 +1163,5 @@ h2.sec .more{font:700 13px var(--ui);text-transform:none;color:var(--ac);margin-
 .wt .cv i{position:absolute;left:8px;bottom:4px;font:44px/1 var(--disp);font-style:normal;color:#fff;text-shadow:0 2px 14px #000}
 .wt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wt>span{font-size:12.5px;color:var(--c)}.wt em{font-style:normal;font-size:12px;color:var(--mut)}
 @media (max-width:760px){.wtop .wt{width:140px}.crate.ask{min-height:150px}}
+
+.pedit .fnote{font-size:13px;background:var(--w05);border:1px solid var(--w08);border-radius:10px;padding:9px 12px;margin-top:-4px}

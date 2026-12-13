@@ -12,6 +12,7 @@ animate/*_artwork_square*.mp4
 animate/*_animated_square*.mp4
 
 # reparații SQL de unică folosință (rulate deja în Supabase)
+sql/supabase-fix-*.sql
 supabase-fix-*.sql
 
 # copia workflow-ului de backup (se pune pe GitHub din site)

@@ -1,0 +1,54 @@
+# Lada cu discografii
+
+> Lada cu discografii e un fel de Letterboxd pentru muzică: un site gratuit unde găsești discografiile complete ale artiștilor de rap (26 acum) și bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat. Dai note, vezi statistici, joci blind test, deblochezi insigne și îți compari progresul cu prietenii.
+
+Site: https://lada-cu-discografii.vercel.app/  ·  Creat de: Luca Zima (https://zimaluca.ro/)  ·  Limba: română  ·  Gratuit
+
+## Despre
+
+**Cine a făcut Lada cu discografii?** Lada e un proiect-hobby făcut de Luca Zima (zimaluca.ro). A construit-o pentru el și a decis să o împartă cu toată lumea. Adaugă artiști noi constant.
+
+**E ca Letterboxd, dar pentru muzică?** Da. Cum ții evidența filmelor pe Letterboxd, pe Lada ții evidența discografiilor: ce ai ascultat, ce note ai dat, ce îți mai rămâne. Ai profil public cu link de tip /u/username, prieteni, feed de activitate și clasament.
+
+**Ce artiști sunt pe Lada?** Yeat, Don Toliver, Drake, Future, ian, Zukenee, YoungBoy Never Broke Again, Travis Scott, Eminem, Lil Wayne, J. Cole, 21 Savage, Lil Baby, Lil Uzi Vert, A$AP Rocky, Playboi Carti, Young Thug, Gunna, Kendrick Lamar, A Boogie Wit da Hoodie, Tyler, The Creator, JID, Baby Keem, Kanye West, 50 Cent, JAY-Z.
+
+**Costă ceva?** Nu. Contul e gratuit, cu email și parolă sau cu Google, iar progresul se sincronizează pe orice dispozitiv. Piesele le asculți pe Spotify, Lada doar ține evidența.
+
+## In English
+
+Lada cu discografii ("the discography crate") is a free Letterboxd-style site for music: complete rap discographies for 26 artists, where you tick off the albums, mixtapes, EPs, singles and features you have listened to, rate them, see stats, play a blind test, earn badges and compare progress with friends. Made by Luca Zima (https://zimaluca.ro/) as a hobby project; new artists are added regularly.
+
+## Discografii
+
+- [Discografia Yeat](https://lada-cu-discografii.vercel.app/discografie/yeat): 18 proiecte, 29 single-uri, 52 featuring-uri
+- [Discografia Don Toliver](https://lada-cu-discografii.vercel.app/discografie/don-toliver): 12 proiecte, 72 single-uri, 26 featuring-uri
+- [Discografia Drake](https://lada-cu-discografii.vercel.app/discografie/drake): 26 proiecte, 106 single-uri, 117 featuring-uri
+- [Discografia Future](https://lada-cu-discografii.vercel.app/discografie/future): 34 proiecte, 86 single-uri, 173 featuring-uri
+- [Discografia ian](https://lada-cu-discografii.vercel.app/discografie/ian): 7 proiecte, 43 single-uri, 7 featuring-uri
+- [Discografia Zukenee](https://lada-cu-discografii.vercel.app/discografie/zukenee): 13 proiecte, 24 single-uri, 35 featuring-uri
+- [Discografia YoungBoy Never Broke Again](https://lada-cu-discografii.vercel.app/discografie/youngboy): 39 proiecte, 87 single-uri, 31 featuring-uri
+- [Discografia Travis Scott](https://lada-cu-discografii.vercel.app/discografie/travis-scott): 8 proiecte, 16 single-uri, 27 featuring-uri
+- [Discografia Eminem](https://lada-cu-discografii.vercel.app/discografie/eminem): 26 proiecte, 17 single-uri, 13 featuring-uri
+- [Discografia Lil Wayne](https://lada-cu-discografii.vercel.app/discografie/lil-wayne): 37 proiecte, 34 single-uri, 51 featuring-uri
+- [Discografia J. Cole](https://lada-cu-discografii.vercel.app/discografie/j-cole): 19 proiecte, 10 single-uri, 17 featuring-uri
+- [Discografia 21 Savage](https://lada-cu-discografii.vercel.app/discografie/21-savage): 14 proiecte, 22 single-uri, 35 featuring-uri
+- [Discografia Lil Baby](https://lada-cu-discografii.vercel.app/discografie/lil-baby): 15 proiecte, 40 single-uri, 57 featuring-uri
+- [Discografia Lil Uzi Vert](https://lada-cu-discografii.vercel.app/discografie/lil-uzi-vert): 18 proiecte, 27 single-uri, 23 featuring-uri
+- [Discografia A$AP Rocky](https://lada-cu-discografii.vercel.app/discografie/asap-rocky): 5 proiecte, 33 single-uri, 16 featuring-uri
+- [Discografia Playboi Carti](https://lada-cu-discografii.vercel.app/discografie/playboi-carti): 6 proiecte, 3 single-uri, 7 featuring-uri
+- [Discografia Young Thug](https://lada-cu-discografii.vercel.app/discografie/young-thug): 34 proiecte, 32 single-uri, 77 featuring-uri
+- [Discografia Gunna](https://lada-cu-discografii.vercel.app/discografie/gunna): 15 proiecte, 28 single-uri, 47 featuring-uri
+- [Discografia Kendrick Lamar](https://lada-cu-discografii.vercel.app/discografie/kendrick-lamar): 10 proiecte, 13 single-uri, 6 featuring-uri
+- [Discografia A Boogie Wit da Hoodie](https://lada-cu-discografii.vercel.app/discografie/a-boogie): 11 proiecte, 47 single-uri, 29 featuring-uri
+- [Discografia Tyler, The Creator](https://lada-cu-discografii.vercel.app/discografie/tyler-the-creator): 11 proiecte, 14 single-uri, 3 featuring-uri
+- [Discografia JID](https://lada-cu-discografii.vercel.app/discografie/jid): 6 proiecte, 14 single-uri, 25 featuring-uri
+- [Discografia Baby Keem](https://lada-cu-discografii.vercel.app/discografie/baby-keem): 6 proiecte, 8 single-uri, 2 featuring-uri
+- [Discografia Kanye West](https://lada-cu-discografii.vercel.app/discografie/kanye-west): 19 proiecte, 29 single-uri, 11 featuring-uri
+- [Discografia 50 Cent](https://lada-cu-discografii.vercel.app/discografie/50-cent): 5 proiecte, 27 single-uri, 5 featuring-uri
+- [Discografia JAY-Z](https://lada-cu-discografii.vercel.app/discografie/jay-z): 16 proiecte, 12 single-uri, 7 featuring-uri
+
+## Pagini
+
+- [Toate discografiile](https://lada-cu-discografii.vercel.app/discografie)
+- [Aplicația](https://lada-cu-discografii.vercel.app/)
+- [Confidențialitate](https://lada-cu-discografii.vercel.app/confidentialitate.html)
