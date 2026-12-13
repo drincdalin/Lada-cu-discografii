@@ -11,6 +11,10 @@ const TYPE1 = {album:'Album', mixtape:'Mixtape', collab:'Colaborare', playlist:'
 const TIERS = [['S','#ff5a6e'],['A','#ffa24c'],['B','#ffd84c'],['C','#7ee08a'],['D','#5fb4ff']];
 const MONTHS = ['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];
 const HOMEC = '#5fd4ff';
+/* limba textelor din date (bio, momente, note la proiecte). Interfața e încă doar în română;
+   până vine traducerea ei, engleza se poate vedea doar pentru test, cu localStorage 'lada-lang' = 'en'. */
+const LANG = (() => { try { return localStorage.getItem('lada-lang') === 'en' ? 'en' : 'ro'; } catch (e) { return 'ro'; } })();
+const tx = (o, k) => (o && LANG === 'en' && o[k + '_en'] != null && o[k + '_en'] !== '' ? o[k + '_en'] : o ? o[k] : undefined);
 
 /* ---------- index ---------- */
 const A = {}, ITEM = {};
@@ -398,7 +402,7 @@ function renderArtist() {
     <div class="wall">${wall.map(p => `<img src="${esc(size(p.art, 200))}" alt="" loading="lazy" data-fb="${esc(p.id)}">`).join('')}</div>
     <div class="kick">Discografie · ${s.p + s.s + s.f} intrări</div>
     <h1${a.name.length > 14 ? ' class="long"' : ''}>${esc(a.name)}</h1>
-    <div class="bio">${esc(a.bio)}</div>
+    <div class="bio">${esc(tx(a, 'bio'))}</div>
     <div class="facts">${a.real ? `<span>Nume real: <b>${esc(a.real)}</b></span>` : ''}<span>Din: <b>${esc(a.from)}</b></span><a href="${a.sp ? 'https://open.spotify.com/artist/' + a.sp : 'https://open.spotify.com/search/' + encodeURIComponent(a.name)}" target="_blank" rel="noopener">Profil Spotify ↗</a></div>
     <div class="astats">
       <div class="kpi"><b>${s.pd}/${s.p}</b><span>proiecte ascultate</span></div>
@@ -406,7 +410,7 @@ function renderArtist() {
       <div class="kpi"><b>${s.sd + s.fd}/${s.s + s.f}</b><span>single-uri și featuring-uri</span></div>
       <div class="kpi"><b>${fmtMin(s.leftMin) || '0 min'}</b><span>mai ai de ascultat din proiecte</span></div>
     </div>
-    <div class="tl">${(a.moments || []).map(m => `<div><b>${m[0]}</b><p>${esc(m[1])}</p></div>`).join('')}</div>
+    <div class="tl">${(tx(a, 'moments') || []).map(m => `<div><b>${m[0]}</b><p>${esc(m[1])}</p></div>`).join('')}</div>
   </section>
   <div class="tabs" style="--c:${a.color}">
     ${tabs.map(t => `<button class="tab ${view.tab === t[0] ? 'on' : ''}" data-tab="${t[0]}">${t[1]}${t[2] != null ? `<i>${t[2]}</i>` : ''}</button>`).join('')}
@@ -806,7 +810,7 @@ function renderAlbum(id, keep) {
         <div class="kick">${esc(a.name)} · ${TYPE1[it.ty] || ''}</div>
         <h1>${esc(it.t)}</h1>
         <div class="meta"><span>${it.d ? fmtDate(it.d) : it.y}</span>${it.n ? `<span>${it.n} piese</span>` : ''}${it.min ? `<span>${fmtMin(it.min)}</span>` : ''}${it.w ? `<span>cu ${esc(it.w)}</span>` : ''} ${badges(it)}</div>
-        ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
+        ${tx(it, 'note') ? `<div class="note">${esc(tx(it, 'note'))}</div>` : ''}
         <div class="links">${tr.some(t => t[2]) ? `<button class="btn pri" data-act="playalb">${ic.play} Ascultă preview-urile</button>` : ''}
           <a class="btn spb" href="${esc(spLink(it))}" target="_blank" rel="noopener">${ic.sp} ${it.sp ? 'Deschide în Spotify' : 'Caută în Spotify'}</a>
           ${it.av === 'sc' ? `<a class="btn" href="${esc(scLink(it))}" target="_blank" rel="noopener">${ic.ext} SoundCloud</a>` : ''}
@@ -1265,7 +1269,7 @@ function onboarding(mode) {
   layer.innerHTML = `<div class="ovl onb"><div class="ob auth">
     <div class="obv"><div class="disc slow"></div></div>
     <h1>Lada cu<br><em>discografii</em></h1>
-    <p>Un fel de Letterboxd pentru muzică: toată discografia a ${L.artists.length} artiști de rap, cu coperți, preview-uri, scoruri și tier list. Progresul tău stă în cont, deci îl ai pe orice dispozitiv.</p>
+    <p>Un fel de Letterboxd pentru muzică: trackerul tău pentru discografiile a ${L.artists.length} artiști de hip-hop, rap și trap. Fără note publice și fără review-uri, deci nimeni nu te judecă pentru ce asculți. Progresul tău stă în cont, pe orice dispozitiv.</p>
     ${SB ? `<div class="seg atabs"><button data-am="in" class="${mode === 'in' ? 'on' : ''}">Intră în cont</button><button data-am="up" class="${mode === 'up' ? 'on' : ''}">Cont nou</button></div>
     <button class="btn gbtn" data-ob="google">${G} Continuă cu Google</button>
     <div class="or"><span>sau cu email</span></div>
@@ -1369,7 +1373,7 @@ async function profAct(k) {
 
 /* ---------- profiluri (faza 1) ---------- */
 let PROF = null, ADMIN = false, AUTHK = false;
-const PRIV = [['progress', 'Progres și statistici', 'Ce ai ascultat, ore, progres pe artiști, insigne'], ['tiers', 'Tier list și scoruri', 'Tier list-ul și cât ai păstrat din fiecare album'], ['activity', 'Activitate', 'Ce ai ascultat recent, în feed-ul prietenilor'], ['notes', 'Notele de la albume', 'Ce scrii la „Notă” pe fiecare album']];
+const PRIV = [['progress', 'Progres și statistici', 'Ce ai ascultat, ore, progres pe artiști, insigne'], ['tiers', 'Tier list și scoruri', 'Tier list-ul și cât ai păstrat din fiecare album'], ['activity', 'Activitate', 'Ce ai ascultat recent, în feed-ul prietenilor. Pe „Doar eu” nu ești numărat nici în topul anonim „Ce ascultă lumea”'], ['notes', 'Notele de la albume', 'Ce scrii la „Notă” pe fiecare album']];
 const PDEF = { progress: 'friends', tiers: 'friends', activity: 'friends', notes: 'private' };
 const PLV = [['public', 'Public'], ['friends', 'Prieteni'], ['private', 'Doar eu']];
 const RESERVED = new Set(['admin', 'admini', 'root', 'lada', 'discografie', 'discografii', 'api', 'u', 'null', 'undefined', 'support', 'help', 'login', 'settings', 'setari', 'profil']);
@@ -1420,7 +1424,7 @@ function openProfileEdit(first) {
     <label class="pf">Despre tine <small>(opțional)</small><textarea name="bio" maxlength="160" rows="2" placeholder="Ce asculți, ce artist e top 1…">${esc(p.bio || '')}</textarea></label>
     <h3>Cine vede ce</h3>
     <div class="pvl">${PRIV.map(([k, t, d]) => `<div class="pvr"><div><b>${t}</b><small>${d}</small></div><div class="seg" data-pv="${k}">${PLV.map(([v, l]) => `<button type="button" data-v="${v}" class="${pv[k] === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>`).join('')}</div>
-    <p class="d small">„Prieteni” înseamnă doar oamenii cu care ai acceptat o cerere de prietenie.</p>
+    <p class="d small">„Prieteni” înseamnă doar oamenii cu care ai acceptat o cerere de prietenie. Pe Lada nu există note publice sau review-uri: ce asculți și ce notă dai rămân ale tale, iar ce arăți altora alegi tu.</p>
     <div class="amsg" id="pfMsg"></div>
     <div class="pfb">${first ? '' : '<button type="button" class="btn" data-x>Anulează</button>'}<button class="btn pri" type="submit">${first ? 'Gata, intră în ladă' : 'Salvează'}</button></div>
   </form></div>`;

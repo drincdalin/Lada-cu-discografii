@@ -4,89 +4,120 @@
 
 # Lada cu discografii
 
-**Un fel de Letterboxd pentru rap.** Bifezi ce ai ascultat, dai scor pieselor, îți faci tier list-ul și joci blind test. Ai profil public, prieteni, feed cu ce ascultă ei și clasament între voi, iar progresul e salvat în cont, pe orice dispozitiv.
+**Your personal tracker for hip-hop, rap and trap discographies.**<br>
+Think Letterboxd for music, but without public ratings or reviews: what you listen to and how you rate it stays yours.
 
-[**🎧 Deschide site-ul →**](https://lada-cu-discografii.vercel.app)
+[**🎧 Open the site →**](https://lada-cu-discografii.vercel.app) · [Privacy](https://lada-cu-discografii.vercel.app/confidentialitate.html) · [All discographies](https://lada-cu-discografii.vercel.app/discografie)
 
-![26 artiști](https://img.shields.io/badge/artiști-26-5fd4ff?style=flat-square)
-![1873 intrări](https://img.shields.io/badge/intrări-1873-a47bff?style=flat-square)
-![5562 piese](https://img.shields.io/badge/piese-5562-7ee08a?style=flat-square)
-![Vercel](https://img.shields.io/badge/hosting-Vercel-000?style=flat-square&logo=vercel)
-![Supabase](https://img.shields.io/badge/conturi-Supabase-3ecf8e?style=flat-square&logo=supabase&logoColor=white)
+![Artists](https://img.shields.io/badge/artists-26-5fd4ff?style=flat-square)
+![Entries](https://img.shields.io/badge/entries-2107-a47bff?style=flat-square)
+![Tracks](https://img.shields.io/badge/tracks-6659-7ee08a?style=flat-square)
+![Genres](https://img.shields.io/badge/genres-hip--hop%20·%20rap%20·%20trap-f5b14c?style=flat-square)
+![Made in Romania](https://img.shields.io/badge/made%20in-Romania-002B7F?style=flat-square)
+![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
 </div>
 
 ---
 
-## Ce e
+## Why Lada exists
 
-Lada are discografia completă a 26 de artiști de rap: albume de studio, mixtape-uri, EP-uri, colaborări, ediții deluxe, single-uri și featuring-uri, cu coperți, tracklist-uri și preview-uri de 30 de secunde.
+*Lada cu discografii* is Romanian for "the discography crate". I built it for myself, to keep track of every album, mixtape, single and feature from the rappers I listen to, and then decided to share it.
 
-**Artiștii:** Yeat · Don Toliver · Drake · Future · ian · Zukenee · YoungBoy Never Broke Again · Travis Scott · Eminem · Lil Wayne · J. Cole · 21 Savage · Lil Baby · Lil Uzi Vert · A$AP Rocky · Playboi Carti · Young Thug · Gunna · Kendrick Lamar · A Boogie Wit da Hoodie · Tyler, The Creator · JID · Baby Keem · Kanye West · 50 Cent · JAY-Z
+Most music sites put a community average next to every album and a wall of public reviews under it. When you're about to hear something for the first time, that number and those comments already tell you what to think, and if you like something "wrong" you can feel judged. Lada does it differently on purpose:
 
-## Ce poți face
+- **No public ratings, no average scores, no public reviews.** Your ratings and notes are yours. Nobody can pile on an album, or on you for liking it.
+- **It's your tracker first.** The community part is small and optional: friends, a friends feed and a friends leaderboard.
+- **You decide who sees what.** Progress, scores, activity and notes each have their own setting: Public, Friends or Only me. The rules are enforced in the database, not just in the UI.
+
+## Features
 
 | | |
 |---|---|
-| ✅ **Bifează și dă scor** | Pui inimă la piesele pe care le păstrezi, iar scorul albumului se calculează singur. |
-| 🎲 **Alege-mi ce să ascult** | Spui câte minute ai și din ce artiști, iar discul îți alege un album (sau 2–3 proiecte scurte) care încape exact. |
-| 🏆 **Clasament și tier list** | Clasament după scor și tier list S–D cu drag & drop. |
-| ⚔️ **Comparații** | Doi artiști față în față: cât ai ascultat, scoruri, ore, ce au făcut împreună. |
-| 👂 **Blind test** | 30 de secunde dintr-o piesă și 4 variante. Filtre pe artiști, tip de proiect și perioadă. |
-| 🏅 **Insigne** | Bronz, argint, aur și diamant, plus câteva secrete. Se deblochează singure. |
-| 📊 **Statistici** | Progres pe artist, ore lună de lună, distribuția scorurilor, curiozități. |
-| ☁️ **Cont și sincronizare** | Email și parolă sau Google. Progresul se sincronizează între laptop, telefon și tabletă și merge și offline. |
-| 👤 **Profil public** | Username, poză, descriere și o pagină `/u/username` cu statistici, tier list, insigne și ce ai ascultat recent. Bifă albastră pentru emailul verificat. |
-| 🤝 **Prieteni** | Cereri de prietenie cu acceptare, căutare după username sau nume, listă de prieteni. |
-| 📰 **Feed** | Ce au ascultat prietenii, cu scor și tier, pe pagina Prieteni și pe Acasă. Pe fiecare album vezi și care prieteni l-au ascultat. |
-| 🥇 **Clasament între prieteni** | Pe luna asta sau total, după proiecte sau după ore ascultate. |
-| 🔒 **Confidențialitate** | Pentru progres, scoruri, activitate și note alegi Public, Prieteni sau Doar eu. Regulile sunt puse în baza de date, nu doar în site. |
-| 🔗 **Card de share** | Când trimiți link-ul de profil pe WhatsApp, Instagram sau Discord apare un card cu numele, poza, tag-urile și statisticile tale. |
+| ✅ **Tick and rate** | Mark what you've heard, heart the tracks you keep, and the album score calculates itself. |
+| 🎲 **Pick something for me** | Tell it how many minutes you have and which artists, and it picks an album (or 2–3 short projects) that fits exactly. |
+| 🏆 **Ranking and tier list** | Your own ranking by score and an S–D tier list with drag & drop. |
+| ⚔️ **Head to head** | Two artists side by side: how much you've heard, scores, hours, what they made together. |
+| 👂 **Blind test** | 30 seconds of a track and 4 options, filtered by artist, project type and era. |
+| 🏅 **Badges** | Bronze, silver, gold and diamond, plus a few secret ones. They unlock on their own. |
+| 📊 **Stats** | Progress per artist, hours month by month, score distribution, fun facts. |
+| ☁️ **Account and sync** | Email/password or Google. Progress syncs across laptop, phone and tablet, and works offline. |
+| 👤 **Profile** | Username, picture, bio and a `/u/username` page, showing only what you chose to share. |
+| 🤝 **Friends** | Friend requests with approval, a feed of what friends listened to, a leaderboard between friends. |
+| 🔗 **Share card** | Profile links show a preview card with your name, picture and stats on WhatsApp, Instagram or Discord. |
 
-## Cum arată
+## Screenshots
 
 <div align="center">
-<img src="docs/acasa.png" width="49%" alt="Acasă"> <img src="docs/album.png" width="49%" alt="Pagina unui album">
-<img src="docs/insigne.png" width="49%" alt="Insigne"> <img src="docs/blindtest.png" width="49%" alt="Blind test">
-<img src="docs/comparatii.png" width="70%" alt="Comparații">
+<img src="docs/acasa.png" width="49%" alt="Home"> <img src="docs/album.png" width="49%" alt="Album page">
+<img src="docs/insigne.png" width="49%" alt="Badges"> <img src="docs/blindtest.png" width="49%" alt="Blind test">
+<img src="docs/comparatii.png" width="70%" alt="Head to head">
 </div>
 
-## Cum e făcut
+## Artists
 
-- **Frontend:** HTML, CSS și JavaScript simplu, fără framework și fără build. `index.html` + `app.js` + `style.css`, iar datele stau în `data.js`.
-- **Date:** discografiile vin de pe Spotify (paginile publice), completate cu date de la Apple Music și research manual.
-- **Conturi și progres:** [Supabase](https://supabase.com). Auth cu email/parolă și Google, iar progresul fiecărui cont e un document JSON protejat cu Row Level Security. Sincronizarea unește modificările de pe mai multe dispozitive bifă cu bifă.
-- **Partea socială:** profiluri, prietenii și poze de profil tot în Supabase (tabele + Storage). Progresul altcuiva nu se citește niciodată direct: trece prin funcții SQL care îl filtrează după setările de confidențialitate și după prietenie.
-- **Carduri de share:** o funcție Vercel (`api/og.js`, cu `@vercel/og`) desenează imaginea de previzualizare pentru fiecare profil.
-- **Hosting:** [Vercel](https://vercel.com).
+Yeat · Don Toliver · Drake · Future · ian · Zukenee · YoungBoy Never Broke Again · Travis Scott · Eminem · Lil Wayne · J. Cole · 21 Savage · Lil Baby · Lil Uzi Vert · A$AP Rocky · Playboi Carti · Young Thug · Gunna · Kendrick Lamar · A Boogie Wit da Hoodie · Tyler, The Creator · JID · Baby Keem · Kanye West · 50 Cent · JAY-Z
+
+Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe editions, singles and features, with covers, tracklists and 30-second previews. A shared project (like *Watch The Throne*) counts once, even if it appears under both artists.
+
+## Roadmap
+
+- [ ] More hip-hop, rap and trap artists, added a few at a time
+- [ ] English version of the interface (the site is in Romanian for now), with the language saved in your account
+- [ ] Home page grouped by generation (2020s, 2010s, 2000s, 1990s…), by year of each artist's first studio album
+- [ ] Automatic weekly discography updates
+- [ ] Other music genres
+
+## How it's built
+
+- **Frontend:** plain HTML, CSS and JavaScript. No framework, no build step: `index.html`, `app.js`, `style.css`, with the discographies in `data.js`.
+- **Data:** discographies from Spotify's public pages, completed with Apple Music data and manual research.
+- **Accounts and progress:** [Supabase](https://supabase.com). Email/password and Google auth; each account's progress is a JSON document protected by Row Level Security. Sync merges changes from several devices tick by tick.
+- **Social layer:** profiles, friendships and avatars in Supabase (tables + Storage). Nobody reads another person's progress directly: it goes through SQL functions that filter it by that person's privacy settings and by friendship.
+- **Share cards:** a Vercel function (`api/og.js`, using `@vercel/og`) draws the preview image for each profile.
+- **SEO:** static pages per artist in `discografie/`, JSON-LD, a sitemap and `llms.txt` for AI assistants.
+- **Hosting:** [Vercel](https://vercel.com), deployed automatically on every push.
 
 ```
-├── index.html              pagina
-├── app.js                  toată aplicația (rutare, liste, album, player, blind test, insigne, cont)
-├── style.css               stilul (temă întunecată + luminoasă, mobil, ecrane 2560×1440)
-├── data.js                 discografiile
-├── config.js               adresa proiectului Supabase + cheia publică
-├── animate/                coperți animate
-├── discografie/            pagini statice pe artist (pentru Google)
-├── api/                    funcțiile Vercel: previzualizarea profilurilor (/u/username)
-├── fonts/                  fonturile folosite de cardurile de share
-├── confidentialitate.html  politica de confidențialitate
-├── llms.txt                descrierea site-ului pentru asistenții AI
-├── docs/                   capturi de ecran pentru README și notițe
-├── sql/                    tabelele și regulile de acces pentru Supabase (conturi, profiluri, prieteni, activitate, tag-uri, fondator)
-└── unelte/                 scripturi pentru Windows (pornire locală, curățenie)
+├── index.html              the app shell
+├── app.js                  the whole app (routing, lists, album, player, blind test, badges, account, social)
+├── style.css               styles (dark and light theme, mobile, up to 2560×1440)
+├── data.js                 the discographies
+├── config.js               Supabase project URL + publishable key (safe to be public)
+├── animate/                animated covers
+├── discografie/            static artist pages for search engines
+├── api/                    Vercel functions: profile previews (/u/username) and share cards
+├── fonts/                  fonts used by the share cards
+├── confidentialitate.html  privacy policy
+├── llms.txt                site description for AI assistants
+├── sql/                    Supabase tables, access rules and functions
+├── docs/                   README screenshots and notes
+└── unelte/                 Windows helper scripts (local server, cleanup)
 ```
 
-## Rulare locală
+## Running locally
 
 ```bash
 npx http-server -p 5500 -c-1
 ```
 
-Apoi deschide <http://127.0.0.1:5500>. Pe Windows merge și dublu-click pe `unelte/Porneste site-ul.bat`. Cardurile de share (`/api`) merg doar pe Vercel.
+Then open <http://127.0.0.1:5500>. On Windows you can also double-click `unelte/Porneste site-ul.bat`. Share cards (`/api`) only work on Vercel.
 
-## Mulțumiri și drepturi
+To use your own backend, create a Supabase project, run the files in `sql/` in order (`supabase.sql`, `supabase-profiluri.sql`, `supabase-prieteni.sql`, `supabase-activitate.sql`, `supabase-taguri.sql`, `supabase-extra.sql`, `supabase-fondator.sql`, `supabase-confidentialitate.sql`) and put your project URL and publishable key in `config.js`.
 
-Copertele, preview-urile și numele pieselor aparțin artiștilor și caselor de discuri. Le folosim doar ca să arătăm ce e în discografie, iar fiecare intrare duce spre Spotify. Lada e un proiect-hobby făcut de [Luca Zima](https://zimaluca.ro/). Proiectul e personal și necomercial și nu e afiliat cu Spotify, Apple sau vreun artist.
+## Credits
 
-Codul e sub licență MIT (vezi `LICENSE`).
+Made in Romania by [Luca Zima](https://zimaluca.ro/) as a personal, non-commercial hobby project. Feedback and artist requests are welcome through the "Raportează o problemă" button on the site.
+
+Covers, previews and track names belong to the artists and their labels. They are shown only to describe each discography, and every entry links to Spotify. Lada is not affiliated with Spotify, Apple or any artist.
+
+The code is released under the MIT License (see `LICENSE`).
+
+---
+
+<details>
+<summary><b>🇷🇴 Pe scurt, în română</b></summary>
+
+Lada cu discografii e trackerul tău pentru discografiile de hip-hop, rap și trap: bifezi ce ai ascultat, îți dai propriile note, vezi statistici, joci blind test și deblochezi insigne. Nu există note publice sau review-uri, deci nimeni nu te influențează și nimeni nu te judecă pentru ce asculți. Partea de comunitate e mică și opțională (prieteni, feed, clasament), iar ce arăți altora alegi tu. Momentan e pentru hip-hop, rap și trap; alte genuri vin cât mai curând. Un proiect-hobby românesc, făcut și actualizat de [Luca Zima](https://zimaluca.ro/).
+
+</details>

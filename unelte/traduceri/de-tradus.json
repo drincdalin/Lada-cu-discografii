@@ -1,0 +1,858 @@
+{
+ "artists": {
+  "yeat": {
+   "name": "Yeat",
+   "bio": "Yeat a ieșit din underground-ul de SoundCloud cu un sunet al lui: beat-uri rage cu clopoței, voce trecută prin Auto-Tune până devine instrument și un argou inventat de el („twizzy”, „luh geeky”). „Gët Busy” și „Money So Big” l-au dus pe TikTok în 2021. De acolo a scos aproape un proiect pe an, până la LYFESTYLE, primul lui album pe locul 1 în Billboard 200.",
+   "moments": [
+    [
+     2018,
+     "Debut cu EP-ul Deep Blue Strips"
+    ],
+    [
+     2021,
+     "„Gët Busy” devine viral, apoi Up 2 Më"
+    ],
+    [
+     2022,
+     "2 Alivë, primul lui album în top 10 Billboard"
+    ],
+    [
+     2024,
+     "2093 și apoi LYFESTYLE pe locul 1 în Billboard 200"
+    ],
+    [
+     2026,
+     "ADL (album dublu), COCOON și Luh Leakyz Vol. 1"
+    ]
+   ]
+  },
+  "don-toliver": {
+   "name": "Don Toliver",
+   "bio": "Don Toliver e vocea melodică a lui Cactus Jack. Travis Scott l-a semnat după mixtape-ul Donny Womack. A apărut pe „Can't Say” de pe ASTROWORLD, iar „No Idea” a explodat pe TikTok în 2020. Combină trapul din Houston cu refrene de R&B psihedelic.",
+   "moments": [
+    [
+     2018,
+     "Donny Womack și semnătura la Cactus Jack"
+    ],
+    [
+     2020,
+     "Heaven or Hell, plus „No Idea” viral"
+    ],
+    [
+     2021,
+     "Life of a DON"
+    ],
+    [
+     2024,
+     "HARDSTONE PSYCHO, cel mai rock album al lui"
+    ],
+    [
+     2026,
+     "OCTANE în ianuarie, NITROUS în decembrie"
+    ]
+   ]
+  },
+  "drake": {
+   "name": "Drake",
+   "bio": "A pornit din serialul Degrassi și a trecut la mixtape-uri. So Far Gone (2009) l-a dus la Young Money, iar Take Care a fixat sunetul OVO: rap și R&B pe aceeași piesă. Are una dintre cele mai lungi serii de hituri din istoria rapului. În 2026 a scos trei albume deodată.",
+   "moments": [
+    [
+     2009,
+     "So Far Gone, mixtape-ul care l-a lansat"
+    ],
+    [
+     2011,
+     "Take Care, Grammy pentru cel mai bun album rap"
+    ],
+    [
+     2016,
+     "Views și „One Dance”"
+    ],
+    [
+     2018,
+     "Scorpion și „God's Plan”"
+    ],
+    [
+     2026,
+     "ICEMAN, MAID OF HONOUR și HABIBTI în aceeași zi"
+    ]
+   ]
+  },
+  "future": {
+   "name": "Future",
+   "bio": "Future a crescut în jurul Dungeon Family și a dus trapul din Atlanta spre ceva mai întunecat și mai melodic, cu Auto-Tune pe durerea de după petrecere. Seria Monster, Beast Mode și 56 Nights (2014-2015) a pregătit DS2. De atunci a strâns o grămadă de albume pe locul 1 și colaborări cu Metro Boomin.",
+   "moments": [
+    [
+     2011,
+     "Dirty Sprite și Streetz Calling, mixtape-urile de început"
+    ],
+    [
+     2012,
+     "Pluto, debutul pe album"
+    ],
+    [
+     2015,
+     "Seria de mixtape-uri care a dus la DS2"
+    ],
+    [
+     2017,
+     "FUTURE și HNDRXX pe locul 1, la o săptămână distanță"
+    ],
+    [
+     2024,
+     "WE DON'T TRUST YOU cu Metro Boomin („Like That”)"
+    ],
+    [
+     2026,
+     "The Real Me, album fără niciun featuring"
+    ]
+   ]
+  },
+  "ian": {
+   "name": "ian",
+   "bio": "ian e născut în 2005, rapper și producător. A pornit din remixuri pe internet și a explodat în 2024 cu „Figure It Out” și mixtape-ul Valedictorian. „Magic Johnson” a mers pe TikTok, iar „Hate Me” cu Lil Yachty a intrat în Hot 100. Face trap cu sintetizatoare amețite și punchline-uri scurte.",
+   "moments": [
+    [
+     2022,
+     "Primele EP-uri: Only for a While, Remembrance"
+    ],
+    [
+     2024,
+     "Valedictorian (locul 54 în Billboard 200) și Goodbye Horses"
+    ],
+    [
+     2025,
+     "Mixtape-ul 2005"
+    ]
+   ]
+  },
+  "zukenee": {
+   "name": "Zukenee",
+   "bio": "Zukenee e rapper și producător din underground-ul din Atlanta. Scoate des proiecte scurte și foarte zgomotoase. A pornit în 2021 cu EP-ul Undiscovered și și-a făcut publicul piesă cu piesă, cu lucruri ca „EAR BLEED” și „SGA”. Unele proiecte apar doar pe SoundCloud.",
+   "moments": [
+    [
+     2021,
+     "Debut cu EP-ul Undiscovered"
+    ],
+    [
+     2024,
+     "PLAYER SLAYER, primul album"
+    ],
+    [
+     2025,
+     "SLAYTANIC și KNIGHT SHIFT"
+    ],
+    [
+     2026,
+     "ZUMINATI, BLUNTS & BLADES și proiecte doar pe SoundCloud"
+    ]
+   ]
+  },
+  "youngboy": {
+   "name": "YoungBoy Never Broke Again",
+   "bio": "YoungBoy Never Broke Again (NBA YoungBoy) a început să înregistreze în adolescență, în Baton Rouge, și a devenit unul dintre cei mai prolifici rapperi din generația lui: zeci de mixtape-uri, pe lângă albumele de studio. Stilul lui amestecă street rap dur cu piese foarte emoționale, cântate aproape strigat. RIAA l-a numit rapperul cu cele mai multe certificări din istorie.",
+   "moments": [
+    [
+     2015,
+     "Primele mixtape-uri, din Baton Rouge"
+    ],
+    [
+     2017,
+     "AI YoungBoy, prima lui intrare în Billboard 200"
+    ],
+    [
+     2019,
+     "AI YoungBoy 2, pe locul 1 în Billboard 200"
+    ],
+    [
+     2020,
+     "Top, tot pe locul 1"
+    ],
+    [
+     2024,
+     "I Just Got a Lot on My Shoulders"
+    ],
+    [
+     2025,
+     "MASA și mixtape-ul DESHAWN"
+    ],
+    [
+     2026,
+     "Slime Cry și ML2"
+    ]
+   ]
+  },
+  "travis-scott": {
+   "name": "Travis Scott",
+   "bio": "Travis Scott e rapper și producător din Houston. Sunetul lui e psihedelic și foarte produs: Auto-Tune, beat-uri grele, schimbări bruște de atmosferă în mijlocul piesei. A crescut sub aripa lui Kanye West și T.I., iar cu Astroworld și „Sicko Mode” a devenit unul dintre cei mai mari artiști din rap. Are casa lui de discuri, Cactus Jack.",
+   "moments": [
+    [
+     2013,
+     "Debut cu mixtape-ul Owl Pharaoh"
+    ],
+    [
+     2015,
+     "Rodeo, primul album de studio"
+    ],
+    [
+     2018,
+     "Astroworld și „Sicko Mode”"
+    ],
+    [
+     2019,
+     "JACKBOYS, cu echipa Cactus Jack"
+    ],
+    [
+     2023,
+     "Utopia"
+    ],
+    [
+     2025,
+     "JACKBOYS 2"
+    ]
+   ]
+  },
+  "eminem": {
+   "name": "Eminem",
+   "bio": "Eminem e rapperul din Detroit descoperit de Dr. Dre la sfârșitul anilor 90. Cu alter ego-ul Slim Shady, versuri foarte tehnice și umor negru, a devenit unul dintre cei mai bine vânduți artiști din istorie. „Lose Yourself”, din filmul 8 Mile, a luat Oscarul pentru cea mai bună melodie originală.",
+   "moments": [
+    [
+     1999,
+     "The Slim Shady LP, debutul la casa lui Dr. Dre"
+    ],
+    [
+     2000,
+     "The Marshall Mathers LP"
+    ],
+    [
+     2002,
+     "The Eminem Show și 8 Mile"
+    ],
+    [
+     2010,
+     "Recovery"
+    ],
+    [
+     2024,
+     "The Death of Slim Shady (Coup de Grâce)"
+    ]
+   ]
+  },
+  "lil-wayne": {
+   "name": "Lil Wayne",
+   "bio": "Lil Wayne a semnat cu Cash Money la 11 ani și a crescut în grupul Hot Boys. Mixtape-urile din seriile Dedication și Da Drought și albumele Tha Carter l-au făcut, la mijlocul anilor 2000, cel mai influent rapper al momentului. Prin Young Money i-a lansat pe Drake și Nicki Minaj.",
+   "moments": [
+    [
+     1999,
+     "Tha Block Is Hot, primul album solo"
+    ],
+    [
+     2004,
+     "Tha Carter"
+    ],
+    [
+     2008,
+     "Tha Carter III și „Lollipop”"
+    ],
+    [
+     2009,
+     "Young Money îl semnează pe Drake"
+    ],
+    [
+     2018,
+     "Tha Carter V, după ani de întârzieri"
+    ],
+    [
+     2025,
+     "Tha Carter VI"
+    ]
+   ]
+  },
+  "j-cole": {
+   "name": "J. Cole",
+   "bio": "J. Cole a fost primul artist semnat de Jay-Z la Roc Nation. Își produce singur o bună parte din piese și scrie mult despre viața lui și despre Fayetteville. 2014 Forest Hills Drive a ajuns platinum fără niciun featuring, de unde și gluma „platinum with no features”. A fondat casa Dreamville.",
+   "moments": [
+    [
+     2009,
+     "Mixtape-ul The Warm Up"
+    ],
+    [
+     2011,
+     "Cole World: The Sideline Story"
+    ],
+    [
+     2014,
+     "2014 Forest Hills Drive"
+    ],
+    [
+     2018,
+     "KOD"
+    ],
+    [
+     2021,
+     "The Off-Season"
+    ],
+    [
+     2024,
+     "Might Delete Later"
+    ],
+    [
+     2026,
+     "The Fall-Off"
+    ]
+   ]
+  },
+  "21-savage": {
+   "name": "21 Savage",
+   "bio": "21 Savage s-a născut la Londra și a crescut în Atlanta. Vocea lui e calmă, aproape monotonă, iar versurile sunt reci și directe. Colaborarea cu producătorul Metro Boomin l-a lansat cu Savage Mode, iar Her Loss, albumul comun cu Drake, a mers direct pe locul 1.",
+   "moments": [
+    [
+     2016,
+     "Savage Mode, cu Metro Boomin"
+    ],
+    [
+     2017,
+     "Issa Album"
+    ],
+    [
+     2018,
+     "I Am > I Was"
+    ],
+    [
+     2022,
+     "Her Loss, cu Drake"
+    ],
+    [
+     2024,
+     "american dream"
+    ],
+    [
+     2025,
+     "What Happened to the Streets?"
+    ]
+   ]
+  },
+  "lil-baby": {
+   "name": "Lil Baby",
+   "bio": "Lil Baby a început să facă muzică abia în 2017, încurajat de Quality Control. În doar câțiva ani a ajuns unul dintre cei mai ascultați rapperi din SUA. Flow-ul lui e rapid și melodic. My Turn a fost cel mai consumat album din SUA în 2020, iar „The Bigger Picture” a devenit una dintre piesele protestelor din acel an.",
+   "moments": [
+    [
+     2017,
+     "Perfect Timing, primul mixtape"
+    ],
+    [
+     2018,
+     "Harder Than Ever și Drip Harder, cu Gunna"
+    ],
+    [
+     2020,
+     "My Turn"
+    ],
+    [
+     2021,
+     "The Voice of the Heroes, cu Lil Durk"
+    ],
+    [
+     2022,
+     "It's Only Me"
+    ],
+    [
+     2025,
+     "WHAM"
+    ]
+   ]
+  },
+  "lil-uzi-vert": {
+   "name": "Lil Uzi Vert",
+   "bio": "Lil Uzi Vert vine din Philadelphia și amestecă trap-ul cu energie de rock și emo. „XO Tour Llif3” l-a făcut vedetă în 2017. Eternal Atake a fost așteptat ani de zile și a mers direct pe locul 1. Fanii îl iubesc pentru melodii și pentru stilul vizual extravagant.",
+   "moments": [
+    [
+     2015,
+     "Mixtape-ul Luv Is Rage"
+    ],
+    [
+     2016,
+     "Lil Uzi Vert vs. the World"
+    ],
+    [
+     2017,
+     "Luv Is Rage 2 și „XO Tour Llif3”"
+    ],
+    [
+     2020,
+     "Eternal Atake și Pluto x Baby Pluto, cu Future"
+    ],
+    [
+     2023,
+     "Pink Tape"
+    ],
+    [
+     2024,
+     "Eternal Atake 2"
+    ]
+   ]
+  },
+  "asap-rocky": {
+   "name": "A$AP Rocky",
+   "bio": "A$AP Rocky e liderul colectivului A$AP Mob din Harlem. A adus sunetul lent și înnorat din sudul SUA (Houston, Memphis) în New York și a amestecat rapul cu moda mai mult decât aproape oricine din generația lui. Scoate rar albume, dar fiecare are un sunet foarte lucrat.",
+   "moments": [
+    [
+     2011,
+     "Live. Love. A$AP"
+    ],
+    [
+     2013,
+     "Long. Live. A$AP, pe locul 1"
+    ],
+    [
+     2015,
+     "At. Long. Last. A$AP"
+    ],
+    [
+     2018,
+     "Testing"
+    ],
+    [
+     2026,
+     "Don't Be Dumb"
+    ]
+   ]
+  },
+  "playboi-carti": {
+   "name": "Playboi Carti",
+   "bio": "Playboi Carti e rapperul din Atlanta care a dus vocea de „baby voice” și energia punk în trap. Whole Lotta Red a fost criticat la lansare, dar a devenit modelul pentru tot curentul „rage” (Yeat inclus). Are casa lui de discuri, Opium, și e faimos pentru cât de rar lansează.",
+   "moments": [
+    [
+     2017,
+     "Mixtape-ul Playboi Carti și „Magnolia”"
+    ],
+    [
+     2018,
+     "Die Lit"
+    ],
+    [
+     2020,
+     "Whole Lotta Red"
+    ],
+    [
+     2025,
+     "MUSIC"
+    ]
+   ]
+  },
+  "young-thug": {
+   "name": "Young Thug",
+   "bio": "Young Thug e unul dintre cei mai influenți rapperi din Atlanta din ultimii 15 ani. Își folosește vocea ca pe un instrument: țipă, cântă, schimbă tonul de la un vers la altul. Prin casa lui, YSL, i-a lansat pe Gunna și pe alții. Jumătate din trap-ul melodic de azi îi datorează ceva.",
+   "moments": [
+    [
+     2014,
+     "1017 Thug și Rich Gang: Tha Tour Pt. 1"
+    ],
+    [
+     2015,
+     "Barter 6 și seria Slime Season"
+    ],
+    [
+     2016,
+     "JEFFERY"
+    ],
+    [
+     2019,
+     "So Much Fun, pe locul 1"
+    ],
+    [
+     2021,
+     "Punk"
+    ],
+    [
+     2025,
+     "UY SCUTI"
+    ]
+   ]
+  },
+  "gunna": {
+   "name": "Gunna",
+   "bio": "Gunna a fost descoperit de Young Thug și a crescut la YSL. Flow-ul lui e relaxat și melodic, peste beat-uri moi de trap. A început cu seria de mixtape-uri Drip Season. DS4Ever și „pushin P” l-au dus pe locul 1, iar albumele de după l-au ținut în topuri.",
+   "moments": [
+    [
+     2016,
+     "Drip Season, primul mixtape"
+    ],
+    [
+     2018,
+     "Drip or Drown și Drip Harder, cu Lil Baby"
+    ],
+    [
+     2020,
+     "Wunna, pe locul 1"
+    ],
+    [
+     2022,
+     "DS4EVER și „pushin P”"
+    ],
+    [
+     2023,
+     "a Gift & a Curse"
+    ],
+    [
+     2025,
+     "The Last Wun"
+    ]
+   ]
+  },
+  "kendrick-lamar": {
+   "name": "Kendrick Lamar",
+   "bio": "Kendrick Lamar e rapperul din Compton care a luat Premiul Pulitzer pentru muzică cu DAMN., primul artist din afara muzicii clasice și a jazzului care l-a primit. Albumele lui sunt construite ca niște povești: good kid, m.A.A.d city spune o zi din adolescența lui în Compton, iar To Pimp a Butterfly amestecă jazz, funk și poezie. „Not Like Us”, din conflictul cu Drake, a luat Grammy pentru înregistrarea anului.",
+   "moments": [
+    [
+     2011,
+     "Section.80, primul album"
+    ],
+    [
+     2012,
+     "good kid, m.A.A.d city"
+    ],
+    [
+     2015,
+     "To Pimp a Butterfly"
+    ],
+    [
+     2017,
+     "DAMN."
+    ],
+    [
+     2018,
+     "Premiul Pulitzer pentru DAMN."
+    ],
+    [
+     2022,
+     "Mr. Morale & The Big Steppers"
+    ],
+    [
+     2024,
+     "„Not Like Us” și GNX"
+    ],
+    [
+     2025,
+     "Show-ul de la pauza Super Bowl LIX"
+    ]
+   ]
+  },
+  "a-boogie": {
+   "name": "A Boogie Wit da Hoodie",
+   "bio": "A Boogie Wit da Hoodie vine din Bronx și și-a luat numele de la personajul Ace Boogie din filmul Paid in Full. Amestecă rapul cu melodii cântate, aproape de R&B, și s-a făcut cunoscut cu piese ca „Drowning” și „Look Back at It”. Hoodie SZN a ajuns pe locul 1 în Billboard 200 la începutul lui 2019. Lansează prin Highbridge The Label, casa pe care a pornit-o în Bronx.",
+   "moments": [
+    [
+     2016,
+     "Mixtape-ul Artist"
+    ],
+    [
+     2017,
+     "The Bigger Artist și „Drowning”"
+    ],
+    [
+     2018,
+     "Hoodie SZN, pe locul 1"
+    ],
+    [
+     2020,
+     "Artist 2.0"
+    ],
+    [
+     2022,
+     "Me vs. Myself"
+    ],
+    [
+     2024,
+     "Better Off Alone"
+    ],
+    [
+     2026,
+     "Before Artistry, la 10 ani de carieră"
+    ]
+   ]
+  },
+  "tyler-the-creator": {
+   "name": "Tyler, The Creator",
+   "bio": "Tyler, The Creator a pornit colectivul Odd Future în adolescență, în Los Angeles, și a șocat la început cu versuri provocatoare și umor negru. Cu timpul a devenit unul dintre cei mai respectați autori din muzica americană: își produce singur albumele, cu acorduri luate din jazz și soul. IGOR și CALL ME IF YOU GET LOST au luat Grammy pentru cel mai bun album rap, iar CHROMAKOPIA a debutat pe locul 1.",
+   "moments": [
+    [
+     2011,
+     "Goblin și „Yonkers”"
+    ],
+    [
+     2013,
+     "Wolf"
+    ],
+    [
+     2017,
+     "Flower Boy"
+    ],
+    [
+     2019,
+     "IGOR, primul lui album pe locul 1"
+    ],
+    [
+     2021,
+     "CALL ME IF YOU GET LOST"
+    ],
+    [
+     2024,
+     "CHROMAKOPIA"
+    ],
+    [
+     2025,
+     "DON'T TAP THE GLASS"
+    ]
+   ]
+  },
+  "jid": {
+   "name": "JID",
+   "bio": "JID vine din East Atlanta și e semnat la Dreamville, casa lui J. Cole. E cunoscut pentru flow-ul foarte rapid și pentru cum schimbă ritmul în mijlocul versurilor. Face parte și din grupul Spillage Village, alături de EARTHGANG. Mulți au pus The Forever Story printre cele mai bune albume de rap din 2022.",
+   "moments": [
+    [
+     2017,
+     "The Never Story, debutul la Dreamville"
+    ],
+    [
+     2018,
+     "DiCaprio 2"
+    ],
+    [
+     2020,
+     "Spilligion, cu Spillage Village"
+    ],
+    [
+     2022,
+     "The Forever Story"
+    ],
+    [
+     2025,
+     "God Does Like Ugly"
+    ]
+   ]
+  },
+  "baby-keem": {
+   "name": "Baby Keem",
+   "bio": "Baby Keem a crescut în Las Vegas și e vărul lui Kendrick Lamar, fiind semnat la pgLang, compania pornită de Kendrick. Stilul lui e jucăuș și imprevizibil: schimbă vocile și ritmul de la o piesă la alta, uneori chiar în aceeași piesă. „family ties”, cu Kendrick, a luat Grammy pentru cea mai bună interpretare rap.",
+   "moments": [
+    [
+     2018,
+     "Hearts and Darts și The Sound of Bad Habit"
+    ],
+    [
+     2019,
+     "DIE FOR MY BITCH"
+    ],
+    [
+     2021,
+     "The Melodic Blue și „family ties”"
+    ],
+    [
+     2022,
+     "Grammy pentru „family ties”"
+    ],
+    [
+     2026,
+     "Ca$ino"
+    ]
+   ]
+  },
+  "kanye-west": {
+   "name": "Kanye West",
+   "bio": "Kanye West (azi Ye) a pornit ca producător la Roc-A-Fella, unde a lucrat pe The Blueprint al lui JAY-Z, înainte să debuteze ca rapper cu The College Dropout. Aproape fiecare album al lui a schimbat sunetul rapului: soul-ul accelerat de la început, Auto-Tune-ul de pe 808s & Heartbreak, maximalismul de pe My Beautiful Dark Twisted Fantasy. E și unul dintre cei mai controversați artiști din muzică.",
+   "moments": [
+    [
+     2004,
+     "The College Dropout"
+    ],
+    [
+     2008,
+     "808s & Heartbreak"
+    ],
+    [
+     2010,
+     "My Beautiful Dark Twisted Fantasy"
+    ],
+    [
+     2011,
+     "Watch The Throne, cu JAY-Z"
+    ],
+    [
+     2013,
+     "Yeezus"
+    ],
+    [
+     2016,
+     "The Life Of Pablo"
+    ],
+    [
+     2021,
+     "Donda"
+    ],
+    [
+     2024,
+     "VULTURES 1 și 2, cu Ty Dolla $ign"
+    ],
+    [
+     2026,
+     "BULLY"
+    ]
+   ]
+  },
+  "50-cent": {
+   "name": "50 Cent",
+   "bio": "50 Cent vine din South Jamaica, Queens, și a fost semnat de Eminem și Dr. Dre. Get Rich or Die Tryin' a fost cel mai vândut album din SUA în 2003, cu „In da Club” pe locul 1. Pe lângă muzică și-a construit o carieră de om de afaceri și producător TV, cu seria Power.",
+   "moments": [
+    [
+     2003,
+     "Get Rich or Die Tryin' și „In da Club”"
+    ],
+    [
+     2005,
+     "The Massacre"
+    ],
+    [
+     2007,
+     "Curtis, în duelul de vânzări cu Graduation"
+    ],
+    [
+     2009,
+     "Before I Self-Destruct"
+    ],
+    [
+     2014,
+     "Animal Ambition"
+    ]
+   ]
+  },
+  "jay-z": {
+   "name": "JAY-Z",
+   "bio": "JAY-Z a crescut în Marcy Houses, în Brooklyn, și a pornit propria casă de discuri, Roc-A-Fella, ca să-și scoată debutul, Reasonable Doubt. A devenit unul dintre cei mai de succes rapperi din istorie, cu peste zece albume pe locul 1 în Billboard 200, și primul rapper miliardar. The Blueprint și The Black Album sunt printre cele mai influente albume de rap.",
+   "moments": [
+    [
+     1996,
+     "Reasonable Doubt"
+    ],
+    [
+     1998,
+     "Vol. 2... Hard Knock Life"
+    ],
+    [
+     2001,
+     "The Blueprint"
+    ],
+    [
+     2003,
+     "The Black Album"
+    ],
+    [
+     2009,
+     "The Blueprint 3 și „Empire State of Mind”"
+    ],
+    [
+     2011,
+     "Watch The Throne, cu Kanye West"
+    ],
+    [
+     2017,
+     "4:44"
+    ]
+   ]
+  }
+ },
+ "notes": {
+  "n1": "Piese leak-uite pe care fanii le cereau de mult. Wikipedia îl trece ca mixtape.",
+  "n2": "Lansare surpriză. A fost anunțat ca 5 piese și a ieșit cu 7. Unele site-uri îl datează 17 septembrie (seara, ora SUA).",
+  "n3": "Album dublu: A Dangerous Lyfe / A Dangerous Love.",
+  "n4": "Primul lui album pe locul 1 în Billboard 200.",
+  "n5": "Deluxe care adaugă „As We Speak” (feat. Drake) și „Never Quit”.",
+  "n6": "Deluxe pentru 2 Alivë, cu 9 piese în plus.",
+  "n7": "Primul album de studio.",
+  "n8": "Apple Music zice 10 iunie, Wikipedia 11 iunie.",
+  "n9": "Wikipedia îl trece ca mixtape, unele surse ca EP.",
+  "n10": "Scos pe cont propriu. Wikipedia zice că e pe streaming, dar nu l-am găsit pe Apple Music RO. Numărul de piese nu e confirmat.",
+  "n11": "Wikipedia zice că e pe streaming, dar nu l-am găsit pe Apple Music RO. Numărul de piese nu e confirmat.",
+  "n12": "Primul mixtape.",
+  "n13": "Primul EP.",
+  "n14": "Produs chiar de el. Pe Apple Music apar mai multe ediții (10, 15 și 16 piese). Complex scrie de 18 piese, cu „NEW LIFE” cu Kanye West doar pe deluxe.",
+  "n15": "Versiunea chopped & screwed a lui OCTANE.",
+  "n16": "Ediția de pe Apple Music are 18 piese. Există și trei variante digitale deluxe, fiecare cu câte o piesă bonus.",
+  "n17": "Apare pe contul JACKBOYS (Travis Scott, Don Toliver și echipa Cactus Jack), nu pe contul lui.",
+  "n18": "Pe Apple Music RO e ediția explicită de 23 de piese. Ediția standard avea 16.",
+  "n19": "Ediția standard. Deluxe-ul e separat mai jos.",
+  "n20": "Deluxe: adaugă No Pole, Embarrassed, Geronimo, Luckily I'm Having.",
+  "n21": "Versiunea chopped & screwed a lui Heaven or Hell.",
+  "n22": "Mixtape-ul care l-a dus la Cactus Jack.",
+  "n23": "Mixtape colaborativ scos pe cont propriu, prima lui lansare. N-am confirmat dacă e pe streaming.",
+  "n24": "Deluxe pentru HABIBTI, cu 4 piese din scurtmetrajul FOMO: „Solar Eclipse”, „Quebec”, „Cold Shoulder” și „Classic PT2”.",
+  "n25": "A ieșit în aceeași zi cu MAID OF HONOUR și HABIBTI.",
+  "n26": "Lansare surpriză, în aceeași zi cu ICEMAN.",
+  "n27": "Cu PARTYNEXTDOOR. Titlul e scris $ome $exy $ongs 4 U.",
+  "n28": "Din arhiva publicată pe site-ul lui în august 2024. Pe Apple Music apare ca single cu 3 piese.",
+  "n29": "Ediție extinsă a lui For All the Dogs, cu 6 piese noi.",
+  "n30": "Mixtape comercial.",
+  "n31": "Compilație de piese vechi care circulau neoficial (2010-2016).",
+  "n32": "„Omertà” și „Money in the Grave”.",
+  "n33": "Album dublu.",
+  "n34": "Lansat ca „playlist”. Unii îl numesc mixtape.",
+  "n35": "Conține „One Dance”. „Hotline Bling” e piesă bonus.",
+  "n36": "Mixtape colaborativ cu Future.",
+  "n37": "Mixtape comercial, care în contract a contat ca al patrulea album de studio.",
+  "n38": "Ediția deluxe, cu 3 piese în plus.",
+  "n39": "Pe Apple Music e doar ediția deluxe, cu „The Motto” și „Hate Sleeping Alone”.",
+  "n40": "Al 10-lea album solo, fără niciun featuring. A debutat pe locul 1 în Billboard 200.",
+  "n41": "Mixtape comercial. Reeditarea adaugă „South of France (Remix)” cu Travis Scott.",
+  "n42": "Deluxe cu 6 piese în plus. Pe Apple Music RO apare doar versiunea curată (fără explicit).",
+  "n43": "Deluxe cu 8 piese în plus.",
+  "n44": "Mixtape comercial cu Juice WRLD.",
+  "n45": "Mixtape comercial cu Zaytoven.",
+  "n46": "Coloana sonoră a filmului Superfly (2018).",
+  "n47": "Mixtape comercial cu Young Thug.",
+  "n48": "Reeditarea de pe streaming adaugă 2 piese bonus.",
+  "n49": "Reeditarea de pe streaming adaugă „Wicked”.",
+  "n50": "Urcat pe streaming în aprilie 2020.",
+  "n51": "Mixtape colaborativ cu Drake.",
+  "n52": "DS2 plus 5 piese bonus.",
+  "n53": "Cu DJ Esco. Urcat pe streaming în 2020, dar nu l-am găsit pe Apple Music RO.",
+  "n54": "Cu Zaytoven. Nu l-am găsit pe Apple Music RO.",
+  "n55": "Urcat pe streaming în 2019.",
+  "n56": "Pe Apple Music e ediția deluxe (18 piese).",
+  "n57": "Reeditarea lui Pluto, cu 3 piese noi și 2 remixuri.",
+  "n58": "Raportat ca urcat pe streaming în 2026, dar nu l-am găsit pe Apple Music RO.",
+  "n59": "Mixtape vechi, urcat pe streaming în 2026.",
+  "n60": "Unele surse îl numesc album, altele mixtape. Locul 86 în SUA.",
+  "n61": "Adaugă „Magic Johnson” și „Options”.",
+  "n62": "Locul 54 în Billboard 200.",
+  "n63": "Apple îl trece ca album, HNHH ca mixtape. Pe „RAGS TO RICK” apare BNYX.",
+  "n64": "Al 7-lea EP. Are featuring cu Sk8star și conține „EAR BLEED”.",
+  "n65": "Apare într-un review legendswillneverdie, între KNIGHT SHIFT și ZUMINATI. Nu e pe Apple Music, iar tipul și anul nu sunt confirmate.",
+  "n66": "Conține single-ul „KINO DER TOTEN”.",
+  "n67": "Al doilea album.",
+  "n68": "Lansat de Halloween.",
+  "n69": "Apple îl trece ca album. Pe legendswillneverdie e EP.",
+  "n70": "EP-ul de debut, din 2021. Nu mai e în catalogul Apple Music.",
+  "n71": "Compilație a casei lui, Never Broke Again.",
+  "n72": "Mixtape comun cu Quando Rondo.",
+  "n73": "Compilație cu piese nelansate.",
+  "n74": "Mixtape comun cu DaBaby.",
+  "n75": "Mixtape comun cu Birdman.",
+  "n76": "Mixtape comun cu Rich the Kid.",
+  "n77": "Ediție extinsă a primului album de studio.",
+  "n78": "Mixtape comun cu Moneybagg Yo.",
+  "n79": "Aceleași piese ca pe DAMN., în ordine inversă.",
+  "n80": "Compilație cu piese nelansate din sesiunile pentru To Pimp a Butterfly.",
+  "n81": "Ediția extinsă a lui CALL ME IF YOU GET LOST, cu 8 piese noi.",
+  "n82": "Piese inspirate de filmul animat The Grinch (2018).",
+  "n83": "Pe Spotify e doar varianta extinsă, cu piesele bonus.",
+  "n84": "Album de grup cu Spillage Village (EARTHGANG, JID și alții).",
+  "n85": "Lansat în 2022 doar pe Stem Player, a ajuns pe Spotify abia în 2025.",
+  "n86": "Album comun cu Ty Dolla $ign, sub numele ¥$.",
+  "n87": "Album comun cu Kid Cudi, sub numele KIDS SEE GHOSTS.",
+  "n88": "Ediția extinsă a lui Watch The Throne, cu JAY-Z.",
+  "n89": "Album comun cu JAY-Z.",
+  "n90": "Ediția extinsă a lui Watch The Throne, cu Kanye West.",
+  "n91": "Album comun cu Kanye West.",
+  "n92": "EP comun cu Linkin Park, cu mash-up-uri între piesele lor."
+ }
+}

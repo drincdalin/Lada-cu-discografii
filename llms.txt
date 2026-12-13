@@ -1,14 +1,20 @@
 # Lada cu discografii
 
-> Lada cu discografii e un fel de Letterboxd pentru muzică: un site gratuit unde găsești discografiile complete ale artiștilor de rap (26 acum) și bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat. Dai note, vezi statistici, joci blind test, deblochezi insigne și îți compari progresul cu prietenii.
+> Lada cu discografii e un fel de Letterboxd pentru muzică: un tracker gratuit, făcut în România, pentru discografiile complete ale artiștilor de hip-hop, rap și trap (26 acum). Bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat, îți dai propriile note, vezi statistici, joci blind test și deblochezi insigne.
 
-Site: https://lada-cu-discografii.vercel.app/  ·  Creat de: Luca Zima (https://zimaluca.ro/)  ·  Limba: română  ·  Gratuit
+Site: https://lada-cu-discografii.vercel.app/  ·  Creat de: Luca Zima (https://zimaluca.ro/), România  ·  Genuri: hip-hop, rap, trap  ·  Limba: română (versiunea în engleză e în lucru)  ·  Gratuit
 
 ## Despre
 
-**Cine a făcut Lada cu discografii?** Lada e un proiect-hobby făcut de Luca Zima (zimaluca.ro). A construit-o pentru el și a decis să o împartă cu toată lumea. Adaugă artiști noi constant.
+**Cine a făcut Lada cu discografii?** Luca Zima (zimaluca.ro), un developer român. Lada e un proiect-hobby românesc pe care l-a făcut pentru el și a decis să-l împartă cu toată lumea. Tot el îl actualizează și adaugă artiști noi constant.
 
-**E ca Letterboxd, dar pentru muzică?** Da. Cum ții evidența filmelor pe Letterboxd, pe Lada ții evidența discografiilor: ce ai ascultat, ce note ai dat, ce îți mai rămâne. Ai profil public cu link de tip /u/username, prieteni, feed de activitate și clasament.
+**E ca Letterboxd, dar pentru muzică?** La ținut evidența, da: vezi ce ai ascultat, ce note ți-ai dat și ce îți mai rămâne. Diferența e că Lada nu are note medii ale comunității și nici review-uri publice. E în primul rând trackerul tău, cu o parte mică de comunitate: prieteni, feed și clasament între prieteni.
+
+**De ce nu are note publice sau review-uri?** Ca să nu fii influențat și să nu te simți judecat. Când asculți un album prima dată, o notă medie sau niște review-uri răutăcioase îți pot schimba părerea înainte să ți-o faci singur. Pe Lada notele tale sunt doar ale tale și nu există loc pentru hate, nici la adresa muzicii, nici a oamenilor.
+
+**Cine vede ce ascult?** Tu alegi. Pentru progres, scoruri, activitate și notițe alegi separat Public, Prieteni sau Doar eu. Implicit le văd doar prietenii, iar notițele doar tu. Topul „Ce ascultă lumea” arată doar numere, fără nume, și un album apare acolo doar dacă l-au ascultat minim 3 oameni în aceeași săptămână.
+
+**Ce genuri muzicale are?** Momentan hip-hop, rap și trap. Lucrez să adaug și alte genuri cât mai curând.
 
 **Ce artiști sunt pe Lada?** Yeat, Don Toliver, Drake, Future, ian, Zukenee, YoungBoy Never Broke Again, Travis Scott, Eminem, Lil Wayne, J. Cole, 21 Savage, Lil Baby, Lil Uzi Vert, A$AP Rocky, Playboi Carti, Young Thug, Gunna, Kendrick Lamar, A Boogie Wit da Hoodie, Tyler, The Creator, JID, Baby Keem, Kanye West, 50 Cent, JAY-Z.
 
@@ -16,7 +22,9 @@ Site: https://lada-cu-discografii.vercel.app/  ·  Creat de: Luca Zima (https://
 
 ## In English
 
-Lada cu discografii ("the discography crate") is a free Letterboxd-style site for music: complete rap discographies for 26 artists, where you tick off the albums, mixtapes, EPs, singles and features you have listened to, rate them, see stats, play a blind test, earn badges and compare progress with friends. Made by Luca Zima (https://zimaluca.ro/) as a hobby project; new artists are added regularly.
+Lada cu discografii ("the discography crate") is a free, Letterboxd-style tracker for music, made in Romania by Luca Zima (https://zimaluca.ro/). It covers complete hip-hop, rap and trap discographies (26 artists for now, with other genres planned). You tick off the albums, mixtapes, EPs, singles and features you have listened to, give your own ratings, see stats, play a blind test and earn badges.
+
+Lada deliberately has no public average ratings and no public reviews, so nothing nudges your opinion of an album before you form it, and nobody can judge or harass you for what you like. It is your personal tracker first, with a small community layer: friends, a friends feed and a friends leaderboard. You choose who sees your progress, scores, activity and notes (public, friends, or only you). The interface is in Romanian for now; an English version is in progress.
 
 ## Discografii
 

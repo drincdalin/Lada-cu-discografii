@@ -1,0 +1,7 @@
+Scripturile cu care se construiesc datele și paginile pentru Google (copie de siguranță).
+Le rulează Claude; tu nu trebuie să faci nimic cu ele.
+
+gen_seo.py      refă paginile din discografie/, sitemap.xml, robots.txt, llms.txt și textul static din index.html
+link_dupes.py   leagă colaborările (același album la doi artiști are un singur progres)
+
+Rulare (din folderul site-ului):  python unelte/scripturi/link_dupes.py  apoi  python unelte/scripturi/gen_seo.py
