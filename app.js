@@ -275,7 +275,7 @@ function openArtists() {
     <div class="mgrid">${L.artists.map((a, i) => { const s = aStats(a), p = a.projects.find(x => x.art); return `<a class="ma" href="#/a/${a.key}" data-n="${esc(a.name.toLowerCase())}" style="--c:${a.color}">
       <span class="mi">${p ? `<img src="${esc(size(p.art, 160))}" alt="" data-fb="${esc(p.id)}">` : ''}</span>
       <span class="mt2"><b>${esc(a.name)}</b><span>${s.pd}/${s.p} proiecte · ${s.avg != null ? Math.round(s.avg * 100) + '%' : '—'}</span><span class="bar"><i style="width:${s.p ? s.pd / s.p * 100 : 0}%"></i></span></span>
-      ${i < 9 ? `<kbd>${i + 1}</kbd>` : ''}</a>`; }).join('')}</div></div></div>`;
+      </a>`; }).join('')}</div></div></div>`;
   const o = $('.ovl', layer); o.addEventListener('mousedown', e => { if (e.target === o) closeLayer(); });
   const q = $('#mq'); if (matchMedia('(pointer:fine)').matches) q.focus();
   q.oninput = () => $$('.ma', layer).forEach(x => x.hidden = !x.dataset.n.includes(q.value.toLowerCase().trim()));
@@ -1183,7 +1183,7 @@ function renderVsPick(k1, k2) {
     <p style="color:var(--mut);margin:-6px 0 26px">Alege doi artiști și îți arăt cum stau unul față de altul în lada ta: cât ai ascultat, scoruri, ore, ce au făcut împreună.</p>
     <div class="vpickwrap">${slot(1, k1)}<div class="vbadge static">VS</div>${slot(2, k2)}</div>
     <p class="vhint">${A[k1] || A[k2] ? 'Mai alege unul și comparația apare imediat.' : 'Apasă pe un pătrat ca să alegi.'}</p>
-    <div class="vquick"><h4 class="bh">Sau încearcă direct</h4><div class="chips" style="justify-content:flex-start">${[['yeat', 'playboi-carti'], ['drake', 'future'], ['eminem', 'lil-wayne'], ['young-thug', 'gunna'], ['lil-baby', '21-savage'], ['travis-scott', 'don-toliver']].filter(([x, y]) => A[x] && A[y]).map(([x, y]) => `<a class="chip" href="#/vs/${x}/${y}">${esc(A[x].name)} vs ${esc(A[y].name)}</a>`).join('')}</div></div>
+    <div class="vquick"><h4 class="bh">Sau încearcă direct</h4><div class="chips" style="justify-content:flex-start">${[['yeat', 'playboi-carti'], ['drake', 'future'], ['kendrick-lamar', 'drake'], ['kanye-west', 'jay-z'], ['eminem', 'lil-wayne'], ['young-thug', 'gunna'], ['lil-baby', '21-savage'], ['travis-scott', 'don-toliver']].filter(([x, y]) => A[x] && A[y]).map(([x, y]) => `<a class="chip" href="#/vs/${x}/${y}">${esc(A[x].name)} vs ${esc(A[y].name)}</a>`).join('')}</div></div>
   </section>`;
   $$('[data-slot]').forEach(el => el.onclick = e => {
     if (e.target.closest('.apop')) return;

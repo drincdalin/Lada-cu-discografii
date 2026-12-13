@@ -8,7 +8,7 @@
 
 [**🎧 Deschide site-ul →**](https://lada-cu-discografii.vercel.app)
 
-![18 artiști](https://img.shields.io/badge/artiști-18-5fd4ff?style=flat-square)
+![26 artiști](https://img.shields.io/badge/artiști-26-5fd4ff?style=flat-square)
 ![1873 intrări](https://img.shields.io/badge/intrări-1873-a47bff?style=flat-square)
 ![5562 piese](https://img.shields.io/badge/piese-5562-7ee08a?style=flat-square)
 ![Vercel](https://img.shields.io/badge/hosting-Vercel-000?style=flat-square&logo=vercel)
@@ -20,9 +20,9 @@
 
 ## Ce e
 
-Lada are discografia completă a 18 artiști de rap: albume de studio, mixtape-uri, EP-uri, colaborări, ediții deluxe, single-uri și featuring-uri, cu coperți, tracklist-uri și preview-uri de 30 de secunde.
+Lada are discografia completă a 26 de artiști de rap: albume de studio, mixtape-uri, EP-uri, colaborări, ediții deluxe, single-uri și featuring-uri, cu coperți, tracklist-uri și preview-uri de 30 de secunde.
 
-**Artiștii:** Yeat · Don Toliver · Drake · Future · ian · Zukenee · YoungBoy Never Broke Again · Travis Scott · Eminem · Lil Wayne · J. Cole · 21 Savage · Lil Baby · Lil Uzi Vert · A$AP Rocky · Playboi Carti · Young Thug · Gunna
+**Artiștii:** Yeat · Don Toliver · Drake · Future · ian · Zukenee · YoungBoy Never Broke Again · Travis Scott · Eminem · Lil Wayne · J. Cole · 21 Savage · Lil Baby · Lil Uzi Vert · A$AP Rocky · Playboi Carti · Young Thug · Gunna · Kendrick Lamar · A Boogie Wit da Hoodie · Tyler, The Creator · JID · Baby Keem · Kanye West · 50 Cent · JAY-Z
 
 ## Ce poți face
 
