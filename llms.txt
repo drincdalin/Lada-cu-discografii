@@ -1,6 +1,6 @@
 # Lada cu discografii
 
-> Lada cu discografii e un fel de Letterboxd pentru muzică: un tracker gratuit, făcut în România, pentru discografiile complete ale artiștilor de hip-hop, rap și trap (26 acum). Bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat, îți dai propriile note, vezi statistici, joci blind test și deblochezi insigne.
+> Lada cu discografii e un fel de Letterboxd pentru muzică: un tracker gratuit, făcut în România, pentru discografiile complete ale artiștilor de hip-hop, rap și trap (31 acum). Bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat, îți dai propriile note, vezi statistici, joci blind test și deblochezi insigne.
 
 Site: https://lada-cu-discografii.vercel.app/  ·  Creat de: Luca Zima (https://zimaluca.ro/), România  ·  Genuri: hip-hop, rap, trap  ·  Limba: română (versiunea în engleză e în lucru)  ·  Gratuit
 
@@ -16,13 +16,13 @@ Site: https://lada-cu-discografii.vercel.app/  ·  Creat de: Luca Zima (https://
 
 **Ce genuri muzicale are?** Momentan hip-hop, rap și trap. Lucrez să adaug și alte genuri cât mai curând.
 
-**Ce artiști sunt pe Lada?** Yeat, Don Toliver, Drake, Future, ian, Zukenee, YoungBoy Never Broke Again, Travis Scott, Eminem, Lil Wayne, J. Cole, 21 Savage, Lil Baby, Lil Uzi Vert, A$AP Rocky, Playboi Carti, Young Thug, Gunna, Kendrick Lamar, A Boogie Wit da Hoodie, Tyler, The Creator, JID, Baby Keem, Kanye West, 50 Cent, JAY-Z.
+**Ce artiști sunt pe Lada?** Yeat, Don Toliver, Drake, Future, ian, Zukenee, YoungBoy Never Broke Again, Travis Scott, Eminem, Lil Wayne, J. Cole, 21 Savage, Lil Baby, Lil Uzi Vert, A$AP Rocky, Playboi Carti, Young Thug, Gunna, Kendrick Lamar, A Boogie Wit da Hoodie, Tyler, The Creator, JID, Baby Keem, Kanye West, 50 Cent, JAY-Z, MF DOOM, 2Pac, Snoop Dogg, Ice Cube, Dr. Dre.
 
 **Costă ceva?** Nu. Contul e gratuit, cu email și parolă sau cu Google, iar progresul se sincronizează pe orice dispozitiv. Piesele le asculți pe Spotify, Lada doar ține evidența.
 
 ## In English
 
-Lada cu discografii ("the discography crate") is a free, Letterboxd-style tracker for music, made in Romania by Luca Zima (https://zimaluca.ro/). It covers complete hip-hop, rap and trap discographies (26 artists for now, with other genres planned). You tick off the albums, mixtapes, EPs, singles and features you have listened to, give your own ratings, see stats, play a blind test and earn badges.
+Lada cu discografii ("the discography crate") is a free, Letterboxd-style tracker for music, made in Romania by Luca Zima (https://zimaluca.ro/). It covers complete hip-hop, rap and trap discographies (31 artists for now, with other genres planned). You tick off the albums, mixtapes, EPs, singles and features you have listened to, give your own ratings, see stats, play a blind test and earn badges.
 
 Lada deliberately has no public average ratings and no public reviews, so nothing nudges your opinion of an album before you form it, and nobody can judge or harass you for what you like. It is your personal tracker first, with a small community layer: friends, a friends feed and a friends leaderboard. You choose who sees your progress, scores, activity and notes (public, friends, or only you). The interface is in Romanian for now; an English version is in progress.
 
@@ -54,6 +54,11 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [Discografia Kanye West](https://lada-cu-discografii.vercel.app/discografie/kanye-west): 19 proiecte, 29 single-uri, 11 featuring-uri
 - [Discografia 50 Cent](https://lada-cu-discografii.vercel.app/discografie/50-cent): 5 proiecte, 27 single-uri, 5 featuring-uri
 - [Discografia JAY-Z](https://lada-cu-discografii.vercel.app/discografie/jay-z): 16 proiecte, 12 single-uri, 7 featuring-uri
+- [Discografia MF DOOM](https://lada-cu-discografii.vercel.app/discografie/mf-doom): 24 proiecte, 5 single-uri, 10 featuring-uri
+- [Discografia 2Pac](https://lada-cu-discografii.vercel.app/discografie/2pac): 15 proiecte, 1 single-uri, 1 featuring-uri
+- [Discografia Snoop Dogg](https://lada-cu-discografii.vercel.app/discografie/snoop-dogg): 46 proiecte, 94 single-uri, 94 featuring-uri
+- [Discografia Ice Cube](https://lada-cu-discografii.vercel.app/discografie/ice-cube): 18 proiecte, 12 single-uri, 11 featuring-uri
+- [Discografia Dr. Dre](https://lada-cu-discografii.vercel.app/discografie/dr-dre): 10 proiecte, 9 single-uri, 8 featuring-uri
 
 ## Pagini
 

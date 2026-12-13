@@ -1,0 +1,379 @@
+{
+  "artists": {
+    "yeat": {
+      "bio_en": "Yeat came out of the SoundCloud underground with a sound all his own: rage beats full of bells, vocals pushed through Auto-Tune until they become an instrument, and slang he made up himself (\"twizzy\", \"luh geeky\"). \"Gët Busy\" and \"Money So Big\" took him to TikTok in 2021. From there he put out almost one project a year, up to LYFESTYLE, his first album to hit No. 1 on the Billboard 200.",
+      "moments_en": [
+        [2018, "Debuted with the Deep Blue Strips EP"],
+        [2021, "\"Gët Busy\" goes viral, then Up 2 Më"],
+        [2022, "2 Alivë, his first Billboard top 10 album"],
+        [2024, "2093, then LYFESTYLE at No. 1 on the Billboard 200"],
+        [2026, "ADL (double album), COCOON and Luh Leakyz Vol. 1"]
+      ]
+    },
+    "don-toliver": {
+      "bio_en": "Don Toliver is the melodic voice of Cactus Jack. Travis Scott signed him after the Donny Womack mixtape. He showed up on \"Can't Say\" from ASTROWORLD, and \"No Idea\" blew up on TikTok in 2020. He mixes Houston trap with psychedelic R&B hooks.",
+      "moments_en": [
+        [2018, "Donny Womack and signing with Cactus Jack"],
+        [2020, "Heaven or Hell, plus \"No Idea\" going viral"],
+        [2021, "Life of a DON"],
+        [2024, "HARDSTONE PSYCHO, his most rock-leaning album"],
+        [2026, "OCTANE in January, NITROUS in December"]
+      ]
+    },
+    "drake": {
+      "bio_en": "He started out on the TV show Degrassi and moved on to mixtapes. So Far Gone (2009) got him to Young Money, and Take Care locked in the OVO sound: rap and R&B on the same track. He has one of the longest hit streaks in rap history. In 2026 he dropped three albums at once.",
+      "moments_en": [
+        [2009, "So Far Gone, the mixtape that launched him"],
+        [2011, "Take Care, Grammy for Best Rap Album"],
+        [2016, "Views and \"One Dance\""],
+        [2018, "Scorpion and \"God's Plan\""],
+        [2026, "ICEMAN, MAID OF HONOUR and HABIBTI on the same day"]
+      ]
+    },
+    "future": {
+      "bio_en": "Future came up around the Dungeon Family and pushed Atlanta trap toward something darker and more melodic, with Auto-Tune over the pain after the party. The Monster, Beast Mode and 56 Nights run (2014-2015) set up DS2. Since then he has stacked up a pile of No. 1 albums and collabs with Metro Boomin.",
+      "moments_en": [
+        [2011, "Dirty Sprite and Streetz Calling, the early mixtapes"],
+        [2012, "Pluto, his album debut"],
+        [2015, "The mixtape run that led to DS2"],
+        [2017, "FUTURE and HNDRXX at No. 1, a week apart"],
+        [2024, "WE DON'T TRUST YOU with Metro Boomin (\"Like That\")"],
+        [2026, "The Real Me, an album with no features"]
+      ]
+    },
+    "ian": {
+      "bio_en": "ian was born in 2005 and is a rapper and producer. He started with remixes online and blew up in 2024 with \"Figure It Out\" and the Valedictorian mixtape. \"Magic Johnson\" took off on TikTok, and \"Hate Me\" with Lil Yachty made the Hot 100. He makes trap with woozy synths and short punchlines.",
+      "moments_en": [
+        [2022, "First EPs: Only for a While, Remembrance"],
+        [2024, "Valedictorian (No. 54 on the Billboard 200) and Goodbye Horses"],
+        [2025, "The 2005 mixtape"]
+      ]
+    },
+    "zukenee": {
+      "bio_en": "Zukenee is a rapper and producer from the Atlanta underground. He drops short, very loud projects all the time. He started in 2021 with the Undiscovered EP and built his audience song by song, with tracks like \"EAR BLEED\" and \"SGA\". Some projects are only on SoundCloud.",
+      "moments_en": [
+        [2021, "Debuted with the Undiscovered EP"],
+        [2024, "PLAYER SLAYER, his first album"],
+        [2025, "SLAYTANIC and KNIGHT SHIFT"],
+        [2026, "ZUMINATI, BLUNTS & BLADES and SoundCloud-only projects"]
+      ]
+    },
+    "youngboy": {
+      "bio_en": "YoungBoy Never Broke Again (NBA YoungBoy) started recording as a teenager in Baton Rouge and became one of the most prolific rappers of his generation: dozens of mixtapes on top of his studio albums. His style mixes hard street rap with very emotional songs, sung close to shouting. The RIAA named him the most certified rapper in history.",
+      "moments_en": [
+        [2015, "First mixtapes, out of Baton Rouge"],
+        [2017, "AI YoungBoy, his first Billboard 200 entry"],
+        [2019, "AI YoungBoy 2, No. 1 on the Billboard 200"],
+        [2020, "Top, also No. 1"],
+        [2024, "I Just Got a Lot on My Shoulders"],
+        [2025, "MASA and the DESHAWN mixtape"],
+        [2026, "Slime Cry and ML2"]
+      ]
+    },
+    "travis-scott": {
+      "bio_en": "Travis Scott is a rapper and producer from Houston. His sound is psychedelic and heavily produced: Auto-Tune, heavy beats, sudden mood shifts in the middle of a song. He came up under Kanye West and T.I., and with Astroworld and \"Sicko Mode\" he became one of the biggest artists in rap. He has his own label, Cactus Jack.",
+      "moments_en": [
+        [2013, "Debuted with the Owl Pharaoh mixtape"],
+        [2015, "Rodeo, his first studio album"],
+        [2018, "Astroworld and \"Sicko Mode\""],
+        [2019, "JACKBOYS, with the Cactus Jack crew"],
+        [2023, "Utopia"],
+        [2025, "JACKBOYS 2"]
+      ]
+    },
+    "eminem": {
+      "bio_en": "Eminem is the Detroit rapper Dr. Dre discovered in the late 90s. With his Slim Shady alter ego, very technical lyrics and dark humor, he became one of the best-selling artists in history. \"Lose Yourself\", from the movie 8 Mile, won the Oscar for Best Original Song.",
+      "moments_en": [
+        [1999, "The Slim Shady LP, his debut on Dr. Dre's label"],
+        [2000, "The Marshall Mathers LP"],
+        [2002, "The Eminem Show and 8 Mile"],
+        [2010, "Recovery"],
+        [2024, "The Death of Slim Shady (Coup de Grâce)"]
+      ]
+    },
+    "lil-wayne": {
+      "bio_en": "Lil Wayne signed to Cash Money at 11 and came up in the group Hot Boys. The Dedication and Da Drought mixtape series and the Tha Carter albums made him the most influential rapper around in the mid-2000s. Through Young Money he launched Drake and Nicki Minaj.",
+      "moments_en": [
+        [1999, "Tha Block Is Hot, his first solo album"],
+        [2004, "Tha Carter"],
+        [2008, "Tha Carter III and \"Lollipop\""],
+        [2009, "Young Money signs Drake"],
+        [2018, "Tha Carter V, after years of delays"],
+        [2025, "Tha Carter VI"]
+      ]
+    },
+    "j-cole": {
+      "bio_en": "J. Cole was the first artist Jay-Z signed to Roc Nation. He produces a good chunk of his own songs and writes a lot about his life and about Fayetteville. 2014 Forest Hills Drive went platinum without a single feature, which is where the \"platinum with no features\" joke comes from. He founded the Dreamville label.",
+      "moments_en": [
+        [2009, "The Warm Up mixtape"],
+        [2011, "Cole World: The Sideline Story"],
+        [2014, "2014 Forest Hills Drive"],
+        [2018, "KOD"],
+        [2021, "The Off-Season"],
+        [2024, "Might Delete Later"],
+        [2026, "The Fall-Off"]
+      ]
+    },
+    "21-savage": {
+      "bio_en": "21 Savage was born in London and grew up in Atlanta. His voice is calm, almost monotone, and his lyrics are cold and direct. Working with producer Metro Boomin launched him with Savage Mode, and Her Loss, his joint album with Drake, went straight to No. 1.",
+      "moments_en": [
+        [2016, "Savage Mode, with Metro Boomin"],
+        [2017, "Issa Album"],
+        [2018, "I Am > I Was"],
+        [2022, "Her Loss, with Drake"],
+        [2024, "american dream"],
+        [2025, "What Happened to the Streets?"]
+      ]
+    },
+    "lil-baby": {
+      "bio_en": "Lil Baby only started making music in 2017, pushed by Quality Control. In just a few years he became one of the most-played rappers in the US. His flow is fast and melodic. My Turn was the most consumed album in the US in 2020, and \"The Bigger Picture\" became one of the songs of that year's protests.",
+      "moments_en": [
+        [2017, "Perfect Timing, his first mixtape"],
+        [2018, "Harder Than Ever and Drip Harder, with Gunna"],
+        [2020, "My Turn"],
+        [2021, "The Voice of the Heroes, with Lil Durk"],
+        [2022, "It's Only Me"],
+        [2025, "WHAM"]
+      ]
+    },
+    "lil-uzi-vert": {
+      "bio_en": "Lil Uzi Vert is from Philadelphia and mixes trap with rock and emo energy. \"XO Tour Llif3\" made him a star in 2017. Fans waited years for Eternal Atake, and it went straight to No. 1. People love him for his melodies and his over-the-top visual style.",
+      "moments_en": [
+        [2015, "The Luv Is Rage mixtape"],
+        [2016, "Lil Uzi Vert vs. the World"],
+        [2017, "Luv Is Rage 2 and \"XO Tour Llif3\""],
+        [2020, "Eternal Atake and Pluto x Baby Pluto, with Future"],
+        [2023, "Pink Tape"],
+        [2024, "Eternal Atake 2"]
+      ]
+    },
+    "asap-rocky": {
+      "bio_en": "A$AP Rocky leads the A$AP Mob collective from Harlem. He brought the slow, hazy sound of the American South (Houston, Memphis) to New York and mixed rap with fashion more than almost anyone in his generation. He rarely puts out albums, but each one has a very carefully crafted sound.",
+      "moments_en": [
+        [2011, "Live. Love. A$AP"],
+        [2013, "Long. Live. A$AP, at No. 1"],
+        [2015, "At. Long. Last. A$AP"],
+        [2018, "Testing"],
+        [2026, "Don't Be Dumb"]
+      ]
+    },
+    "playboi-carti": {
+      "bio_en": "Playboi Carti is the Atlanta rapper who brought the \"baby voice\" and punk energy into trap. Whole Lotta Red got criticized when it came out, but it became the blueprint for the whole \"rage\" wave (Yeat included). He has his own label, Opium, and is famous for how rarely he releases music.",
+      "moments_en": [
+        [2017, "The Playboi Carti mixtape and \"Magnolia\""],
+        [2018, "Die Lit"],
+        [2020, "Whole Lotta Red"],
+        [2025, "MUSIC"]
+      ]
+    },
+    "young-thug": {
+      "bio_en": "Young Thug is one of the most influential Atlanta rappers of the last 15 years. He uses his voice like an instrument: he yells, sings and changes his tone from one line to the next. Through his label, YSL, he launched Gunna and others. Half of today's melodic trap owes him something.",
+      "moments_en": [
+        [2014, "1017 Thug and Rich Gang: Tha Tour Pt. 1"],
+        [2015, "Barter 6 and the Slime Season series"],
+        [2016, "JEFFERY"],
+        [2019, "So Much Fun, at No. 1"],
+        [2021, "Punk"],
+        [2025, "UY SCUTI"]
+      ]
+    },
+    "gunna": {
+      "bio_en": "Gunna was discovered by Young Thug and came up at YSL. His flow is relaxed and melodic, over soft trap beats. He started with the Drip Season mixtape series. DS4Ever and \"pushin P\" took him to No. 1, and the albums after that kept him on the charts.",
+      "moments_en": [
+        [2016, "Drip Season, his first mixtape"],
+        [2018, "Drip or Drown and Drip Harder, with Lil Baby"],
+        [2020, "Wunna, at No. 1"],
+        [2022, "DS4EVER and \"pushin P\""],
+        [2023, "a Gift & a Curse"],
+        [2025, "The Last Wun"]
+      ]
+    },
+    "kendrick-lamar": {
+      "bio_en": "Kendrick Lamar is the Compton rapper who won the Pulitzer Prize for Music for DAMN., the first artist outside classical music and jazz to get it. His albums are built like stories: good kid, m.A.A.d city tells one day of his teenage years in Compton, and To Pimp a Butterfly mixes jazz, funk and poetry. \"Not Like Us\", from the feud with Drake, won the Grammy for Record of the Year.",
+      "moments_en": [
+        [2011, "Section.80, his first album"],
+        [2012, "good kid, m.A.A.d city"],
+        [2015, "To Pimp a Butterfly"],
+        [2017, "DAMN."],
+        [2018, "Pulitzer Prize for DAMN."],
+        [2022, "Mr. Morale & The Big Steppers"],
+        [2024, "\"Not Like Us\" and GNX"],
+        [2025, "The Super Bowl LIX halftime show"]
+      ]
+    },
+    "a-boogie": {
+      "bio_en": "A Boogie Wit da Hoodie is from the Bronx and took his name from the character Ace Boogie in the movie Paid in Full. He mixes rap with sung melodies close to R&B and got known for songs like \"Drowning\" and \"Look Back at It\". Hoodie SZN hit No. 1 on the Billboard 200 in early 2019. He releases through Highbridge The Label, the label he started in the Bronx.",
+      "moments_en": [
+        [2016, "The Artist mixtape"],
+        [2017, "The Bigger Artist and \"Drowning\""],
+        [2018, "Hoodie SZN, at No. 1"],
+        [2020, "Artist 2.0"],
+        [2022, "Me vs. Myself"],
+        [2024, "Better Off Alone"],
+        [2026, "Before Artistry, 10 years into his career"]
+      ]
+    },
+    "tyler-the-creator": {
+      "bio_en": "Tyler, The Creator started the Odd Future collective as a teenager in Los Angeles and shocked people early on with provocative lyrics and dark humor. Over time he became one of the most respected songwriters in American music: he produces his own albums, with chords borrowed from jazz and soul. IGOR and CALL ME IF YOU GET LOST won the Grammy for Best Rap Album, and CHROMAKOPIA debuted at No. 1.",
+      "moments_en": [
+        [2011, "Goblin and \"Yonkers\""],
+        [2013, "Wolf"],
+        [2017, "Flower Boy"],
+        [2019, "IGOR, his first No. 1 album"],
+        [2021, "CALL ME IF YOU GET LOST"],
+        [2024, "CHROMAKOPIA"],
+        [2025, "DON'T TAP THE GLASS"]
+      ]
+    },
+    "jid": {
+      "bio_en": "JID is from East Atlanta and is signed to Dreamville, J. Cole's label. He's known for his very fast flow and for switching up the rhythm in the middle of a verse. He's also part of the group Spillage Village, alongside EARTHGANG. A lot of people put The Forever Story among the best rap albums of 2022.",
+      "moments_en": [
+        [2017, "The Never Story, his Dreamville debut"],
+        [2018, "DiCaprio 2"],
+        [2020, "Spilligion, with Spillage Village"],
+        [2022, "The Forever Story"],
+        [2025, "God Does Like Ugly"]
+      ]
+    },
+    "baby-keem": {
+      "bio_en": "Baby Keem grew up in Las Vegas and is Kendrick Lamar's cousin, signed to pgLang, the company Kendrick started. His style is playful and unpredictable: he switches voices and rhythms from one song to the next, sometimes within the same song. \"family ties\", with Kendrick, won the Grammy for Best Rap Performance.",
+      "moments_en": [
+        [2018, "Hearts and Darts and The Sound of Bad Habit"],
+        [2019, "DIE FOR MY BITCH"],
+        [2021, "The Melodic Blue and \"family ties\""],
+        [2022, "Grammy for \"family ties\""],
+        [2026, "Ca$ino"]
+      ]
+    },
+    "kanye-west": {
+      "bio_en": "Kanye West (now Ye) started as a producer at Roc-A-Fella, where he worked on JAY-Z's The Blueprint, before debuting as a rapper with The College Dropout. Almost every one of his albums changed the sound of rap: the sped-up soul early on, the Auto-Tune on 808s & Heartbreak, the maximalism of My Beautiful Dark Twisted Fantasy. He's also one of the most controversial artists in music.",
+      "moments_en": [
+        [2004, "The College Dropout"],
+        [2008, "808s & Heartbreak"],
+        [2010, "My Beautiful Dark Twisted Fantasy"],
+        [2011, "Watch The Throne, with JAY-Z"],
+        [2013, "Yeezus"],
+        [2016, "The Life Of Pablo"],
+        [2021, "Donda"],
+        [2024, "VULTURES 1 and 2, with Ty Dolla $ign"],
+        [2026, "BULLY"]
+      ]
+    },
+    "50-cent": {
+      "bio_en": "50 Cent is from South Jamaica, Queens, and was signed by Eminem and Dr. Dre. Get Rich or Die Tryin' was the best-selling album in the US in 2003, with \"In da Club\" at No. 1. Outside music he built a career as a businessman and TV producer, with the Power series.",
+      "moments_en": [
+        [2003, "Get Rich or Die Tryin' and \"In da Club\""],
+        [2005, "The Massacre"],
+        [2007, "Curtis, in the sales battle with Graduation"],
+        [2009, "Before I Self-Destruct"],
+        [2014, "Animal Ambition"]
+      ]
+    },
+    "jay-z": {
+      "bio_en": "JAY-Z grew up in the Marcy Houses in Brooklyn and started his own label, Roc-A-Fella, to put out his debut, Reasonable Doubt. He became one of the most successful rappers in history, with more than ten No. 1 albums on the Billboard 200, and the first billionaire rapper. The Blueprint and The Black Album are among the most influential rap albums.",
+      "moments_en": [
+        [1996, "Reasonable Doubt"],
+        [1998, "Vol. 2... Hard Knock Life"],
+        [2001, "The Blueprint"],
+        [2003, "The Black Album"],
+        [2009, "The Blueprint 3 and \"Empire State of Mind\""],
+        [2011, "Watch The Throne, with Kanye West"],
+        [2017, "4:44"]
+      ]
+    }
+  },
+  "notes": {
+    "n1": "Leaked songs fans had wanted for a long time. Wikipedia lists it as a mixtape.",
+    "n2": "Surprise release. It was announced as 5 songs and came out with 7. Some sites date it September 17 (evening, US time).",
+    "n3": "Double album: A Dangerous Lyfe / A Dangerous Love.",
+    "n4": "His first album to hit No. 1 on the Billboard 200.",
+    "n5": "Deluxe that adds \"As We Speak\" (feat. Drake) and \"Never Quit\".",
+    "n6": "Deluxe for 2 Alivë, with 9 extra songs.",
+    "n7": "First studio album.",
+    "n8": "Apple Music says June 10, Wikipedia says June 11.",
+    "n9": "Wikipedia lists it as a mixtape, some sources as an EP.",
+    "n10": "Self-released. Wikipedia says it's on streaming, but I couldn't find it on Apple Music Romania. Track count not confirmed.",
+    "n11": "Wikipedia says it's on streaming, but I couldn't find it on Apple Music Romania. Track count not confirmed.",
+    "n12": "First mixtape.",
+    "n13": "First EP.",
+    "n14": "He produced it himself. Apple Music shows several editions (10, 15 and 16 songs). Complex says 18 songs, with \"NEW LIFE\" with Kanye West only on the deluxe.",
+    "n15": "Chopped & screwed version of OCTANE.",
+    "n16": "The Apple Music edition has 18 songs. There are also three digital deluxe versions, each with one bonus song.",
+    "n17": "Released on the JACKBOYS account (Travis Scott, Don Toliver and the Cactus Jack crew), not on his own.",
+    "n18": "Apple Music Romania has the 23-song explicit edition. The standard edition had 16.",
+    "n19": "Standard edition. The deluxe is listed separately below.",
+    "n20": "Deluxe: adds No Pole, Embarrassed, Geronimo, Luckily I'm Having.",
+    "n21": "Chopped & screwed version of Heaven or Hell.",
+    "n22": "The mixtape that got him to Cactus Jack.",
+    "n23": "Self-released collaborative mixtape, his first release. I couldn't confirm whether it's on streaming.",
+    "n24": "Deluxe for HABIBTI, with 4 songs from the FOMO short film: \"Solar Eclipse\", \"Quebec\", \"Cold Shoulder\" and \"Classic PT2\".",
+    "n25": "Came out the same day as MAID OF HONOUR and HABIBTI.",
+    "n26": "Surprise release, the same day as ICEMAN.",
+    "n27": "With PARTYNEXTDOOR. The title is written $ome $exy $ongs 4 U.",
+    "n28": "From the archive posted on his website in August 2024. On Apple Music it shows up as a 3-song single.",
+    "n29": "Expanded edition of For All the Dogs, with 6 new songs.",
+    "n30": "Commercial mixtape.",
+    "n31": "Compilation of old songs that had been going around unofficially (2010-2016).",
+    "n32": "\"Omertà\" and \"Money in the Grave\".",
+    "n33": "Double album.",
+    "n34": "Released as a \"playlist\". Some call it a mixtape.",
+    "n35": "Includes \"One Dance\". \"Hotline Bling\" is a bonus track.",
+    "n36": "Collaborative mixtape with Future.",
+    "n37": "Commercial mixtape that counted as his fourth studio album under his contract.",
+    "n38": "Deluxe edition, with 3 extra songs.",
+    "n39": "Apple Music only has the deluxe edition, with \"The Motto\" and \"Hate Sleeping Alone\".",
+    "n40": "His 10th solo album, with no features. It debuted at No. 1 on the Billboard 200.",
+    "n41": "Commercial mixtape. The reissue adds \"South of France (Remix)\" with Travis Scott.",
+    "n42": "Deluxe with 6 extra songs. Apple Music Romania only has the clean (non-explicit) version.",
+    "n43": "Deluxe with 8 extra songs.",
+    "n44": "Commercial mixtape with Juice WRLD.",
+    "n45": "Commercial mixtape with Zaytoven.",
+    "n46": "Soundtrack for the movie Superfly (2018).",
+    "n47": "Commercial mixtape with Young Thug.",
+    "n48": "The streaming reissue adds 2 bonus songs.",
+    "n49": "The streaming reissue adds \"Wicked\".",
+    "n50": "Added to streaming in April 2020.",
+    "n51": "Collaborative mixtape with Drake.",
+    "n52": "DS2 plus 5 bonus songs.",
+    "n53": "With DJ Esco. Added to streaming in 2020, but I couldn't find it on Apple Music Romania.",
+    "n54": "With Zaytoven. I couldn't find it on Apple Music Romania.",
+    "n55": "Added to streaming in 2019.",
+    "n56": "Apple Music has the deluxe edition (18 songs).",
+    "n57": "Reissue of Pluto, with 3 new songs and 2 remixes.",
+    "n58": "Reportedly added to streaming in 2026, but I couldn't find it on Apple Music Romania.",
+    "n59": "Old mixtape, added to streaming in 2026.",
+    "n60": "Some sources call it an album, others a mixtape. No. 86 in the US.",
+    "n61": "Adds \"Magic Johnson\" and \"Options\".",
+    "n62": "No. 54 on the Billboard 200.",
+    "n63": "Apple lists it as an album, HNHH as a mixtape. BNYX is on \"RAGS TO RICK\".",
+    "n64": "His 7th EP. Features Sk8star and includes \"EAR BLEED\".",
+    "n65": "Shows up in a legendswillneverdie review, between KNIGHT SHIFT and ZUMINATI. Not on Apple Music, and the type and year are not confirmed.",
+    "n66": "Includes the single \"KINO DER TOTEN\".",
+    "n67": "Second album.",
+    "n68": "Released on Halloween.",
+    "n69": "Apple lists it as an album. legendswillneverdie has it as an EP.",
+    "n70": "Debut EP, from 2021. No longer in the Apple Music catalog.",
+    "n71": "Compilation from his label, Never Broke Again.",
+    "n72": "Joint mixtape with Quando Rondo.",
+    "n73": "Compilation of unreleased songs.",
+    "n74": "Joint mixtape with DaBaby.",
+    "n75": "Joint mixtape with Birdman.",
+    "n76": "Joint mixtape with Rich the Kid.",
+    "n77": "Expanded edition of his first studio album.",
+    "n78": "Joint mixtape with Moneybagg Yo.",
+    "n79": "Same songs as DAMN., in reverse order.",
+    "n80": "Compilation of unreleased songs from the To Pimp a Butterfly sessions.",
+    "n81": "Expanded edition of CALL ME IF YOU GET LOST, with 8 new songs.",
+    "n82": "Songs inspired by the animated movie The Grinch (2018).",
+    "n83": "Spotify only has the expanded version, with the bonus songs.",
+    "n84": "Group album with Spillage Village (EARTHGANG, JID and others).",
+    "n85": "Released in 2022 only on the Stem Player, it didn't reach Spotify until 2025.",
+    "n86": "Joint album with Ty Dolla $ign, under the name ¥$.",
+    "n87": "Joint album with Kid Cudi, under the name KIDS SEE GHOSTS.",
+    "n88": "Expanded edition of Watch The Throne, with JAY-Z.",
+    "n89": "Joint album with JAY-Z.",
+    "n90": "Expanded edition of Watch The Throne, with Kanye West.",
+    "n91": "Joint album with Kanye West.",
+    "n92": "Joint EP with Linkin Park, with mash-ups of their songs."
+  }
+}
