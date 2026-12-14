@@ -1,7 +1,15 @@
-Scripturile cu care se construiesc datele și paginile pentru Google (copie de siguranță).
+Scripturile cu care se construiesc datele și paginile pentru Google.
 Le rulează Claude; tu nu trebuie să faci nimic cu ele.
 
-gen_seo.py      refă paginile din discografie/, sitemap.xml, robots.txt, llms.txt și textul static din index.html
-link_dupes.py   leagă colaborările (același album la doi artiști are un singur progres)
+Unde stau datele:
+  unelte/date/lada.json   master-ul complet (aici se fac toate modificările)
+  data.js                 index mic, se încarcă la fiecare vizită (generat, nu-l edita de mână)
+  date/                   piesele și preview-urile fiecărui artist + titlurile pentru căutare (generate)
 
-Rulare (din folderul site-ului):  python unelte/scripturi/link_dupes.py  apoi  python unelte/scripturi/gen_seo.py
+date_lada.py    refă data.js și folderul date/ din master
+link_dupes.py   leagă colaborările (același album la doi artiști are un singur progres), apoi refă data.js și date/
+gen_seo.py      refă paginile din discografie/, sitemap.xml, robots.txt, llms.txt și textul static din index.html
+
+Rulare (din folderul site-ului):
+  python unelte/scripturi/link_dupes.py
+  python unelte/scripturi/gen_seo.py

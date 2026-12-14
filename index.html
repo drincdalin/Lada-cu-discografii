@@ -30,7 +30,17 @@
 <link rel="author" href="https://zimaluca.ro/">
 <meta name="google-site-verification" content="vDaYlky9UWw3u-zmdd9Js9xknwlRdsFT0K27MUzY9LI">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://lada-cu-discografii.vercel.app/#site", "name": "Lada cu discografii", "alternateName": ["Lada", "Letterboxd pentru muzică", "Letterboxd for music"], "url": "https://lada-cu-discografii.vercel.app/", "inLanguage": "ro", "description": "Un fel de Letterboxd pentru muzică, făcut în România: trackerul tău pentru discografiile hip-hop, rap și trap ale lui Kendrick Lamar, Drake, Kanye West, Travis Scott, Eminem, Yeat și alți 25 de rapperi. Fără note publice și fără review-uri: bifezi ce ai ascultat și îți dai propriile note.", "countryOfOrigin": {"@type": "Country", "name": "Romania"}, "genre": ["Hip-hop", "Rap", "Trap"], "keywords": "tracker muzică, discografii rap, hip-hop, trap, Letterboxd pentru muzică, music tracker, album checklist", "creator": {"@id": "https://zimaluca.ro/#luca"}, "author": {"@id": "https://zimaluca.ro/#luca"}, "publisher": {"@id": "https://zimaluca.ro/#luca"}}, {"@type": "WebApplication", "name": "Lada cu discografii", "url": "https://lada-cu-discografii.vercel.app/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "inLanguage": "ro", "description": "Un fel de Letterboxd pentru muzică, făcut în România: trackerul tău pentru discografiile hip-hop, rap și trap ale lui Kendrick Lamar, Drake, Kanye West, Travis Scott, Eminem, Yeat și alți 25 de rapperi. Fără note publice și fără review-uri: bifezi ce ai ascultat și îți dai propriile note.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RON"}, "isPartOf": {"@id": "https://lada-cu-discografii.vercel.app/#site"}, "author": {"@id": "https://zimaluca.ro/#luca"}, "countryOfOrigin": {"@type": "Country", "name": "Romania"}, "genre": ["Hip-hop", "Rap", "Trap"], "featureList": ["Discografii complete de hip-hop, rap și trap", "Bife pentru albume, single-uri și featuring-uri", "Note proprii și tier list, fără note publice sau review-uri", "Statistici și insigne", "Blind test", "Tu alegi cine vede ce: Public, Prieteni sau Doar eu", "Prieteni, feed și clasament între prieteni"]}, {"@type": "Person", "@id": "https://zimaluca.ro/#luca", "name": "Luca Zima", "alternateName": "Zima Luca", "url": "https://zimaluca.ro/", "sameAs": ["https://www.instagram.com/zimaluca", "https://www.facebook.com/zimaluca", "https://www.linkedin.com/in/zimaluca"], "nationality": {"@type": "Country", "name": "Romania"}, "description": "Developer român, creatorul Lada cu discografii. Face site-uri și proiecte web din pasiune."}]}</script>
+<link rel="preconnect" href="https://i.scdn.co">
+<link rel="preconnect" href="https://bjonpwvdsbbpetfzuilc.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>/* Teme pe zile: [id, de la LL-ZZ, până la LL-ZZ, mesaj pe Acasă]. Se pornesc și se opresc singure.
+   O temă nouă = un rând aici + fișierul teme/<id>.css. Pentru test: ?tema=craciun (sau ?tema= ca să le oprești). */
+(function(){var T=[["craciun","12-06","01-07","Sărbători fericite de la Lada! 🎄|Ascultă ceva frumos de Crăciun și nu uita să bifezi."]];
+try{var q=new URLSearchParams(location.search),t=null;if(q.has("tema")){var w=q.get("tema");t=w?[w,"","",""]:null;for(var j=0;j<T.length;j++)if(T[j][0]===w)t=T[j];}
+else{var d=new Date(),m=("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);for(var i=0;i<T.length;i++){var a=T[i][1],b=T[i][2];if(a<=b?(m>=a&&m<=b):(m>=a||m<=b)){t=T[i];break;}}}
+if(t){var h=document.documentElement;h.dataset.tema=t[0];window.LADA_TEMA={id:t[0],msg:t[3]};if(localStorage.getItem("lada-fx-off"))h.classList.add("fx-off");
+var l=document.createElement("link");l.rel="stylesheet";l.href="/teme/"+t[0]+".css";document.head.appendChild(l);}}catch(e){}})();</script>
 </head>
 <body>
 <div id="bg"></div>
@@ -70,9 +80,9 @@
 <div id="layer"></div>
 <div id="toast"></div>
 <audio id="audio" preload="none"></audio>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="config.js"></script>
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

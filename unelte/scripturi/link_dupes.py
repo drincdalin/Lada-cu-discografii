@@ -1,9 +1,9 @@
 # Leaga acelasi proiect/single aparut la mai multi artisti (colaborari): seteaza 'g' = id-ul canonic
 import json,re,collections,unicodedata,sys
 import os
-F=os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'data.js'))
-t=open(F,encoding='utf-8').read(); pre,post=t[:t.index('{')],t[t.rindex('}')+1:]
-d=json.loads(t[t.index('{'):t.rindex('}')+1])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import date_lada
+d=date_lada.load()
 def nt(s):
     s=unicodedata.normalize('NFKD',s.lower()); s=''.join(c for c in s if not unicodedata.combining(c))
     s=re.sub(r'\((feat|with|ft)[^)]*\)|\[(feat|with)[^\]]*\]','',s); return re.sub(r'[^a-z0-9]','',s)
@@ -58,5 +58,5 @@ for root,L in groups.items():
     canon=L[0]
     for x in L[1:]: info[x][3]['g']=canon; n+=1
     if '-v' in sys.argv: print([f"{info[x][0]}:{info[x][3]['t']}" for x in L])
-open(F,'w',encoding='utf-8').write(pre+json.dumps(d,ensure_ascii=False,separators=(',',':'))+post)
+date_lada.save(d)
 print('legate',n,'grupuri',sum(1 for L in groups.values() if len(L)>1))

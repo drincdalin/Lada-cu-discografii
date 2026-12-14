@@ -1,0 +1,82 @@
+"""Datele Lada: un fișier master complet + varianta împărțită pe care o încarcă site-ul.
+
+  unelte/date/lada.json      master (tot: proiecte, piese, preview-uri, texte). Aici se fac modificările.
+  data.js                    index mic, încărcat la fiecare vizită (fără liste de piese și preview-uri)
+  date/<artist>.<hash>.json  piesele și preview-urile unui artist, încărcate doar când intri pe el
+  date/piese.<hash>.json     doar titlurile pieselor, pentru căutare
+
+Rulare (din folderul site-ului):  python unelte/scripturi/date_lada.py
+Refă data.js și folderul date/ din master. Celelalte scripturi (link_dupes, bilingv) o fac singure.
+"""
+import json, os, hashlib, glob, copy, sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+MASTER = os.path.join(ROOT, 'unelte', 'date', 'lada.json')
+OUT = os.path.join(ROOT, 'date')
+KINDS = ('projects', 'singles', 'features')
+
+
+def dump(o):
+    return json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+
+
+def load():
+    return json.load(open(MASTER, encoding='utf-8'))
+
+
+def save(d):
+    os.makedirs(os.path.dirname(MASTER), exist_ok=True)
+    open(MASTER, 'w', encoding='utf-8').write(dump(d) + '\n')
+    split(d)
+
+
+def h8(s):
+    return hashlib.sha1(s.encode('utf-8')).hexdigest()[:8]
+
+
+def split(d):
+    ix = copy.deepcopy(d)
+    files, ver, titles = {}, {}, {}
+    for a in ix['artists']:
+        ch = {'t': {}, 'p': {}}
+        for k in KINDS:
+            for it in a.get(k, []):
+                tr = it.pop('tr', None)
+                pv = it.pop('pv', None)
+                if tr:
+                    ch['t'][it['id']] = tr
+                    titles[it['id']] = [t[0] for t in tr]
+                    n = sum(1 for t in tr if len(t) > 2 and t[2])
+                    if n: it['hp'] = 1; it['pn'] = n
+                if pv:
+                    ch['p'][it['id']] = pv
+                    it['hp'] = 1
+        s = dump(ch)
+        ver[a['key']] = h8(s)
+        files[f"{a['key']}.{ver[a['key']]}.json"] = s
+    s = dump(titles)
+    ver['_piese'] = h8(s)
+    files[f"piese.{ver['_piese']}.json"] = s
+    ix['v'] = ver
+    os.makedirs(OUT, exist_ok=True)
+    keep = set(files)
+    for f in glob.glob(os.path.join(OUT, '*.json')):
+        if os.path.basename(f) not in keep:
+            os.remove(f)
+    for name, s in files.items():
+        p = os.path.join(OUT, name)
+        if not os.path.exists(p) or open(p, encoding='utf-8').read() != s:
+            open(p, 'w', encoding='utf-8').write(s)
+    open(os.path.join(ROOT, 'data.js'), 'w', encoding='utf-8').write('window.LADA=' + dump(ix) + ';\n')
+    return ix
+
+
+if __name__ == '__main__':
+    if '--din-datajs' in sys.argv:  # o singură dată: data.js complet (vechi) -> master
+        t = open(os.path.join(ROOT, 'data.js'), encoding='utf-8').read()
+        d = json.loads(t[t.index('{'):t.rindex('}') + 1])
+        assert 'v' not in d, 'data.js e deja varianta împărțită'
+        save(d)
+    else:
+        split(load())
+    print('Gata: data.js și date/ refăcute din', os.path.relpath(MASTER, ROOT))

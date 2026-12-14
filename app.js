@@ -28,6 +28,33 @@ let ALL = Object.values(ITEM);
 const ALIAS = {};
 ALL.forEach(it => { if (it.g && ITEM[it.g]) ALIAS[it.id] = it.g; });
 const CK = id => ALIAS[id] || id;
+/* piesele și preview-urile stau în date/<artist>.<hash>.json și se încarcă doar când e nevoie */
+const TRK = {};
+const trkReady = k => !L.v || !L.v[k] || !!(TRK[k] && TRK[k].ok);
+function loadA(k) {
+  if (trkReady(k)) return Promise.resolve();
+  if (TRK[k]) return TRK[k];
+  const p = fetch(`date/${k}.${L.v[k]}.json`).then(r => { if (!r.ok) throw new Error('net'); return r.json(); }).then(j => {
+    for (const id in j.t) if (ITEM[id]) ITEM[id].tr = j.t[id];
+    for (const id in j.p) if (ITEM[id]) ITEM[id].pv = j.p[id];
+    p.ok = true;
+  }).catch(e => { delete TRK[k]; throw e; });
+  return TRK[k] = p;
+}
+const loadAll = keys => Promise.all(keys.map(loadA));
+let PIESE = null, pieseP = null; // titlurile pieselor, doar pentru căutare
+function loadPiese() { if (pieseP) return pieseP; if (!L.v || !L.v._piese) return pieseP = Promise.resolve(); return pieseP = fetch(`date/piese.${L.v._piese}.json`).then(r => r.json()).then(j => { PIESE = j; }).catch(() => { pieseP = null; }); }
+const trTitles = it => it.tr ? it.tr.map(t => t[0]) : PIESE && PIESE[it.id] || null;
+const hasPv = it => !!(it.hp || it.pv || (it.tr && it.tr.some(t => t[2])));
+// pe iPhone sunetul pornește doar dintr-un click; „deblochez” elementul audio înainte să aștept datele
+const SIL = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+function unlockAudio(el) { if (!el || !el.paused) return; try { el.src = SIL; const q = el.play(); if (q) q.then(() => { if (el.src === SIL) el.pause(); }).catch(() => {}); } catch (e) {} }
+function whenReady(keys, fn) { // rulează fn după ce piesele artiștilor sunt încărcate; până atunci arată un loader
+  keys = keys.filter(k => !trkReady(k)); if (!keys.length) return fn();
+  const h0 = location.hash;
+  app.innerHTML = '<div class="ldg" role="status" aria-label="Se încarcă"><span></span><span></span><span></span></div>';
+  loadAll(keys).then(() => { if (location.hash === h0) fn(); }, () => { if (location.hash !== h0) return; app.innerHTML = `<div class="ldg err"><p>Nu am putut încărca datele. Ești online?</p><button class="btn pri" data-act="retry">Încearcă din nou</button></div>`; });
+}
 const uq = arr => { const seen = new Set(); return arr.filter(p => { const k = CK(p.id); if (seen.has(k)) return false; seen.add(k); return true; }); };
 
 /* ---------- cont + sincronizare (Supabase) ---------- */
@@ -294,7 +321,7 @@ function route() {
     window.scrollTo({ top: 0 });
     document.body.dataset.page = h[0] || 'home';
     if (h[0] === 'a' && A[h[1]]) { if (view.artist !== h[1]) view = { artist: h[1], tab: h[2] || 'p', filt: 'all', q: '' }; else view.tab = h[2] || 'p'; renderArtist(); }
-    else if (h[0] === 'al' && ITEM[decodeURIComponent(h[1] || '')]) { renderAlbum(decodeURIComponent(h[1])); }
+    else if (h[0] === 'al' && ITEM[decodeURIComponent(h[1] || '')]) { const id = decodeURIComponent(h[1]); nav(ITEM[id].a); accent(A[ITEM[id].a].color); whenReady([ITEM[id].a], () => renderAlbum(id)); }
     else if (h[0] === 'stats') { view = {}; nav('stats'); accent(HOMEC); renderStats(); }
     else if (h[0] === 'top') { view = {}; nav('top'); accent('#ffd84c'); renderTop(h[1] || 'rank'); }
     else if (h[0] === 'vs') { view = {}; nav('vs'); accent('#ff6a9a'); renderVs(h[1], h[2]); S.meta = S.meta || {}; if (!S.meta.vs) { S.meta.vs = 1; save(); } }
@@ -331,7 +358,7 @@ function card(it, opts = {}, i) {
     <div class="sl"><div class="vin"></div><div class="cov">${cover(it)}</div>
       <span class="chk" data-tick="${esc(it.id)}" title="Bifează">${ic.check}</span>
       ${p != null ? `<span class="sc">${c.kept}/${c.total || it.n}</span>` : ''}
-      ${(it.tr && it.tr.some(t => t[2])) || it.pv ? `<span class="pp" data-play="${esc(it.id)}" title="Ascultă preview">${ic.play}</span>` : ''}
+      ${hasPv(it) ? `<span class="pp" data-play="${esc(it.id)}" title="Ascultă preview">${ic.play}</span>` : ''}
     </div>
     <div class="tt">${esc(it.t)}</div>
     ${opts.who ? `<div class="mt who" style="color:${a.color}">${esc(a.name)}</div>` : ''}<div class="mt">${esc(meta)} ${badges(it)}</div>
@@ -346,7 +373,7 @@ function row(it) {
     <div class="rt"><b>${esc(it.t)}</b><span>${sub}</span> ${badges(it)}</div>
     <span class="yr">${it.d ? fmtDate(it.d) : it.y}</span>
     <span class="ext"><a href="${esc(spLink(it))}" target="_blank" rel="noopener" title="Deschide în Spotify" class="spl">Spotify</a></span>
-    ${it.pv ? `<button class="pb ${nowId === it.id ? 'on' : ''}" data-play="${esc(it.id)}" title="Preview">${ic.play}</button>` : '<span></span>'}
+    ${hasPv(it) ? `<button class="pb ${nowId === it.id ? 'on' : ''}" data-play="${esc(it.id)}" title="Preview">${ic.play}</button>` : '<span></span>'}
   </div>`;
 }
 
@@ -355,13 +382,22 @@ function ringSvg(v, c, bg = 'var(--w08)') {
   const r = 54, C = 2 * Math.PI * r;
   return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" stroke="${bg}"/><circle cx="60" cy="60" r="${r}" stroke="${c}" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - v)}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/></svg>`;
 }
+/* tema zilei (calendarul e în index.html): bandă mică pe Acasă, se poate închide */
+const TEMA = window.LADA_TEMA || null;
+const temaKey = () => TEMA ? 'lada-tema-x:' + TEMA.id + ':' + new Date().getFullYear() : '';
+function temaBand() {
+  if (!TEMA || !TEMA.msg) return '';
+  try { if (localStorage.getItem(temaKey())) return ''; } catch (e) {}
+  const [t, sub] = TEMA.msg.split('|'), off = document.documentElement.classList.contains('fx-off');
+  return `<div class="tema-b"><div class="tx"><b>${esc(t)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div>${TEMA.id === 'craciun' ? `<button class="fxb" data-act="fx">${off ? '❄ Pornește zăpada' : '❄ Oprește zăpada'}</button>` : ''}<button class="ib" data-act="temax" title="Ascunde">${ic.x}</button></div>`;
+}
 function renderHome() {
   const g = gStats();
   const share = g.p ? g.pd / g.p : 0;
   const dk = p => p.d || (p.y + '-01-01');
   const newest = uq(L.artists.flatMap(a => a.projects)).filter(p => p.y && !p.nosp).sort((x, y) => dk(y).localeCompare(dk(x))).slice(0, 16);
   const recent = Object.entries(S.checks).filter(([id, c]) => c.done && ITEM[id] && ITEM[id].kind === 'p').sort((x, y) => (y[1].ts || 0) - (x[1].ts || 0) || (y[1].date || '').localeCompare(x[1].date || '')).slice(0, 14).map(([id]) => ITEM[id]);
-  app.innerHTML = `
+  app.innerHTML = `${temaBand()}
   <section class="hero">
     <div><h1>Lada cu<br><em>discografii</em></h1>
       <p>Tot ce au scos cei ${L.artists.length} artiști din ladă: albume, EP-uri, single-uri și featuring-uri, cu coperți, preview-uri și scorurile tale.</p>
@@ -393,6 +429,7 @@ function renderHome() {
 
 /* ---------- artist ---------- */
 function renderArtist() {
+  if (view.artist) loadA(view.artist).catch(() => {});
   const a = A[view.artist]; nav(a.key); accent(a.color);
   const s = aStats(a);
   const wall = a.projects.concat(a.singles).filter(p => p.art).slice(0, 24);
@@ -486,7 +523,7 @@ function openSmall(it) {
       <div><div class="kick">${it.kind === 's' ? 'Single' : 'Featuring'} · ${esc(a.name)}</div>
         <h2 style="font-size:40px">${esc(it.t)}</h2>
         <div class="meta"><span>${it.d ? fmtDate(it.d) : it.y}</span>${it.kind === 'f' ? `<span>al lui ${esc(it.lead)}</span>` : it.w ? `<span>cu ${esc(it.w)}</span>` : ''}${it.alb ? `<span>de pe ${esc(it.alb)}</span>` : ''}${it.sec ? `<span>${fmtSec(it.sec)}</span>` : ''} ${badges(it)}</div>
-        <div class="links">${it.pv ? `<button class="btn sm pri" data-play="${esc(it.id)}">${ic.play} Preview 30s</button>` : ''}<a class="btn sm spb" href="${esc(spLink(it))}" target="_blank" rel="noopener">${ic.sp} Deschide în Spotify</a><a class="btn sm ghost" href="#" data-act="fb" data-id="${esc(it.id)}">⚑ Raportează</a></div>
+        <div class="links">${hasPv(it) ? `<button class="btn sm pri" data-play="${esc(it.id)}">${ic.play} Preview 30s</button>` : ''}<a class="btn sm spb" href="${esc(spLink(it))}" target="_blank" rel="noopener">${ic.sp} Deschide în Spotify</a><a class="btn sm ghost" href="#" data-act="fb" data-id="${esc(it.id)}">⚑ Raportează</a></div>
         <div class="panel"><div class="tg ${c.done ? 'on' : ''}" id="sDone"><span class="sw"></span><span>Ascultat</span></div></div>
       </div></div></div>`, a.color);
   $('#sDone', o).onclick = e => { const v = !done(it.id); setCheck(it.id, { done: v }); e.currentTarget.classList.toggle('on', v); if (v) { const r = e.currentTarget.getBoundingClientRect(); confetti(r.left + 20, r.top, a.color); } };
@@ -509,14 +546,15 @@ const au = $('#audio');
 let queue = [], qi = 0, nowId = null, nowIdx = -1;
 function trackOf(id, i) {
   const it = ITEM[id], a = A[it.a];
-  if (it.kind === 'p') { const t = it.tr[i]; return t && t[2] ? { id, i, t: t[0], sub: `${a.name} · ${it.t}`, art: it.art, pv: t[2], am: spLink(it), c: a.color, g: it } : null; }
+  if (it.kind === 'p') { const t = it.tr && it.tr[i]; return t && t[2] ? { id, i, t: t[0], sub: `${a.name} · ${it.t}`, art: it.art, pv: t[2], am: spLink(it), c: a.color, g: it } : null; }
   return it.pv ? { id, i: 0, t: it.t, sub: it.kind === 'f' ? `${it.lead} feat. ${a.name}` : a.name, art: it.art, pv: it.pv, am: spLink(it), c: a.color, g: it } : null;
 }
 function playQueue(q, start = 0) { queue = q.filter(Boolean); if (!queue.length) return toast('Nu există preview pentru asta'); qi = Math.min(start, queue.length - 1); playCur(); }
 function playItem(id, i = 0) {
-  const it = ITEM[id];
+  const it = ITEM[id]; if (!it) return;
+  if (!trkReady(it.a)) { unlockAudio(au); loadA(it.a).then(() => playItem(id, i), () => toast('Nu pot încărca preview-ul (ești online?)')); return; }
   if (nowId === id && nowIdx === i && !au.paused) { au.pause(); return; }
-  if (it.kind === 'p') { const q = it.tr.map((_, k) => trackOf(id, k)); const idx = q.slice(0, i).filter(Boolean).length; playQueue(q, idx); }
+  if (it.kind === 'p') { const q = (it.tr || []).map((_, k) => trackOf(id, k)); const idx = q.slice(0, i).filter(Boolean).length; playQueue(q, idx); }
   else playQueue([trackOf(id)]);
 }
 function playCur() {
@@ -534,10 +572,10 @@ function markPlaying() {
   $$('.trk .t').forEach(r => { const on = nowId === dlgId && +r.dataset.ti === nowIdx; r.classList.toggle('on', on); $('.n', r).innerHTML = on && !au.paused ? '<span class="eq"><i></i><i></i><i></i></span>' : (+r.dataset.ti + 1); });
   $$('.pb[data-play]').forEach(b => { const on = b.dataset.play === nowId && !au.paused; b.classList.toggle('on', on); b.innerHTML = on ? ic.pause : ic.play; });
 }
-au.onplay = () => { $('#plIcon').innerHTML = '<path d="M7 4h4v16H7zM14 4h4v16h-4z"/>'; document.body.classList.add('playing'); markPlaying(); };
-au.onpause = () => { $('#plIcon').innerHTML = '<path d="M7 4v16l13-8z"/>'; document.body.classList.remove('playing'); markPlaying(); };
+au.onplay = () => { if (au.src === SIL) return; $('#plIcon').innerHTML = '<path d="M7 4h4v16H7zM14 4h4v16h-4z"/>'; document.body.classList.add('playing'); markPlaying(); };
+au.onpause = () => { if (au.src === SIL) return; $('#plIcon').innerHTML = '<path d="M7 4v16l13-8z"/>'; document.body.classList.remove('playing'); markPlaying(); };
 au.ontimeupdate = () => { $('#plProg').style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + '%'; };
-au.onended = () => { if (qi < queue.length - 1) { qi++; playCur(); } else { au.pause(); } };
+au.onended = () => { if (au.src === SIL) return; if (qi < queue.length - 1) { qi++; playCur(); } else { au.pause(); } };
 $('#plPlay').onclick = () => au.paused ? au.play() : au.pause();
 // volum (salvat în browser; pe iPhone volumul îl controlează doar butoanele telefonului)
 let VOL = 0.8; try { const v = parseFloat(localStorage.getItem('lada-vol')); if (v >= 0 && v <= 1) VOL = v; } catch (e) {}
@@ -648,7 +686,7 @@ function spin(o) {
     res.forEach(p => pickSet.seen.add(p.id));
     const tot = res.reduce((s, p) => s + p.min, 0);
     out.innerHTML = `<div class="results">${res.map(p => `<div class="res" style="--c:${A[p.a].color}"><div class="rc" data-open="${esc(p.id)}">${cover(p, 400)}</div><b>${esc(p.t)}</b><span style="color:${A[p.a].color}">${esc(A[p.a].name)}</span> <span>· ${TYPE1[p.ty] || ''} · ${p.n ? p.n + ' piese · ' : ''}${fmtMin(p.min)}</span>
-      <div style="display:flex;gap:6px;margin-top:8px"><a class="btn sm spb" href="${esc(spLink(p))}" target="_blank" rel="noopener">${ic.sp} Spotify</a>${p.tr && p.tr.some(t => t[2]) ? `<button class="btn sm" data-play="${esc(p.id)}" title="Preview">${ic.play}</button>` : ''}</div></div>`).join('')}</div>
+      <div style="display:flex;gap:6px;margin-top:8px"><a class="btn sm spb" href="${esc(spLink(p))}" target="_blank" rel="noopener">${ic.sp} Spotify</a>${hasPv(p) ? `<button class="btn sm" data-play="${esc(p.id)}" title="Preview">${ic.play}</button>` : ''}</div></div>`).join('')}</div>
       <p class="sum">${res.length > 1 ? `${res.length} proiecte, ` : ''}în total <b>${fmtMin(tot)}</b> din cele ${pickSet.mins} pe care le ai.</p>`;
     out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, 1300);
@@ -663,11 +701,12 @@ function openSearch() {
     const v = norm(q.value.trim());
     if (!v) { R.innerHTML = `<p style="color:var(--mut);padding:10px 12px;margin:0">Scrie ceva: <i>„iceman”</i>, <i>„magic johnson”</i>, <i>„metro”</i>… Săgeți + Enter ca să deschizi.</p>`; res = []; return; }
     const words = v.split(/\s+/);
-    res = ALL.map(it => { const hay = norm(`${it.t} ${A[it.a].name} ${it.lead || ''} ${it.w || ''} ${it.alb || ''} ${it.tr ? it.tr.map(t => t[0]).join(' ') : ''}`); const tt = norm(it.t); if (!words.every(w => hay.includes(w))) return null; return [it, (tt === v ? 0 : tt.startsWith(v) ? 1 : tt.includes(v) ? 2 : 3) + (it.kind === 'p' ? 0 : .5)]; }).filter(Boolean).sort((x, y) => x[1] - y[1] || y[0].y - x[0].y).slice(0, 40).map(x => x[0]);
+    res = ALL.map(it => { const hay = norm(`${it.t} ${A[it.a].name} ${it.lead || ''} ${it.w || ''} ${it.alb || ''} ${(trTitles(it) || []).join(' ')}`); const tt = norm(it.t); if (!words.every(w => hay.includes(w))) return null; return [it, (tt === v ? 0 : tt.startsWith(v) ? 1 : tt.includes(v) ? 2 : 3) + (it.kind === 'p' ? 0 : .5)]; }).filter(Boolean).sort((x, y) => x[1] - y[1] || y[0].y - x[0].y).slice(0, 40).map(x => x[0]);
     sel = 0;
-    R.innerHTML = res.length ? res.map((it, i) => { const a = A[it.a]; const trk = it.tr && !norm(it.t).includes(words[0]) ? it.tr.find(t => norm(t[0]).includes(words[0])) : null; return `<div class="row ${i === sel ? 'sel' : ''} ${done(it.id) ? 'done' : ''}" data-open="${esc(it.id)}" style="--c:${a.color}">${it.art ? `<img src="${esc(size(it.art, 120))}" alt="" data-fb="${esc(it.id)}">` : `<span class="ph">${gen(it)}</span>`}<div class="rt"><b>${esc(it.t)}</b><span><span style="color:${a.color}">${esc(a.name)}</span> · ${it.kind === 'p' ? TYPE1[it.ty] : it.kind === 's' ? 'Single' : 'Feat. pe piesa lui ' + esc(it.lead)} · ${it.y}${trk ? ' · conține „' + esc(trk[0]) + '”' : ''}</span></div><span class="yr">${done(it.id) ? '✓' : ''}</span></div>`; }).join('') : '<p style="color:var(--mut);padding:10px 12px;margin:0">Nimic găsit.</p>';
+    R.innerHTML = res.length ? res.map((it, i) => { const a = A[it.a]; const tts = trTitles(it), trk = tts && !norm(it.t).includes(words[0]) ? tts.find(t => norm(t).includes(words[0])) : null; return `<div class="row ${i === sel ? 'sel' : ''} ${done(it.id) ? 'done' : ''}" data-open="${esc(it.id)}" style="--c:${a.color}">${it.art ? `<img src="${esc(size(it.art, 120))}" alt="" data-fb="${esc(it.id)}">` : `<span class="ph">${gen(it)}</span>`}<div class="rt"><b>${esc(it.t)}</b><span><span style="color:${a.color}">${esc(a.name)}</span> · ${it.kind === 'p' ? TYPE1[it.ty] : it.kind === 's' ? 'Single' : 'Feat. pe piesa lui ' + esc(it.lead)} · ${it.y}${trk ? ' · conține „' + esc(trk) + '”' : ''}</span></div><span class="yr">${done(it.id) ? '✓' : ''}</span></div>`; }).join('') : '<p style="color:var(--mut);padding:10px 12px;margin:0">Nimic găsit.</p>';
   };
   q.oninput = draw; draw(); q.focus();
+  if (!PIESE) loadPiese().then(() => { if (q.isConnected && q.value.trim()) draw(); });
   q.onkeydown = e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, Math.min(res.length - 1, sel + (e.key === 'ArrowDown' ? 1 : -1))); $$('.row', R).forEach((r, i) => r.classList.toggle('sel', i === sel)); $$('.row', R)[sel]?.scrollIntoView({ block: 'nearest' }); }
     if (e.key === 'Enter' && res[sel]) { const id = res[sel].id; goTo(id); }
@@ -2040,7 +2079,7 @@ let G = null;
 function blindPool() {
   const arts = BL.arts || new Set(L.artists.map(a => a.key));
   const er = BERAS.find(e => e[0] === BL.era) || BERAS[0];
-  let P = uq(L.artists.filter(a => arts.has(a.key)).flatMap(a => a.projects)).filter(p => p.ty !== 'other' && p.tr && p.tr.filter(t => t[2]).length >= 2)
+  let P = uq(L.artists.filter(a => arts.has(a.key)).flatMap(a => a.projects)).filter(p => p.ty !== 'other' && (p.pn != null ? p.pn : p.tr ? p.tr.filter(t => t[2]).length : 0) >= 2)
     .filter(p => BL.types === 'all' || p.ty === BL.types || (BL.types === 'mixtape' && p.ty === 'compilation'))
     .filter(p => p.y >= er[2] && p.y <= er[3]);
   if (BL.easy) { const e = P.filter(p => done(p.id)); if (e.length >= 4) return { P: e, all: P }; }
@@ -2084,7 +2123,7 @@ function bStart() {
   const used = new Set(), rounds = [];
   for (let r = 0; r < BL.rounds; r++) {
     let p, t, tries = 0;
-    do { p = P[Math.floor(Math.random() * P.length)]; const ok = p.tr.map((x, i) => i).filter(i => p.tr[i][2]); t = ok[Math.floor(Math.random() * ok.length)]; tries++; } while (used.has(p.id + ':' + t) && tries < 50);
+    do { p = P[Math.floor(Math.random() * P.length)]; const ok = (p.tr || []).map((x, i) => i).filter(i => p.tr[i][2]); t = ok[Math.floor(Math.random() * ok.length)]; tries++; } while (used.has(p.id + ':' + t) && tries < 50);
     used.add(p.id + ':' + t);
     let opts;
     if (BL.mode === 'album') {
@@ -2097,7 +2136,7 @@ function bStart() {
     } else {
       const cand = p.tr.map((x, i) => i).filter(i => i !== t && nk(p.tr[i][0]) !== nk(p.tr[t][0]));
       let others = cand.sort(() => Math.random() - .5).slice(0, 3).map(i => ({ name: p.tr[i][0] }));
-      if (others.length < 3) { const more = all.filter(x => x.a === p.a && x.id !== p.id).flatMap(x => x.tr.map(y => ({ name: y[0] }))).sort(() => Math.random() - .5); for (const m of more) { if (others.length >= 3) break; if (!others.some(o => nk(o.name) === nk(m.name)) && nk(m.name) !== nk(p.tr[t][0])) others.push(m); } }
+      if (others.length < 3) { const more = all.filter(x => x.a === p.a && x.id !== p.id).flatMap(x => (x.tr || []).map(y => ({ name: y[0] }))).sort(() => Math.random() - .5); for (const m of more) { if (others.length >= 3) break; if (!others.some(o => nk(o.name) === nk(m.name)) && nk(m.name) !== nk(p.tr[t][0])) others.push(m); } }
       opts = [{ name: p.tr[t][0], ok: true }, ...others].sort(() => Math.random() - .5);
     }
     rounds.push({ p: p.id, t, opts });
@@ -2187,7 +2226,15 @@ document.addEventListener('click', e => {
     if (k === 'fbartist') { e.preventDefault(); closeLayer(); return openFeedback(null, 'artist'); }
     if (k === 'fblist') { closeLayer(); return openFeedbackList(); }
     if (k === 'recheck') { REMOVED.forEach(it => delete EN[it.id]); saveEN(); closeLayer(); toast('Verific din nou…'); return location.reload(); }
-    if (k === 'bstart') return bStart();
+    if (k === 'bstart') {
+      const keys = [...(BL.arts || L.artists.map(a => a.key))].filter(k2 => !trkReady(k2));
+      if (!keys.length) return bStart();
+      unlockAudio(bau); act.disabled = true; act.textContent = 'Se încarcă piesele…';
+      return loadAll(keys).then(() => { if (location.hash.startsWith('#/blind')) bStart(); }, () => { toast('Nu pot încărca piesele (ești online?)'); renderBlind(); });
+    }
+    if (k === 'retry') return route();
+    if (k === 'fx') { const h = document.documentElement, off = !h.classList.contains('fx-off'); h.classList.toggle('fx-off', off); try { off ? localStorage.setItem('lada-fx-off', '1') : localStorage.removeItem('lada-fx-off'); } catch (e2) {} act.textContent = off ? '❄ Pornește zăpada' : '❄ Oprește zăpada'; return; }
+    if (k === 'temax') { try { localStorage.setItem(temaKey(), '1'); } catch (e2) {} const b = act.closest('.tema-b'); if (b) b.remove(); return; }
     if (k === 'bnext') return bNext();
     if (k === 'bsetup') return renderBlind();
     if (k === 'bquit') { bau.pause(); clearInterval(bTimer); G = null; return renderBlind(); }

@@ -3,8 +3,7 @@ import json, os, html, datetime, re
 
 SITE = 'https://lada-cu-discografii.vercel.app'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))  # folderul site-ului
-t = open(os.path.join(ROOT, 'data.js'), encoding='utf-8').read()
-D = json.loads(t[t.index('{'):t.rindex('}') + 1])
+D = json.load(open(os.path.join(ROOT, 'unelte', 'date', 'lada.json'), encoding='utf-8'))  # master-ul complet
 ARTS = D['artists']
 # ce nu e pe Spotify RO e ascuns și în aplicație
 for _a in ARTS:

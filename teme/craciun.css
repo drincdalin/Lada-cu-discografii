@@ -1,0 +1,61 @@
+/* Tema de Crăciun: pornește și se oprește singură (calendarul e în index.html, scriptul „teme pe zile”).
+   Ca s-o scoți de tot: șterge linia 'craciun' din calendar. */
+
+/* zăpadă: două straturi de fulgi care cad lent (doar transform, ca să nu încarce telefonul) */
+html[data-tema=craciun] body::before,
+html[data-tema=craciun] body::after{
+  content:"";position:fixed;left:0;right:0;top:-100vh;height:200vh;z-index:5;pointer-events:none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 90px 140px,#fff 50%,transparent 51%),
+    radial-gradient(2.5px 2.5px at 160px 60px,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 230px 200px,#fff 50%,transparent 51%),
+    radial-gradient(2px 2px at 300px 110px,#fff 50%,transparent 51%);
+  background-size:320px 240px;opacity:.55;will-change:transform;
+  animation:lada-ninge 28s linear infinite
+}
+html[data-tema=craciun] body::after{
+  background-size:420px 360px;opacity:.35;animation-duration:44s;filter:blur(.6px)
+}
+@keyframes lada-ninge{from{transform:translate3d(0,0,0)}to{transform:translate3d(40px,100vh,0)}}
+html[data-theme=light][data-tema=craciun] body::before,
+html[data-theme=light][data-tema=craciun] body::after{
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#9fb4cc 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 90px 140px,#9fb4cc 50%,transparent 51%),
+    radial-gradient(2.5px 2.5px at 160px 60px,#b8c8da 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 230px 200px,#9fb4cc 50%,transparent 51%),
+    radial-gradient(2px 2px at 300px 110px,#b8c8da 50%,transparent 51%)
+}
+html.fx-off[data-tema=craciun] body::before,html.fx-off[data-tema=craciun] body::after{display:none}
+@media (prefers-reduced-motion:reduce){html[data-tema=craciun] body::before,html[data-tema=craciun] body::after{display:none}}
+
+/* instalație de lumini sub bara de sus */
+html[data-tema=craciun] header#top::after{
+  content:"";position:absolute;left:0;right:0;bottom:-5px;height:8px;pointer-events:none;
+  background:
+    radial-gradient(circle at 12px 4px,#ff4d5e 2.5px,transparent 3.5px) 0 0/96px 8px,
+    radial-gradient(circle at 36px 4px,#ffd84c 2.5px,transparent 3.5px) 0 0/96px 8px,
+    radial-gradient(circle at 60px 4px,#4cd98a 2.5px,transparent 3.5px) 0 0/96px 8px,
+    radial-gradient(circle at 84px 4px,#5fb4ff 2.5px,transparent 3.5px) 0 0/96px 8px;
+  animation:lada-lumini 2.4s ease-in-out infinite alternate
+}
+@keyframes lada-lumini{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html[data-tema=craciun] header#top::after{animation:none}}
+
+/* căciulă de Moș Crăciun pe logo (stă pe loc, nu se învârte cu discul) */
+html[data-tema=craciun] .brand{position:relative}
+html[data-tema=craciun] .brand::before{
+  content:"";position:absolute;left:-7px;top:-13px;width:30px;height:24px;z-index:2;pointer-events:none;transform:rotate(-18deg);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 48'%3E%3Cpath d='M8 38 C12 18 26 4 44 8 C52 10 56 18 54 26 C48 20 40 20 34 24 Z' fill='%23e2283a'/%3E%3Ccircle cx='54' cy='28' r='5' fill='%23fff'/%3E%3Crect x='4' y='34' width='38' height='10' rx='5' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat
+}
+
+/* banda de pe Acasă */
+.tema-b{display:flex;align-items:center;gap:12px;margin:16px 0 22px;padding:12px 16px;border-radius:16px;
+  background:linear-gradient(100deg,#e2283a22,#1f8a4c22);border:1px solid #e2283a40;font-size:15px;position:relative;z-index:6}
+.tema-b .tx{flex:1;min-width:0}
+.tema-b .tx b{display:block}
+.tema-b .tx span{color:var(--mut);font-size:13px}
+.tema-b .ib{flex:none}
+.tema-b .fxb{font:600 12px/1 inherit;padding:7px 10px;border-radius:999px;border:1px solid var(--w10);background:var(--w05);color:inherit;cursor:pointer;white-space:nowrap}
+@media (max-width:520px){.tema-b{flex-wrap:wrap;padding:12px 14px;gap:8px 10px}.tema-b .tx{flex:1 1 calc(100% - 52px)}.tema-b .ib{order:2}.tema-b .fxb{order:3}}

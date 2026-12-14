@@ -1,27 +1,26 @@
 """Textele în engleză pentru Lada (bio, momente, note la proiecte).
 
   python bilingv.py export        -> scrie de-tradus.json (tot ce e în română și încă n-are engleză)
-  python bilingv.py merge en.json -> pune traducerile în data.js (bio_en, moments_en, note_en)
+  python bilingv.py merge en.json -> pune traducerile în date (unelte/date/lada.json + data.js) (bio_en, moments_en, note_en)
   python bilingv.py check         -> spune ce mai lipsește în engleză
 
-Rulează din orice folder; găsește singur data.js (două foldere mai sus).
+Rulează din orice folder; găsește singur datele (unelte/date/lada.json).
 """
 import json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-DATA = os.path.join(ROOT, 'data.js')
+sys.path.insert(0, os.path.join(ROOT, 'unelte', 'scripturi'))
+import date_lada
 HERE = os.path.dirname(os.path.abspath(__file__))
 KINDS = ('projects', 'singles', 'features')
 
 
 def load():
-    s = open(DATA, encoding='utf-8').read()
-    pre, body = s.split('=', 1)
-    return pre + '=', json.loads(body.strip().rstrip(';'))
+    return '', date_lada.load()
 
 
 def save(pre, d):
-    open(DATA, 'w', encoding='utf-8').write(pre + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    date_lada.save(d)
 
 
 def items(a):
@@ -96,7 +95,7 @@ def merge(path):
     if errs:
         print('Probleme:\n  ' + '\n  '.join(errs))
     save(pre, d)
-    print(f'Gata: {n_a} artiști, {n_n} note puse în data.js')
+    print(f'Gata: {n_a} artiști, {n_n} note puse în date')
     check()
 
 
