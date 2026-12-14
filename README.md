@@ -42,9 +42,9 @@ Most music sites put a community average next to every album and a wall of publi
 | 🏅 **Badges** | Bronze, silver, gold and diamond, plus a few secret ones. They unlock on their own. |
 | 📊 **Stats** | Progress per artist, hours month by month, score distribution, fun facts. |
 | ☁️ **Account and sync** | Email/password or Google. Progress syncs across laptop, phone and tablet, and works offline. |
-| 👤 **Profile** | Username, picture, bio and a `/u/username` page, showing only what you chose to share. |
+| 👤 **Profile** | Username, picture, bio, profile colour, favourite artist and album, an optional Instagram button, a showcase of 3 badges you pick, and a `/u/username` page showing only what you chose to share. |
 | 🤝 **Friends** | Friend requests with approval, a feed of what friends listened to, a leaderboard between friends. |
-| 🔗 **Share card** | Profile links show a preview card with your name, picture and stats on WhatsApp, Instagram or Discord. |
+| 🔗 **Share cards** | A link preview for WhatsApp or Discord, plus Instagram post (4:5) and story (9:16) cards where you choose what goes on them. |
 
 ## Screenshots
 
@@ -70,7 +70,7 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 
 ## How it's built
 
-- **Frontend:** plain HTML, CSS and JavaScript. No framework, no build step: `index.html`, `app.js`, `style.css`, with the discographies in `data.js`.
+- **Frontend:** plain HTML, CSS and JavaScript. No framework, no build step: `index.html`, `app.js`, `style.css`, with a small discography index in `data.js` and each artist's tracklists and previews in `date/`, loaded only when you open that artist.
 - **Data:** discographies from Spotify's public pages, completed with Apple Music data and manual research.
 - **Accounts and progress:** [Supabase](https://supabase.com). Email/password and Google auth; each account's progress is a JSON document protected by Row Level Security. Sync merges changes from several devices tick by tick.
 - **Social layer:** profiles, friendships and avatars in Supabase (tables + Storage). Nobody reads another person's progress directly: it goes through SQL functions that filter it by that person's privacy settings and by friendship.
@@ -82,7 +82,9 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 ├── index.html              the app shell
 ├── app.js                  the whole app (routing, lists, album, player, blind test, badges, account, social)
 ├── style.css               styles (dark and light theme, mobile, up to 2560×1440)
-├── data.js                 the discographies
+├── data.js                 discography index, loaded on every visit (generated)
+├── date/                   tracklists and previews per artist, loaded on demand (generated)
+├── teme/                   seasonal themes that switch on by date (e.g. Christmas)
 ├── config.js               Supabase project URL + publishable key (safe to be public)
 ├── animate/                animated covers
 ├── discografie/            static artist pages for search engines
@@ -92,7 +94,7 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 ├── llms.txt                site description for AI assistants
 ├── sql/                    Supabase tables, access rules and functions
 ├── docs/                   README screenshots and notes
-└── unelte/                 Windows helper scripts (local server, cleanup)
+└── unelte/                 helper scripts and the full data master (unelte/date/lada.json)
 ```
 
 ## Running locally
@@ -103,7 +105,7 @@ npx http-server -p 5500 -c-1
 
 Then open <http://127.0.0.1:5500>. On Windows you can also double-click `unelte/Porneste site-ul.bat`. Share cards (`/api`) only work on Vercel.
 
-To use your own backend, create a Supabase project, run the files in `sql/` in order (`supabase.sql`, `supabase-profiluri.sql`, `supabase-prieteni.sql`, `supabase-activitate.sql`, `supabase-taguri.sql`, `supabase-extra.sql`, `supabase-fondator.sql`, `supabase-confidentialitate.sql`) and put your project URL and publishable key in `config.js`.
+To use your own backend, create a Supabase project, run the files in `sql/` in order (`supabase.sql`, `supabase-profiluri.sql`, `supabase-prieteni.sql`, `supabase-activitate.sql`, `supabase-taguri.sql`, `supabase-extra.sql`, `supabase-fondator.sql`, `supabase-confidentialitate.sql`, `supabase-profil-v2.sql`) and put your project URL and publishable key in `config.js`.
 
 ## Credits
 

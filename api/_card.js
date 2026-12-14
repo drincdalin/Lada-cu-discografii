@@ -9,10 +9,10 @@ export const SITE = 'https://lada-cu-discografii.vercel.app';
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const cleanUser = u => String(u || '').toLowerCase().replace(/[^a-z0-9_.]/g, '').slice(0, 20);
 
-export async function getProfile(uname) {
+export async function getProfile(uname, token) { // token = sesiunea proprietarului (vede și ce e privat)
   if (!uname) return null;
   const r = await fetch(`${SB_URL}/rest/v1/rpc/profile_view`, {
-    method: 'POST', headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json' },
+    method: 'POST', headers: { apikey: SB_KEY, Authorization: `Bearer ${token || SB_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ uname })
   });
   if (!r.ok) return null;
@@ -37,15 +37,13 @@ export function fonts() {
   const f = n => readFileSync(join(process.cwd(), 'fonts', n));
   FONTS = [
     { name: 'Anton', data: f('Anton-Regular.ttf'), weight: 400, style: 'normal' },
-    { name: 'Manrope', data: f('manrope-latin-500-normal.woff'), weight: 500, style: 'normal' },
-    { name: 'Manrope', data: f('manrope-latin-ext-500-normal.woff'), weight: 500, style: 'normal' },
-    { name: 'Manrope', data: f('manrope-latin-800-normal.woff'), weight: 800, style: 'normal' },
-    { name: 'Manrope', data: f('manrope-latin-ext-800-normal.woff'), weight: 800, style: 'normal' }
+    { name: 'Manrope', data: f('manrope-500.ttf'), weight: 500, style: 'normal' }, // latin + latin-ext într-un singur fișier (ă, ș, ț)
+    { name: 'Manrope', data: f('manrope-800.ttf'), weight: 800, style: 'normal' }
   ];
   return FONTS;
 }
 
-async function avatarData(url) { // satori nu citește webp, deci îl trimitem doar dacă e jpg/png
+export async function avatarData(url) { // satori nu citește webp, deci îl trimitem doar dacă e jpg/png
   if (!url) return null;
   try {
     const r = await fetch(url); if (!r.ok) return null;
@@ -55,12 +53,12 @@ async function avatarData(url) { // satori nu citește webp, deci îl trimitem d
   } catch (e) { return null; }
 }
 
-const h = (type, style, ...children) => ({ type, props: { style, children: children.flat().filter(c => c !== null && c !== undefined && c !== false) } });
-const img = (src, style) => ({ type: 'img', props: { src, style } });
+export const h = (type, style, ...children) => ({ type, props: { style, children: children.flat().filter(c => c !== null && c !== undefined && c !== false) } });
+export const img = (src, style) => ({ type: 'img', props: { src, style } });
 const AC = '#5fd4ff';
-const TAG = { founder: ['FOUNDER', '✦', 'linear-gradient(135deg,#ffe58a,#f5b83d)', '#1a1200'], og: ['OG', '★', '#2a2a33', '#f1efe9'], mod: ['MODERATOR', '⚑', '#2a2a33', '#f1efe9'] };
-const CHECK = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#3ea6ff" d="M12 2l2.4 1.8 3-.2 1 2.8 2.6 1.6-.7 2.9L21.5 12l-1.2 2.7.7 2.9-2.6 1.6-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8L3 16l.7-2.9L2.5 12l1.2-2.7L3 6.4l2.6-1.6 1-2.8 3 .2z"/><path d="m8 12.2 2.7 2.7L16.2 9.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>').toString('base64');
-const LOGO = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#111"/><circle cx="32" cy="32" r="25" fill="none" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="32" cy="32" r="20" fill="none" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="32" cy="32" r="10" fill="#5fd4ff"/><circle cx="32" cy="32" r="2.5" fill="#111"/></svg>').toString('base64');
+export const TAG = { founder: ['FOUNDER', '✦', 'linear-gradient(135deg,#ffe58a,#f5b83d)', '#1a1200'], og: ['OG', '★', '#2a2a33', '#f1efe9'], mod: ['MODERATOR', '⚑', '#2a2a33', '#f1efe9'] };
+export const CHECK = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#3ea6ff" d="M12 2l2.4 1.8 3-.2 1 2.8 2.6 1.6-.7 2.9L21.5 12l-1.2 2.7.7 2.9-2.6 1.6-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8L3 16l.7-2.9L2.5 12l1.2-2.7L3 6.4l2.6-1.6 1-2.8 3 .2z"/><path d="m8 12.2 2.7 2.7L16.2 9.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>').toString('base64');
+export const LOGO = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#111"/><circle cx="32" cy="32" r="25" fill="none" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="32" cy="32" r="20" fill="none" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="32" cy="32" r="10" fill="#5fd4ff"/><circle cx="32" cy="32" r="2.5" fill="#111"/></svg>').toString('base64');
 
 // Desenul (1200×630) – același stil ca site-ul
 export async function cardTree(p) {

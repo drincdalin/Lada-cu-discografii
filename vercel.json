@@ -60,7 +60,7 @@
   ],
   "functions": {
     "api/og.js": {
-      "includeFiles": "fonts/**"
+      "includeFiles": "{fonts/**,data.js}"
     }
   }
 }
