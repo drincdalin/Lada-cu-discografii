@@ -1338,3 +1338,27 @@ div.pf>span{display:block;margin-bottom:8px}
   .ffav{top:6px;left:6px;font-size:11px;padding:3px 8px 3px 3px}
   .ffav .favs .av:nth-child(n+2){display:none}
 }
+
+/* ---------- vizitatori ---------- */
+.me.guest{border-color:color-mix(in srgb,var(--ac) 55%,var(--line));background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.me .av.guest{background:var(--ac);color:#000}
+.me .av.guest svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.gband{position:relative;display:flex;align-items:center;gap:18px;margin:6px 0 22px;padding:18px 70px 18px 20px;border-radius:20px;
+  background:radial-gradient(600px 200px at 0 0,color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%),var(--card);border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line))}
+.gbt{flex:1;min-width:0}.gbt b{display:block;font:26px/1 var(--disp);text-transform:uppercase;margin-bottom:6px}
+.gbt span{color:var(--mut);font-size:14.5px;line-height:1.45}
+.gbb{display:flex;gap:8px;flex:none}
+.gband .x{position:absolute;top:50%;right:14px;transform:translateY(-50%)}
+.gnote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 18px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 10%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 30%,var(--line))}
+.gnote span{flex:1;min-width:200px;font-size:14px;font-weight:600;line-height:1.4}
+.obx{position:fixed;top:16px;right:16px;z-index:5;background:#ffffff14;border-color:#ffffff2a;color:#fff}
+.obwhy{margin:4px auto 18px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--ac) 14%,transparent);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);color:#f1efe9;font-weight:700;font-size:14.5px;line-height:1.45;max-width:400px}
+.panel.score .hint a{color:var(--ac);text-decoration:underline}
+.frs .pempty .cta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+@media (max-width:640px){
+  .gband{flex-direction:column;align-items:stretch;gap:12px;padding:16px 44px 16px 16px}
+  .gbt b{font-size:22px}.gbb .btn{flex:1;justify-content:center}
+  .obx{top:10px;right:10px}
+  .onb .obwhy{margin-top:34px}
+  .gband .x{top:12px;transform:none;right:10px}
+}
