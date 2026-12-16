@@ -325,6 +325,7 @@ function route() {
     document.body.dataset.page = h[0] || 'home';
     if (h[0] === 'a' && A[h[1]]) { if (view.artist !== h[1]) view = { artist: h[1], tab: h[2] || 'p', filt: 'all', q: '' }; else view.tab = h[2] || 'p'; renderArtist(); }
     else if (h[0] === 'al' && ITEM[decodeURIComponent(h[1] || '')]) { const id = decodeURIComponent(h[1]); nav(ITEM[id].a); accent(A[ITEM[id].a].color); whenReady([ITEM[id].a], () => renderAlbum(id)); }
+    else if (h[0] === 'gen') { view = {}; nav('home'); renderGen(+h[1]); }
     else if (h[0] === 'stats') { view = {}; nav('stats'); accent(HOMEC); renderStats(); }
     else if (h[0] === 'top') { view = {}; nav('top'); accent('#ffd84c'); renderTop(h[1] || 'rank'); }
     else if (h[0] === 'vs') { view = {}; nav('vs'); accent('#ff6a9a'); renderVs(h[1], h[2]); S.meta = S.meta || {}; if (!S.meta.vs) { S.meta.vs = 1; save(); } }
@@ -346,6 +347,7 @@ function setTitle(h) {
   let t = T + ': discografii rap complete, bifate album cu album';
   if (h[0] === 'a' && A[h[1]]) t = `${A[h[1]].name}: discografie completă | ${T}`;
   else if (h[0] === 'al') { const it = ITEM[decodeURIComponent(h[1] || '')]; if (it) t = `${it.t} – ${A[it.a].name} | ${T}`; }
+  else if (h[0] === 'gen') { const g = GENS.find(x => x[0] === +h[1]); if (g) t = `Artiști rap din ${g[1].toLowerCase()} | ${T}`; }
   else if (P[h[0]]) t = `${P[h[0]]} | ${T}`;
   else if (h[0] === 'u') return;
   document.title = t;
@@ -418,16 +420,65 @@ function renderHome() {
   <div id="hometop"></div>
   <h2 class="sec">Cele mai noi lansări <small>din toți cei ${L.artists.length} artiști</small></h2><div class="strip">${newest.map(it => card(it, { who: 1, meta: it.d ? fmtDate(it.d) : String(it.y) })).join('')}</div>
   ${recent.length ? `<h2 class="sec">Ultimele ascultate</h2><div class="strip">${recent.map(it => card(it, { who: 1 })).join('')}</div>` : ''}
-  <h2 class="sec">Artiștii <small>apasă pe unul ca să intri în discografie</small></h2>
-  <div class="crates">${L.artists.map(a => {
-    const s = aStats(a), pics = a.projects.filter(p => p.art).slice(0, 6);
-    while (pics.length < 6 && pics.length) pics.push(pics[pics.length % Math.max(1, pics.length)]);
-    return `<a class="crate" href="#/a/${a.key}" style="--c:${a.color}"><div class="mos">${pics.map(p => `<img src="${esc(size(p.art, 300))}" alt="" loading="lazy" data-fb="${esc(p.id)}">`).join('')}</div><div class="ov"></div>
-      <div class="ci"><h3${a.name.length > 15 ? ' class="long"' : a.name.length > 11 ? ' class="mid"' : ''}>${esc(a.name)}</h3><div class="bar"><i style="width:${s.p ? s.pd / s.p * 100 : 0}%"></i></div>
-      <div class="cm"><span>${s.pd}/${s.p} proiecte</span><span>${s.avg != null ? 'scor mediu ' + Math.round(s.avg * 100) + '%' : 'fără scoruri'}</span></div></div></a>`;
-  }).join('')}<button class="crate ask" data-act="fbartist"><span>+</span><b>Lipsește un artist?</b><small>Spune-mi pe cine vrei pe Lada</small></button></div>`;
-  bindPick(app); homeFriends(); homeTop();
+  <h2 class="sec">Artiștii pe generații <small>după anul primului album de studio</small></h2>
+  <div class="gens">${GENS.map(genBox).join('')}</div>
+  <div class="gask"><button class="btn sm ghost" data-act="fbartist">+ Lipsește un artist? Spune-mi pe cine vrei pe Lada</button></div>`;
+  bindPick(app); homeFriends(); homeTop(); favDecor();
   if (pickPending) { pickPending = false; setTimeout(() => { const el = $('#alege'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); }
+}
+
+/* ---------- generații: după anul primului album de studio ---------- */
+const GENS = [
+  [2020, 'Anii 2020', 'Rage, drill și noua școală', '#ff5fa2'],
+  [2010, 'Anii 2010', 'Trap peste tot, mixtape-uri și generația SoundCloud', '#5fd4ff'],
+  [2000, 'Anii 2000', 'Sudul la putere: crunk, snap și primul trap', '#ffa24c'],
+  [1990, 'Anii ’90', 'Epoca de aur: boom bap, G-funk și clasicii', '#ffd84c']
+];
+const genOf = a => Math.floor((a.first || 2020) / 10) * 10;
+const genArts = y => L.artists.filter(a => genOf(a) === y);
+function genBox([y, t, d, c]) {
+  const G2 = genArts(y); if (!G2.length) return '';
+  let pd = 0, p = 0; G2.forEach(a => { const s = aStats(a); pd += s.pd; p += s.p; });
+  return `<a class="gen" href="#/gen/${y}" style="--c:${c}">
+    <div class="gpics">${G2.slice(0, 8).map(a => `<span style="--c:${a.color}" title="${esc(a.name)}">${aThumb(a, 160)}</span>`).join('')}${G2.length > 8 ? `<em>+${G2.length - 8}</em>` : ''}</div>
+    <div class="gi"><b>${t}</b><p>${d}</p><div class="bar"><i style="width:${p ? pd / p * 100 : 0}%"></i></div>
+    <small>${G2.length} artiști · ${pd}/${p} proiecte ascultate</small><span class="gfav" data-favg="${y}" hidden></span></div></a>`;
+}
+function crateH(a) {
+  const s = aStats(a), pics = a.projects.filter(p => p.art).slice(0, 6);
+  while (pics.length < 6 && pics.length) pics.push(pics[pics.length % Math.max(1, pics.length)]);
+  return `<a class="crate" href="#/a/${a.key}" style="--c:${a.color}"><div class="mos">${pics.map(p => `<img src="${esc(size(p.art, 300))}" alt="" loading="lazy" data-fb="${esc(p.id)}">`).join('')}</div><div class="ov"></div>
+    <span class="ffav" data-favk="${a.key}" hidden></span>
+    <div class="ci"><h3${a.name.length > 15 ? ' class="long"' : a.name.length > 11 ? ' class="mid"' : ''}>${esc(a.name)}</h3><div class="bar"><i style="width:${s.p ? s.pd / s.p * 100 : 0}%"></i></div>
+    <div class="cm"><span>${s.pd}/${s.p} proiecte</span><span>${a.first ? 'debut ' + a.first : ''}</span></div></div></a>`;
+}
+function renderGen(y) {
+  const g = GENS.find(x => x[0] === y) || GENS[0], G2 = genArts(g[0]).slice().sort((x, z) => (x.first || 0) - (z.first || 0) || x.name.localeCompare(z.name));
+  accent(g[3]);
+  app.innerHTML = `<section class="ghead" style="--c:${g[3]}">
+    <div class="kick">Generație · ${G2.length} artiști</div><h1>${g[1]}</h1><p>${g[2]}. Fiecare artist e pus după anul primului lui album de studio.</p>
+    <div class="seg gseg">${GENS.filter(x => genArts(x[0]).length).map(x => `<a href="#/gen/${x[0]}" class="${x[0] === g[0] ? 'on' : ''}">${x[1]}</a>`).join('')}</div></section>
+    <div class="crates">${G2.map(crateH).join('')}<button class="crate ask" data-act="fbartist"><span>+</span><b>Lipsește un artist?</b><small>Spune-mi pe cine vrei pe Lada</small></button></div>`;
+  favDecor();
+}
+/* „Preferatul lui …”: prietenii care au artistul ca preferat */
+function favMap() {
+  const m = {};
+  (FR || []).filter(f => f.rel === 'friends' && f.fav_artist && A[f.fav_artist]).forEach(f => (m[f.fav_artist] = m[f.fav_artist] || []).push(f));
+  return m;
+}
+const fName = f => ((f.name || '').trim().split(/\s+/)[0] || '@' + f.username);
+function favWho(L2, link) {
+  const n = L2.map(f => link ? `<a href="#/u/${encodeURIComponent(f.username)}">${esc(fName(f))}</a>` : esc(fName(f)));
+  return n.length === 1 ? 'lui ' + n[0] : n.length === 2 ? `lui ${n[0]} și ${n[1]}` : n.length === 3 ? `lui ${n[0]}, ${n[1]} și ${n[2]}` : `a ${n.length} prieteni`;
+}
+const favAvs = L2 => `<span class="favs">${L2.slice(0, 3).map(f => avHtml(f.name || f.username, f.avatar, 'xs')).join('')}</span>`;
+function favDecor() {
+  const m = favMap();
+  $$('[data-favk]').forEach(el => { const L2 = m[el.dataset.favk]; el.hidden = !L2; el.innerHTML = L2 ? `${favAvs(L2)}<span>Preferatul ${favWho(L2)}</span>` : ''; if (L2) el.title = 'Artistul preferat al: ' + L2.map(fName).join(', '); });
+  $$('[data-favg]').forEach(el => { const L2 = genArts(+el.dataset.favg).flatMap(a => m[a.key] || []); el.hidden = !L2.length; el.innerHTML = L2.length ? `${favAvs(L2)}<span>${L2.length === 1 ? 'preferatul unui prieten e aici' : `preferații a ${L2.length} prieteni sunt aici`}</span>` : ''; });
+  const af = $('#afav');
+  if (af) { const L2 = m[af.dataset.k]; af.hidden = !L2; af.innerHTML = L2 ? `${favAvs(L2)}<span>❤ Artistul preferat ${L2.length <= 3 ? 'al ' : ''}${favWho(L2, true)}</span>` : ''; }
 }
 
 /* ---------- artist ---------- */
@@ -447,6 +498,7 @@ function renderArtist() {
     <div class="wall">${wall.map(p => `<img src="${esc(size(p.art, 200))}" alt="" loading="lazy" data-fb="${esc(p.id)}">`).join('')}</div>
     <div class="kick">Discografie · ${s.p + s.s + s.f} intrări</div>
     <h1${a.name.length > 14 ? ' class="long"' : ''}>${esc(a.name)}</h1>
+    <div class="afav" id="afav" data-k="${a.key}" hidden></div>
     <div class="bio">${esc(tx(a, 'bio'))}</div>
     <div class="facts">${a.real ? `<span>Nume real: <b>${esc(a.real)}</b></span>` : ''}<span>Din: <b>${esc(a.from)}</b></span><a href="${a.sp ? 'https://open.spotify.com/artist/' + a.sp : 'https://open.spotify.com/search/' + encodeURIComponent(a.name)}" target="_blank" rel="noopener">Profil Spotify ↗</a></div>
     <div class="astats">
@@ -466,6 +518,7 @@ function renderArtist() {
   <div id="list" style="--c:${a.color}"></div>`;
   renderList();
   $('#fq').addEventListener('input', e => { view.q = e.target.value; renderList(); });
+  favDecor();
 }
 function filt(list) {
   const q = view.q.trim().toLowerCase();
@@ -1754,7 +1807,7 @@ let FR = [], frT = 0;
 async function loadFriends() {
   if (!SB || !USER || !PROF) { FR = []; return frBadge(); }
   try { const { data, error } = await SB.rpc('friends_list'); if (!error) FR = data || []; } catch (e) {}
-  frT = Date.now(); frBadge(); frAccepted();
+  frT = Date.now(); frBadge(); frAccepted(); favDecor();
 }
 function frAccepted() {
   if (!USER) return;

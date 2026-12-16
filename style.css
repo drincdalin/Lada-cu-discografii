@@ -1290,3 +1290,51 @@ div.pf>span{display:block;margin-bottom:8px}
 .shc2.err:after{content:"Cardul nu s-a putut genera. Încearcă din nou.";position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mut);font-size:13px}
 .shc2.err img{opacity:0}
 @media (max-width:640px){.shc2[data-f=story]{width:min(100%,210px)}.shc2[data-f=post]{width:min(100%,280px)}}
+
+/* ---------- generații pe Acasă ---------- */
+.gens{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.gen{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:22px;text-decoration:none;color:inherit;overflow:hidden;isolation:isolate;
+  background:radial-gradient(520px 260px at 100% 0,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),var(--card);border:1px solid color-mix(in srgb,var(--c) 30%,var(--w08));transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.gen:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 22px 50px -26px var(--c)}
+.gpics{display:flex;align-items:center;padding-left:6px}
+.gpics span{width:64px;height:64px;border-radius:50%;overflow:hidden;margin-left:-12px;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--c);background:var(--c);flex:none;transition:transform .3s var(--ease)}
+.gpics span:first-child{margin-left:0}
+.gpics span img,.gpics span i{width:100%;height:100%;object-fit:cover;display:block}
+.gen:hover .gpics span{transform:translateY(-2px)}
+.gpics em{font-style:normal;font-weight:800;font-size:14px;color:var(--mut);margin-left:10px}
+.gi b{display:block;font:44px/.95 var(--disp);text-transform:uppercase;color:var(--c)}
+.gi p{margin:6px 0 12px;color:var(--mut);font-size:14px;line-height:1.4}
+.gi .bar{height:6px;border-radius:9px;background:var(--w08);overflow:hidden}
+.gi .bar i{display:block;height:100%;background:var(--c);border-radius:9px}
+.gi small{display:block;margin-top:8px;color:var(--mut);font-weight:700;font-size:12.5px}
+.gfav{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--tx)}
+.gask{margin-top:14px;display:flex;justify-content:center}
+.ghead{padding:28px 0 22px}
+.ghead .kick{color:var(--c);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+.ghead h1{font:clamp(56px,10vw,140px)/.85 var(--disp);text-transform:uppercase;margin:8px 0 12px;color:var(--c)}
+.ghead p{color:var(--mut);max-width:640px;margin:0 0 18px;font-size:16px;line-height:1.5}
+.gseg{display:inline-flex;flex-wrap:wrap}
+.gseg a{padding:8px 16px;border-radius:99px;text-decoration:none;color:var(--mut);font-weight:700;font-size:14px}
+.gseg a.on{background:var(--c);color:#000}
+/* „Preferatul lui …” */
+.ffav{position:absolute;top:10px;left:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 20px);padding:4px 10px 4px 4px;border-radius:99px;background:#000b;backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:700}
+.ffav>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favs{display:inline-flex}
+.favs .av{margin-left:-6px;box-shadow:0 0 0 2px var(--card)}.favs .av:first-child{margin-left:0}
+.av.xs{width:22px;height:22px;font-size:11px}
+.av.xs img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.afav{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 14px 6px 6px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,var(--card));border:1px solid color-mix(in srgb,var(--c) 40%,var(--w08));font-weight:700;font-size:14px}
+.afav a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.afav[hidden],.ffav[hidden],.gfav[hidden]{display:none}
+@media (max-width:640px){
+  .gens{grid-template-columns:1fr;gap:12px}
+  .gen{padding:14px;flex-direction:row;align-items:center;gap:14px}
+  .gpics{flex-direction:column;align-items:flex-start;padding:0;display:grid;grid-template-columns:repeat(2,44px);gap:4px}
+  .gpics span{width:44px;height:44px;margin:0;border-width:2px}
+  .gpics span:nth-child(n+5),.gpics em{display:none}
+  .gi{flex:1;min-width:0}.gi b{font-size:34px}.gi p{font-size:13px;margin:4px 0 8px}
+  .gseg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.gseg::-webkit-scrollbar{display:none}
+  .gseg a{white-space:nowrap;padding:7px 13px;font-size:13px}
+  .ffav{top:6px;left:6px;font-size:11px;padding:3px 8px 3px 3px}
+  .ffav .favs .av:nth-child(n+2){display:none}
+}
