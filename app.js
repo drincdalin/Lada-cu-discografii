@@ -330,7 +330,7 @@ function route() {
     else if (h[0] === 'al' && ITEM[decodeURIComponent(h[1] || '')]) { const id = decodeURIComponent(h[1]); nav(ITEM[id].a); accent(A[ITEM[id].a].color); whenReady([ITEM[id].a], () => renderAlbum(id)); }
     else if (h[0] === 'gen') { view = {}; nav('home'); renderGen(+h[1]); }
     else if (h[0] === 'stats') { view = {}; nav('stats'); accent(HOMEC); renderStats(); }
-    else if (h[0] === 'top') { view = {}; nav('top'); accent('#ffd84c'); renderTop(h[1] || 'rank'); }
+    else if (h[0] === 'top') { view = {}; topN = 60; nav('top'); accent('#ffd84c'); renderTop(h[1] || 'rank'); }
     else if (h[0] === 'vs') { view = {}; nav('vs'); accent('#ff6a9a'); renderVs(h[1], h[2]); S.meta = S.meta || {}; if (!S.meta.vs) { S.meta.vs = 1; save(); } }
     else if (h[0] === 'insigne') { view = {}; nav('insigne'); accent('#ffd84c'); renderBadges(); }
     else if (h[0] === 'prieteni') { view = {}; nav('prieteni'); accent(HOMEC); renderFriends(); }
@@ -502,7 +502,7 @@ function renderArtist() {
     <div class="kick">Discografie · ${s.p + s.s + s.f} intrări</div>
     <h1${a.name.length > 14 ? ' class="long"' : ''}>${esc(a.name)}</h1>
     <div class="afav" id="afav" data-k="${a.key}" hidden></div>
-    <div class="bio">${esc(tx(a, 'bio'))}</div>
+    <div class="bio" id="abio">${esc(tx(a, 'bio'))}</div><button class="bmore" data-act="biomore" hidden>Citește tot</button>
     <div class="facts">${a.real ? `<span>Nume real: <b>${esc(a.real)}</b></span>` : ''}<span>Din: <b>${esc(a.from)}</b></span><a href="${a.sp ? 'https://open.spotify.com/artist/' + a.sp : 'https://open.spotify.com/search/' + encodeURIComponent(a.name)}" target="_blank" rel="noopener">Profil Spotify ↗</a></div>
     <div class="astats">
       <div class="kpi"><b>${s.pd}/${s.p}</b><span>proiecte ascultate</span></div>
@@ -522,6 +522,7 @@ function renderArtist() {
   renderList();
   $('#fq').addEventListener('input', e => { view.q = e.target.value; renderList(); });
   favDecor();
+  const bio = $('#abio'); if (bio && bio.scrollHeight > bio.clientHeight + 4) $('[data-act="biomore"]').hidden = false;
 }
 function filt(list) {
   const q = view.q.trim().toLowerCase();
@@ -583,10 +584,10 @@ function openSmall(it) {
   const a = A[it.a], c = st(it.id);
   if (!trkReady(it.a)) loadA(it.a).then(() => { const l = $('.dlg .spb', layer); if (l) l.href = spLink(it); }).catch(() => {});
   const o = openLayer(`<div class="dlg" style="width:min(640px,100%)"><button class="ib x" data-close>${ic.x}</button>
-    <div class="alb" style="grid-template-columns:200px 1fr">
+    <div class="alb smd">
       <div class="bigc">${cover(it, 600)}</div>
       <div><div class="kick">${it.kind === 's' ? 'Single' : 'Featuring'} · ${esc(a.name)}</div>
-        <h2 style="font-size:40px">${esc(it.t)}</h2>
+        <h2>${esc(it.t)}</h2>
         <div class="meta"><span>${it.d ? fmtDate(it.d) : it.y}</span>${it.kind === 'f' ? `<span>al lui ${esc(it.lead)}</span>` : it.w ? `<span>cu ${esc(it.w)}</span>` : ''}${it.alb ? `<span>de pe ${esc(it.alb)}</span>` : ''}${it.sec ? `<span>${fmtSec(it.sec)}</span>` : ''} ${badges(it)}</div>
         <div class="links">${hasPv(it) ? `<button class="btn sm pri" data-play="${esc(it.id)}">${ic.play} Preview 30s</button>` : ''}<a class="btn sm spb" href="${esc(spLink(it))}" target="_blank" rel="noopener">${ic.sp} Deschide în Spotify</a><a class="btn sm ghost" href="#" data-act="fb" data-id="${esc(it.id)}">⚑ Raportează</a></div>
         <div class="panel"><div class="tg ${c.done ? 'on' : ''}" id="sDone"><span class="sw"></span><span>Ascultat</span></div></div>
@@ -836,7 +837,7 @@ function renderStats() {
 }
 
 /* ---------- clasament & tier list ---------- */
-let topMode = 'rank', selTok = null, rankSort = 'pct';
+let topMode = 'rank', selTok = null, rankSort = 'pct', topN = 60;
 function renderTop(mode) {
   topMode = mode;
   const projDone = uq(L.artists.flatMap(a => a.projects.filter(p => done(p.id))));
@@ -845,8 +846,8 @@ function renderTop(mode) {
     ${mode === 'rank' ? `<div class="seg">${[['pct', 'După scor'], ['kept', 'După piese păstrate'], ['date', 'După dată']].map(s => `<button data-rs="${s[0]}" class="${rankSort === s[0] ? 'on' : ''}">${s[1]}</button>`).join('')}</div>` : `<span style="color:var(--mut);font-size:13.5px">Trage albumele în rânduri. Pe telefon: apasă pe album, apoi pe rând.</span>`}</div></section>`;
   if (mode === 'rank') {
     const sorters = { pct: (x, y) => (pct(y) ?? -1) - (pct(x) ?? -1) || (st(y.id).total || y.n || 0) - (st(x.id).total || x.n || 0), kept: (x, y) => (st(y.id).kept || 0) - (st(x.id).kept || 0), date: (x, y) => (st(y.id).date || '').localeCompare(st(x.id).date || '') };
-    const L2 = projDone.slice().sort(sorters[rankSort]);
-    app.innerHTML = head + `<div class="rows toplist" style="max-width:900px">${L2.map((p, i) => { const c = st(p.id), v = pct(p); return `<div class="row" data-open="${esc(p.id)}" style="--c:${A[p.a].color};grid-template-columns:40px 56px 1fr auto auto"><span class="rk" style="font-size:${i < 3 ? 34 : 24}px;color:${i < 3 ? A[p.a].color : 'var(--dim)'}">${i + 1}</span>${p.art ? `<img src="${esc(size(p.art, 160))}" style="width:56px;height:56px" alt="" data-fb="${esc(p.id)}">` : `<span class="ph" style="width:56px;height:56px">${gen(p)}</span>`}<div class="rt"><b>${esc(p.t)}</b><span><span style="color:${A[p.a].color}">${esc(A[p.a].name)}</span> · ${p.y}${c.date ? ' · ascultat ' + fmtDate(c.date) : ''}</span></div><span class="yr">${S.tiers[CK(p.id)] ? `<span class="badge" style="background:${TIERS.find(t => t[0] === S.tiers[CK(p.id)])[1]};color:#000">${S.tiers[CK(p.id)]}</span>` : ''}</span><span class="yr" style="min-width:90px;text-align:right">${c.kept != null ? `${c.kept}/${c.total || p.n} · <b style="color:var(--tx)">${v != null ? Math.round(v * 100) + '%' : ''}</b>` : 'fără scor'}</span></div>`; }).join('')}</div>`;
+    const L2 = projDone.slice().sort(sorters[rankSort]), more = L2.length - topN;
+    app.innerHTML = head + `<div class="rows toplist" style="max-width:900px">${L2.slice(0, topN).map((p, i) => { const c = st(p.id), v = pct(p); return `<div class="row" data-open="${esc(p.id)}" style="--c:${A[p.a].color};grid-template-columns:40px 56px 1fr auto auto"><span class="rk" style="font-size:${i < 3 ? 34 : 24}px;color:${i < 3 ? A[p.a].color : 'var(--dim)'}">${i + 1}</span>${p.art ? `<img src="${esc(size(p.art, 160))}" style="width:56px;height:56px" alt="" data-fb="${esc(p.id)}">` : `<span class="ph" style="width:56px;height:56px">${gen(p)}</span>`}<div class="rt"><b>${esc(p.t)}</b><span><span style="color:${A[p.a].color}">${esc(A[p.a].name)}</span> · ${p.y}${c.date ? ' · ascultat ' + fmtDate(c.date) : ''}</span></div><span class="yr">${S.tiers[CK(p.id)] ? `<span class="badge" style="background:${TIERS.find(t => t[0] === S.tiers[CK(p.id)])[1]};color:#000">${S.tiers[CK(p.id)]}</span>` : ''}</span><span class="yr" style="min-width:90px;text-align:right">${c.kept != null ? `${c.kept}/${c.total || p.n} · <b style="color:var(--tx)">${v != null ? Math.round(v * 100) + '%' : ''}</b>` : 'fără scor'}</span></div>`; }).join('')}</div>${more > 0 ? `<div class="tmore"><button class="btn" data-act="topmore">Arată încă ${Math.min(60, more)} <small>(mai sunt ${more})</small></button></div>` : ''}`;
     return;
   }
   const tok = p => `<div class="tk ${selTok === p.id ? 'sel' : ''}" draggable="true" data-tk="${esc(p.id)}" title="${esc(p.t)} · ${esc(A[p.a].name)}">${p.art ? `<img src="${esc(size(p.art, 160))}" alt="" draggable="false" data-fb="${esc(p.id)}">` : gen(p)}<span class="k">${esc(p.t)}</span></div>`;
@@ -2365,6 +2366,7 @@ function bStart() {
 let bTimer = null;
 function bRound() {
   const R = G.rounds[G.i], p = ITEM[R.p], a = A[p.a], tr = p.tr[R.t];
+  window.scrollTo({ top: 0 });
   app.innerHTML = `<section class="bgame" style="--c:${a.color}">
     <div class="bhud"><span>Runda <b>${G.i + 1}</b>/${G.rounds.length}</span><span class="bpts"><b id="bScore">${G.score.toLocaleString('ro')}</b> puncte</span><span>Serie <b>${G.streak}</b>${G.streak >= 2 ? ' 🔥' : ''}</span><button class="btn sm" data-act="bquit">Ieși</button></div>
     <div class="bstage"><div class="bdisc spin" id="bDisc"><span class="q">?</span></div><div class="btime"><i id="bT"></i></div><p class="bwho">${BL.mode === 'album' ? `Din ce album e piesa asta?` : `Ce piesă e asta? <small>de pe ${esc(p.t)} · ${esc(a.name)}</small>`}</p></div>
@@ -2392,6 +2394,7 @@ function bAnswer(k) {
   $('#bScore').textContent = G.score.toLocaleString('ro');
   if (ok) { const r = $('.bo.good').getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + 20, a.color); }
   $('#bAfter').innerHTML = `<div class="bres ${ok ? 'ok' : 'no'}"><b>${ok ? `Corect! +${pts}` : k < 0 ? 'Timpul a expirat' : 'Nu chiar'}</b><span>„${esc(p.tr[R.t][0])}” de pe <a href="#" data-open="${esc(p.id)}">${esc(p.t)}</a> · ${esc(a.name)}</span><button class="btn pri" data-act="bnext">${G.i + 1 < G.rounds.length ? 'Următoarea →' : 'Vezi rezultatul'}</button></div>`;
+  if (innerWidth <= 760) $('#bAfter').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 function bNext() { if (G.i + 1 < G.rounds.length) { G.i++; bRound(); } else bEnd(); }
 function bEnd() {
@@ -2426,7 +2429,7 @@ document.addEventListener('click', e => {
   const br = t.closest('[data-br]'); if (br) { BL.rounds = +br.dataset.br; return renderBlind(); }
   const ba = t.closest('[data-ba]'); if (ba) { const k = ba.dataset.ba; BL.arts.has(k) ? BL.arts.delete(k) : BL.arts.add(k); if (!BL.arts.size) BL.arts.add(k); return renderBlind(); }
   const go = t.closest('[data-go]'); if (go) { location.hash = go.dataset.go; return; }
-  const rs = t.closest('[data-rs]'); if (rs) { rankSort = rs.dataset.rs; renderTop('rank'); return; }
+  const rs = t.closest('[data-rs]'); if (rs) { rankSort = rs.dataset.rs; topN = 60; renderTop('rank'); return; }
   const act = t.closest('[data-act]');
   if (act) {
     const k = act.dataset.act;
@@ -2445,6 +2448,8 @@ document.addEventListener('click', e => {
     if (k === 'fbartist') { e.preventDefault(); closeLayer(); return needAcc('fb') || openFeedback(null, 'artist'); }
     if (k === 'join') { e.preventDefault(); return onboarding('up', ''); }
     if (k === 'login') { e.preventDefault(); return onboarding('in', ''); }
+    if (k === 'biomore') { const b = $('#abio'); const o = b.classList.toggle('open'); act.textContent = o ? 'Mai puțin' : 'Citește tot'; return; }
+    if (k === 'topmore') { topN += 60; const y = scrollY; renderTop('rank'); scrollTo(0, y); return; }
     if (k === 'gbx') { try { localStorage.setItem('lada-gband-x', '1'); } catch (e2) {} const b = act.closest('.gband'); if (b) b.remove(); return; }
     if (k === 'fblist') { closeLayer(); return openFeedbackList(); }
     if (k === 'recheck') { REMOVED.forEach(it => delete EN[it.id]); saveEN(); closeLayer(); toast('Verific din nou…'); return location.reload(); }
@@ -2506,7 +2511,7 @@ async function onUser(u, ev) {
   const was = USER && USER.id;
   USER = u || null;
   AUTHK = true;
-  if (!USER) { const out = !!was; PROF = null; ADMIN = false; FR = []; FEED = null; frBadge(); S = fresh(); snap(); nav(''); refresh(); if (out) { toast('Ai ieșit din cont'); route(); } return; }
+  if (!USER) { const out = !!was; if (!out) return; PROF = null; ADMIN = false; FR = []; FEED = null; frBadge(); S = fresh(); snap(); nav(''); refresh(); if (out) { toast('Ai ieșit din cont'); route(); } return; }
   if (was !== USER.id) {
     loadState(); if ($('.onb', layer)) { layer.innerHTML = ''; document.body.style.overflow = ''; }
     if (ev === 'SIGNED_IN') backGo();

@@ -89,7 +89,7 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 ├── animate/                animated covers
 ├── discografie/            static artist pages for search engines
 ├── api/                    Vercel functions: profile previews (/u/username) and share cards
-├── fonts/                  fonts used by the share cards
+├── fonts/                  self-hosted site fonts (woff2 + fonts.css) and the TTFs used by the share cards
 ├── confidentialitate.html  privacy policy
 ├── llms.txt                site description for AI assistants
 ├── sql/                    Supabase tables, access rules and functions
