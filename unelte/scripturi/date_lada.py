@@ -2,7 +2,7 @@
 
   unelte/date/lada.json      master (tot: proiecte, piese, preview-uri, texte). Aici se fac modificările.
   data.js                    index mic, încărcat la fiecare vizită (fără liste de piese și preview-uri)
-  date/<artist>.<hash>.json  piesele și preview-urile unui artist, încărcate doar când intri pe el
+  date/<artist>.<hash>.json  piesele, preview-urile, link-urile și biografia unui artist, încărcate doar când intri pe el
   date/piese.<hash>.json     doar titlurile pieselor, pentru căutare
 
 Rulare (din folderul site-ului):  python unelte/scripturi/date_lada.py
@@ -38,9 +38,13 @@ def split(d):
     ix = copy.deepcopy(d)
     files, ver, titles = {}, {}, {}
     for a in ix['artists']:
-        ch = {'t': {}, 'p': {}}
+        ch = {'t': {}, 'p': {}, 'x': {}, 'a': {}}
+        for f in ('bio', 'bio_en', 'moments', 'moments_en'):  # textele artistului: doar pe pagina lui
+            if f in a: ch['a'][f] = a.pop(f)
         for k in KINDS:
             for it in a.get(k, []):
+                x = {f: it.pop(f) for f in ('sp', 'am') if it.get(f)}  # link-urile: doar la album / single deschis
+                if x: ch['x'][it['id']] = x
                 tr = it.pop('tr', None)
                 pv = it.pop('pv', None)
                 if tr:

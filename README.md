@@ -9,9 +9,9 @@ Think Letterboxd for music, but without public ratings or reviews: what you list
 
 [**🎧 Open the site →**](https://lada-cu-discografii.vercel.app) · [Privacy](https://lada-cu-discografii.vercel.app/confidentialitate.html) · [All discographies](https://lada-cu-discografii.vercel.app/discografie)
 
-![Artists](https://img.shields.io/badge/artists-31-5fd4ff?style=flat-square)
-![Entries](https://img.shields.io/badge/entries-2451-a47bff?style=flat-square)
-![Tracks](https://img.shields.io/badge/tracks-8489-7ee08a?style=flat-square)
+![Artists](https://img.shields.io/badge/artists-76-5fd4ff?style=flat-square)
+![Entries](https://img.shields.io/badge/entries-5445-a47bff?style=flat-square)
+![Tracks](https://img.shields.io/badge/tracks-16040-7ee08a?style=flat-square)
 ![Genres](https://img.shields.io/badge/genres-hip--hop%20·%20rap%20·%20trap-f5b14c?style=flat-square)
 ![Made in Romania](https://img.shields.io/badge/made%20in-Romania-002B7F?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
@@ -56,7 +56,7 @@ Most music sites put a community average next to every album and a wall of publi
 
 ## Artists
 
-Yeat · Don Toliver · Drake · Future · ian · Zukenee · YoungBoy Never Broke Again · Travis Scott · Eminem · Lil Wayne · J. Cole · 21 Savage · Lil Baby · Lil Uzi Vert · A$AP Rocky · Playboi Carti · Young Thug · Gunna · Kendrick Lamar · A Boogie Wit da Hoodie · Tyler, The Creator · JID · Baby Keem · Kanye West · 50 Cent · JAY-Z · MF DOOM · 2Pac · Snoop Dogg · Ice Cube · Dr. Dre
+Yeat · Don Toliver · Drake · Future · ian · Zukenee · YoungBoy Never Broke Again · Travis Scott · Eminem · Lil Wayne · J. Cole · 21 Savage · Lil Baby · Lil Uzi Vert · A$AP Rocky · Playboi Carti · Young Thug · Gunna · Kendrick Lamar · A Boogie Wit da Hoodie · Tyler, The Creator · JID · Baby Keem · Kanye West · 50 Cent · JAY-Z · MF DOOM · 2Pac · Snoop Dogg · Ice Cube · Dr. Dre · T.I. · Gucci Mane · Rick Ross · Kid Cudi · Wiz Khalifa · Soulja Boy · Flo Rida · Nas · Ludacris · Lil Jon · Jeezy · Nelly · DMX · Nardo Wick · BigXthaPlug · Veeze · Cash Cobain · Ken Carson · EsDeeKid · Central Cee · OsamaSon · Rich Amiri · Destroy Lonely · DDG · Che · NLE Choppa · GloRilla · Migos · Quavo · Offset · Takeoff · Pusha T · Chief Keef · Kodak Black · Juice WRLD · Childish Gambino · Denzel Curry · Polo G · Roddy Ricch · Mac Miller · Nicki Minaj · G-Eazy · Big Sean · Chance the Rapper · Ski Mask The Slump God
 
 Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe editions, singles and features, with covers, tracklists and 30-second previews. A shared project (like *Watch The Throne*) counts once, even if it appears under both artists.
 

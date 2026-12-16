@@ -37,6 +37,8 @@ function loadA(k) {
   const p = fetch(`date/${k}.${L.v[k]}.json`).then(r => { if (!r.ok) throw new Error('net'); return r.json(); }).then(j => {
     for (const id in j.t) if (ITEM[id]) ITEM[id].tr = j.t[id];
     for (const id in j.p) if (ITEM[id]) ITEM[id].pv = j.p[id];
+    for (const id in j.x || {}) if (ITEM[id]) Object.assign(ITEM[id], j.x[id]);
+    if (j.a && A[k]) Object.assign(A[k], j.a);
     p.ok = true;
   }).catch(e => { delete TRK[k]; throw e; });
   return TRK[k] = p;
@@ -334,7 +336,7 @@ function route() {
     setTitle(h);
     countUp();
   };
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(go); else go();
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const vt = document.startViewTransition(go); vt.ready.catch(() => {}); vt.finished.catch(() => {}); } else go(); // tranziția sărită la navigare rapidă nu e o eroare
 }
 window.addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && USER && PROF && Date.now() - frT > 60000) loadFriends(); });
@@ -430,7 +432,12 @@ function renderHome() {
 
 /* ---------- artist ---------- */
 function renderArtist() {
-  if (view.artist) loadA(view.artist).catch(() => {});
+  if (view.artist && !trkReady(view.artist)) { // biografia, link-urile și piesele vin din fișierul artistului
+    const k = view.artist;
+    app.innerHTML = '<div class="ldg" role="status" aria-label="Se încarcă"><span></span><span></span><span></span></div>';
+    loadA(k).then(() => { if (view.artist === k && location.hash.startsWith('#/a/' + k)) renderArtist(); }, () => { if (view.artist === k) app.innerHTML = `<div class="ldg err"><p>Nu am putut încărca datele. Ești online?</p><button class="btn pri" data-act="retry">Încearcă din nou</button></div>`; });
+    return;
+  }
   const a = A[view.artist]; nav(a.key); accent(a.color);
   const s = aStats(a);
   const wall = a.projects.concat(a.singles).filter(p => p.art).slice(0, 24);
@@ -518,6 +525,7 @@ function openItem(id) {
 }
 function openSmall(it) {
   const a = A[it.a], c = st(it.id);
+  if (!trkReady(it.a)) loadA(it.a).then(() => { const l = $('.dlg .spb', layer); if (l) l.href = spLink(it); }).catch(() => {});
   const o = openLayer(`<div class="dlg" style="width:min(640px,100%)"><button class="ib x" data-close>${ic.x}</button>
     <div class="alb" style="grid-template-columns:200px 1fr">
       <div class="bigc">${cover(it, 600)}</div>
@@ -1946,7 +1954,7 @@ function setTheme(t) {
 function toggleTheme() {
   const nt = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
   const sw = () => setTheme(nt);
-  if (document.startViewTransition) document.startViewTransition(sw); else sw();
+  if (document.startViewTransition) { const vt = document.startViewTransition(sw); vt.ready.catch(() => {}); vt.finished.catch(() => {}); } else sw();
 }
 setTheme((() => { try { return localStorage.getItem('lada-theme'); } catch (e) { return null; } })() || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
 
