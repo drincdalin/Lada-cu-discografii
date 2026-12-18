@@ -268,10 +268,18 @@ function gStats() {
 }
 
 /* ---------- nav & router ---------- */
+// pe laptopuri (1280–1440 px) meniul nu încăpea și „Prieteni” ieșea din ecran: strângem antetul în trepte până încape
+function navFit() {
+  const hd = $('#top'), n = $('#nav'); if (!hd || !n || innerWidth <= 760) { hd && hd.classList.remove('t1', 't2', 't3', 't4', 't5'); return; }
+  hd.classList.add('fit'); hd.classList.remove('t1', 't2', 't3', 't4', 't5');
+  for (const t of ['t1', 't2', 't3', 't4', 't5']) { if (n.scrollWidth - n.clientWidth <= 1) break; hd.classList.add(t); }
+  void n.offsetWidth; hd.classList.remove('fit');
+  if (hd.classList.contains('t5')) { const on = $('#nav .on'); if (on) n.scrollLeft = Math.max(0, on.offsetLeft - n.clientWidth / 2); }
+}
 function nav(cur) {
   const ca = A[cur];
   $('#nav').innerHTML = `<a href="#/" class="${cur === 'home' ? 'on' : ''}">Acasă</a>
-    <button class="nl ${ca ? 'on' : ''}" data-act="artists" style="--c:${ca ? ca.color : 'var(--tx)'}">${ca ? `<span class="dot"></span>${esc(ca.name)}` : 'Artiști'}<svg viewBox="0 0 24 24" class="cv"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="nl ${ca ? 'on' : ''}" data-act="artists" style="--c:${ca ? ca.color : 'var(--tx)'}">${ca ? `<span class="dot"></span><span class="nn">${esc(ca.name)}</span>` : 'Artiști'}<svg viewBox="0 0 24 24" class="cv"><path d="m6 9 6 6 6-6"/></svg></button>
     <a href="#/stats" class="${cur === 'stats' ? 'on' : ''}">Statistici</a>
     <a href="#/top" class="${cur === 'top' ? 'on' : ''}">Clasament</a>
     <a href="#/vs" class="${cur === 'vs' ? 'on' : ''}">Comparații</a>
@@ -286,6 +294,7 @@ function nav(cur) {
     <a href="#/top" class="${cur === 'top' ? 'on' : ''}"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Clasament</span></a>
     <button data-act="more" class="${more ? 'on' : ''}"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><i class="frn"></i><span>${more ? ({ stats: 'Statistici', vs: 'Comparații', blind: 'Blind test', insigne: 'Insigne', prieteni: 'Prieteni', profile: 'Profil' })[cur] : 'Mai mult'}</span></button>`;
   setTimeout(frBadge, 0);
+  requestAnimationFrame(navFit);
   const m = me();
   $('#bMe').classList.toggle('guest', !m);
   $('#bMe').title = m ? 'Contul tău' : 'Intră în cont sau fă-ți unul';
@@ -325,6 +334,7 @@ function route() {
     if (!location.hash.startsWith('#/blind')) { bau.pause(); clearInterval(bTimer); G = null; }
     if (layer.innerHTML && !$('[data-keep], .onb.pedit-o', layer)) { layer.innerHTML = ''; document.body.style.overflow = ''; dlgId = null; }
     window.scrollTo({ top: 0 });
+    app.onclick = null; // profilul și prietenii își pun handler-ul pe #app; altfel rămânea activ pe alte pagini și bloca bifele din „Alege-mi”
     document.body.dataset.page = h[0] || 'home';
     if (h[0] === 'a' && A[h[1]]) { if (view.artist !== h[1]) view = { artist: h[1], tab: h[2] || 'p', filt: 'all', q: '' }; else view.tab = h[2] || 'p'; renderArtist(); }
     else if (h[0] === 'al' && ITEM[decodeURIComponent(h[1] || '')]) { const id = decodeURIComponent(h[1]); nav(ITEM[id].a); accent(A[ITEM[id].a].color); whenReady([ITEM[id].a], () => renderAlbum(id)); }
@@ -687,7 +697,7 @@ function pickSection() {
       <div class="pk-ah"><b>Din ce artiști</b><em id="pLeft">${left} proiecte nebifate</em></div>
       <div class="pk-asel"><button type="button" class="pk-ab" id="pAB" aria-expanded="false"><span class="pk-dots" id="pAD"></span><span class="pk-as" id="pAS"></span><svg viewBox="0 0 24 24" class="cv"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="pk-pop" id="pPop" hidden><div class="pk-ph"><input id="pAQ" placeholder="Caută un artist…" autocomplete="off"><button type="button" class="chip" data-pall>Toți</button><button type="button" class="chip" data-pclr>Niciunul</button></div>
-        <div class="pk-list">${L.artists.map(a => `<label class="pk-it" data-n="${esc(a.name.toLowerCase())}" style="--c:${a.color}"><input type="checkbox" data-pa="${a.key}" ${pickSet.arts.has(a.key) ? 'checked' : ''}><i></i><span>${esc(a.name)}</span></label>`).join('')}</div>
+        <div class="pk-list">${L.artists.map(a => `<label class="pk-it" data-n="${esc(a.name.toLowerCase())}" style="--c:${a.color}"><input type="checkbox" data-pk="${a.key}" ${pickSet.arts.has(a.key) ? 'checked' : ''}><i></i><span>${esc(a.name)}</span></label>`).join('')}</div>
         <div class="pk-pf"><button type="button" class="btn sm pri" id="pDone">Gata</button></div></div></div>
       <button class="btn pri big" id="pGo">${ic.play} Învârte discul</button>
     </div>
@@ -700,7 +710,7 @@ function bindPick(o) {
     const n = uq(L.artists.filter(a => pickSet.arts.has(a.key)).flatMap(a => a.projects)).filter(p => !done(p.id) && p.min && p.av !== 'uk').length;
     const sel = L.artists.filter(a => pickSet.arts.has(a.key));
     $('#pLeft', sec).textContent = sel.length ? n + ' proiecte nebifate' : 'alege cel puțin un artist';
-    $$('[data-pa]', sec).forEach(b => { b.checked = pickSet.arts.has(b.dataset.pa); });
+    $$('[data-pk]', sec).forEach(b => { b.checked = pickSet.arts.has(b.dataset.pk); });
     $('#pAS', sec).textContent = !sel.length ? 'Niciun artist ales' : sel.length === L.artists.length ? `Toți artiștii (${sel.length})` : sel.length <= 2 ? sel.map(a => a.name).join(', ') : `${sel.slice(0, 2).map(a => a.name).join(', ')} +${sel.length - 2}`;
     $('#pAD', sec).innerHTML = sel.slice(0, 5).map(a => `<i style="--c:${a.color}"></i>`).join('');
   };
@@ -709,12 +719,12 @@ function bindPick(o) {
   ab.onclick = () => openPop(pop.hidden);
   $('#pDone', sec).onclick = () => openPop(false);
   $('#pAQ', sec).oninput = e => { const v = e.target.value.trim().toLowerCase(); $$('.pk-it', sec).forEach(x => x.hidden = !!v && !x.dataset.n.includes(v)); };
-  $('#pAQ', sec).onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); openPop(false); } if (e.key === 'Enter') { const f = $$('.pk-it', sec).find(x => !x.hidden); if (f) { const k = $('input', f).dataset.pa; pickSet.arts.has(k) ? pickSet.arts.delete(k) : pickSet.arts.add(k); upd(); } } };
+  $('#pAQ', sec).onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); openPop(false); } if (e.key === 'Enter') { const f = $$('.pk-it', sec).find(x => !x.hidden); if (f) { const k = $('input', f).dataset.pk; pickSet.arts.has(k) ? pickSet.arts.delete(k) : pickSet.arts.add(k); upd(); } } };
   if (!bindPick.doc) { bindPick.doc = 1; document.addEventListener('click', e => { const p = $('#pPop'); if (p && !p.hidden && !e.target.closest('.pk-asel')) { p.hidden = true; $('#pAB') && $('#pAB').setAttribute('aria-expanded', false); } }); }
   const setM = m => { pickSet.mins = m; $('#pM', sec).textContent = m; $('#pR', sec).value = m; $$('[data-pm]', sec).forEach(b => b.classList.toggle('on', +b.dataset.pm === m)); };
   $('#pR', sec).oninput = e => setM(+e.target.value);
   $$('[data-pm]', sec).forEach(b => b.onclick = () => setM(+b.dataset.pm));
-  $$('[data-pa]', sec).forEach(b => b.onchange = () => { const k = b.dataset.pa; b.checked ? pickSet.arts.add(k) : pickSet.arts.delete(k); upd(); });
+  $$('[data-pk]', sec).forEach(b => b.onchange = () => { const k = b.dataset.pk; b.checked ? pickSet.arts.add(k) : pickSet.arts.delete(k); upd(); });
   $('[data-pall]', sec).onclick = e => { e.preventDefault(); L.artists.forEach(a => pickSet.arts.add(a.key)); upd(); };
   $('[data-pclr]', sec).onclick = e => { e.preventDefault(); pickSet.arts.clear(); upd(); };
   $('#pGo', sec).onclick = () => { if (!pickSet.arts.size) { openPop(true); return toast('Alege cel puțin un artist'); } openPop(false); spin(sec); };
@@ -847,7 +857,7 @@ function renderTop(mode) {
   if (mode === 'rank') {
     const sorters = { pct: (x, y) => (pct(y) ?? -1) - (pct(x) ?? -1) || (st(y.id).total || y.n || 0) - (st(x.id).total || x.n || 0), kept: (x, y) => (st(y.id).kept || 0) - (st(x.id).kept || 0), date: (x, y) => (st(y.id).date || '').localeCompare(st(x.id).date || '') };
     const L2 = projDone.slice().sort(sorters[rankSort]), more = L2.length - topN;
-    app.innerHTML = head + `<div class="rows toplist" style="max-width:900px">${L2.slice(0, topN).map((p, i) => { const c = st(p.id), v = pct(p); return `<div class="row" data-open="${esc(p.id)}" style="--c:${A[p.a].color};grid-template-columns:40px 56px 1fr auto auto"><span class="rk" style="font-size:${i < 3 ? 34 : 24}px;color:${i < 3 ? A[p.a].color : 'var(--dim)'}">${i + 1}</span>${p.art ? `<img src="${esc(size(p.art, 160))}" style="width:56px;height:56px" alt="" data-fb="${esc(p.id)}">` : `<span class="ph" style="width:56px;height:56px">${gen(p)}</span>`}<div class="rt"><b>${esc(p.t)}</b><span><span style="color:${A[p.a].color}">${esc(A[p.a].name)}</span> · ${p.y}${c.date ? ' · ascultat ' + fmtDate(c.date) : ''}</span></div><span class="yr">${S.tiers[CK(p.id)] ? `<span class="badge" style="background:${TIERS.find(t => t[0] === S.tiers[CK(p.id)])[1]};color:#000">${S.tiers[CK(p.id)]}</span>` : ''}</span><span class="yr" style="min-width:90px;text-align:right">${c.kept != null ? `${c.kept}/${c.total || p.n} · <b style="color:var(--tx)">${v != null ? Math.round(v * 100) + '%' : ''}</b>` : 'fără scor'}</span></div>`; }).join('')}</div>${more > 0 ? `<div class="tmore"><button class="btn" data-act="topmore">Arată încă ${Math.min(60, more)} <small>(mai sunt ${more})</small></button></div>` : ''}`;
+    app.innerHTML = head + `<div class="rows toplist rankl">${L2.slice(0, topN).map((p, i) => { const c = st(p.id), v = pct(p); return `<div class="row" data-open="${esc(p.id)}" style="--c:${A[p.a].color};grid-template-columns:40px 56px 1fr auto auto"><span class="rk" style="font-size:${i < 3 ? 34 : 24}px;color:${i < 3 ? A[p.a].color : 'var(--dim)'}">${i + 1}</span>${p.art ? `<img src="${esc(size(p.art, 160))}" style="width:56px;height:56px" alt="" data-fb="${esc(p.id)}">` : `<span class="ph" style="width:56px;height:56px">${gen(p)}</span>`}<div class="rt"><b>${esc(p.t)}</b><span><span style="color:${A[p.a].color}">${esc(A[p.a].name)}</span> · ${p.y}${c.date ? ' · ascultat ' + fmtDate(c.date) : ''}</span></div><span class="yr">${S.tiers[CK(p.id)] ? `<span class="badge" style="background:${TIERS.find(t => t[0] === S.tiers[CK(p.id)])[1]};color:#000">${S.tiers[CK(p.id)]}</span>` : ''}</span><span class="yr" style="min-width:90px;text-align:right">${c.kept != null ? `${c.kept}/${c.total || p.n} · <b style="color:var(--tx)">${v != null ? Math.round(v * 100) + '%' : ''}</b>` : 'fără scor'}</span></div>`; }).join('')}</div>${more > 0 ? `<div class="tmore"><button class="btn" data-act="topmore">Arată încă ${Math.min(60, more)} <small>(mai sunt ${more})</small></button></div>` : ''}`;
     return;
   }
   const tok = p => `<div class="tk ${selTok === p.id ? 'sel' : ''}" draggable="true" data-tk="${esc(p.id)}" title="${esc(p.t)} · ${esc(A[p.a].name)}">${p.art ? `<img src="${esc(size(p.art, 160))}" alt="" draggable="false" data-fb="${esc(p.id)}">` : gen(p)}<span class="k">${esc(p.t)}</span></div>`;
@@ -1808,6 +1818,7 @@ async function renderProfile(uname) {
     ${!USER ? `<div class="pcta"><span>Și tu poți avea lada ta: bifezi albume, faci tier list, deblochezi insigne.</span><button class="btn pri sm" data-pa="join">Fă-ți cont gratuit</button></div>` : ''}
     ${body}</section>`;
   app.onclick = async e => {
+    if (!location.hash.startsWith('#/u/')) return;
     const fb = e.target.closest('[data-fa]');
     if (fb) { e.preventDefault(); fb.disabled = true; await frAct(fb.dataset.fa, fb.dataset.fid, fb.dataset.fu); return renderProfile(P.username); }
     const b = e.target.closest('[data-pa]'); if (!b) return; e.preventDefault();
@@ -1931,6 +1942,7 @@ async function renderFriends() {
   };
   draw();
   app.onclick = async e => {
+    if (!location.hash.startsWith('#/prieteni')) return;
     if (e.target.closest('[data-fmore]')) { feedN = Math.min(20, feedN + 5); $('#fdx').innerHTML = feedHtml(); return; }
     const b = e.target.closest('[data-fa]'); if (!b) return; e.preventDefault();
     if (b.dataset.fa === 'copy') { try { await navigator.clipboard.writeText(profLink(PROF.username)); toast('Link copiat'); } catch (err) { prompt('Copiază link-ul:', profLink(PROF.username)); } return; }
@@ -2016,9 +2028,13 @@ function bindLb(root) {
 async function homeFriends() { // secțiunea „Ce ascultă prietenii” de pe Acasă
   const box = $('#homefr'); if (!box || !USER || !PROF) return;
   await loadFeed(); if (!$('#homefr')) return;
-  const ev = feedEvents(4);
+  const ev = feedEvents(8);
   if (!ev.length) { box.innerHTML = ''; return; }
   box.innerHTML = `<h2 class="sec">Ce ascultă prietenii <a class="more" href="#/prieteni">tot feed-ul →</a></h2><div class="feed hf">${ev.map(evHtml).join('')}</div>`;
+  // fără rând început și lăsat gol: păstrăm doar rânduri pline (2 cel mult), oricâte coloane are ecranul
+  const g = $('.feed.hf', box), cols = getComputedStyle(g).gridTemplateColumns.split(' ').length, n = g.children.length;
+  const keep = cols <= 1 ? Math.min(n, 4) : n <= cols ? n : Math.min(cols * 2, n - n % cols);
+  [...g.children].slice(keep).forEach(x => x.remove());
 }
 async function albumFriends(id) {
   const box = $('#alfr'); if (!box || !USER || !PROF) return;
@@ -2505,7 +2521,8 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('storage', e => { if (me() && e.key === ckey() && e.newValue) { try { S = norm(JSON.parse(e.newValue)); snap(); refresh(); } catch (err) {} } });
 
-let rzT, rzW = innerWidth; addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (innerWidth === rzW) return; rzW = innerWidth; /* pe telefon bara de adrese schimbă doar înălțimea: nu redesenăm, altfel dispare rezultatul de la „Alege-mi” */ if (document.body.dataset.page === 'home' && !layer.innerHTML && !($('#pOut') && $('#pOut').innerHTML) && !($('#pPop') && !$('#pPop').hidden)) { const y = scrollY; renderHome(); scrollTo(0, y); } }, 300); });
+if (document.fonts) document.fonts.ready.then(navFit);
+let rzT, rzW = innerWidth; addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { navFit(); if (innerWidth === rzW) return; rzW = innerWidth; /* pe telefon bara de adrese schimbă doar înălțimea: nu redesenăm, altfel dispare rezultatul de la „Alege-mi” */ if (document.body.dataset.page === 'home' && !layer.innerHTML && !($('#pOut') && $('#pOut').innerHTML) && !($('#pPop') && !$('#pPop').hidden)) { const y = scrollY; renderHome(); scrollTo(0, y); } }, 300); });
 route();
 async function onUser(u, ev) {
   const was = USER && USER.id;

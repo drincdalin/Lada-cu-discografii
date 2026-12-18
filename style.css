@@ -1063,7 +1063,7 @@ body[data-page=home] .kpis{margin-bottom:0}
 #tabbar .frn{position:absolute;margin:0;transform:translate(12px,-14px)}
 #tabbar>*{position:relative}
 .shg a{position:relative}.shg .frn{position:absolute;top:12px;right:12px}
-.frs{padding:34px 0 10px;max-width:980px}
+.frs{padding:34px 0 10px;max-width:1240px}
 .pgt{font:clamp(48px,8vw,96px)/.9 var(--disp);text-transform:uppercase;margin:0 0 8px}
 .pgd{color:var(--mut);margin:0 0 22px;max-width:640px}
 .frsr input{width:100%;background:var(--inp);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--tx);font:600 16px var(--ui);outline:0}
@@ -1248,7 +1248,7 @@ h2.sec .more{font:700 13px var(--ui);text-transform:none;color:var(--ac);margin-
 
 /* editare profil: culoare, favorite, Instagram */
 div.pf>span{display:block;margin-bottom:8px}
-.pcol{display:flex;flex-wrap:wrap;gap:8px}
+.pcol{display:grid;grid-template-columns:repeat(7,34px);justify-content:space-between;gap:10px 8px;max-width:340px}
 .pcol .cs{width:34px;height:34px;border-radius:50%;border:0;background:var(--sw);cursor:pointer;box-shadow:inset 0 0 0 1px #0003;position:relative;padding:0}
 .pcol .cs.on{box-shadow:0 0 0 3px var(--surf),0 0 0 5px var(--sw)}
 .pcol .cs.cust{background:conic-gradient(#ff5a6e,#ffd84c,#7ee08a,#5fd4ff,#c08cff,#ff5a6e);overflow:hidden}
@@ -1429,4 +1429,23 @@ button,a,label,[data-act],[data-tick],[data-open]{touch-action:manipulation}
   #bAfter{scroll-margin-bottom:calc(var(--tbh, 70px) + 24px)}
   /* liste lungi: telefonul desenează doar ce e pe ecran */
   .bgrid,.artb,#list .grid,#list .rows,.toplist,.pcol2{content-visibility:auto;contain-intrinsic-size:auto 900px}
+}
+
+/* ---------- desktop: antet care se strânge pe laptopuri (navFit în app.js) ---------- */
+#top.fit *{transition:none!important}
+@media (min-width:761px){
+  #top.t1{gap:12px}#top.t1 #nav{gap:1px}#top.t1 #nav a,#top.t1 #nav .nl{padding:7px 9px}
+  #top.t2 .me .nm{display:none}#top.t2 .me{padding:0 4px}
+  #top.t2 #bPick span{display:none}
+  #top.t3 .brand .bt b{display:none}
+  #top.t3 #nav .nl .nn{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #top.t4 #nav a,#top.t4 #nav .nl{padding:6px 7px;font-size:12.5px}#top.t4 .brand .bt{display:none}#top.t4 #bTheme{display:none}
+  #top.t5 #nav{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}
+}
+
+/* ---------- desktop: clasament pe două coloane când e loc ---------- */
+.rankl{max-width:900px}
+@media (min-width:1240px){
+  .rankl{display:block;max-width:none;columns:2;column-gap:34px}
+  .rankl>.row{break-inside:avoid;margin-bottom:4px}
 }
