@@ -68,6 +68,7 @@ tx = lambda o, k, L: (o.get(k + '_en') or o.get(k)) if L == 'en' else o.get(k)  
 def head(title, desc, path, ld, color='#5fd4ff', img='/og.png', L='ro', alt=None):
     url = SITE + path
     T = TX[L]
+    if img == '/og.png' and L == 'en': img = '/og-en.png'
     if '@graph' in ld and not any(n.get('@id') == PERSON['@id'] for n in ld['@graph']): ld['@graph'].append(PERSON)
     # alt = adresa aceleiași pagini în cealaltă limbă (pentru hreflang și butonul de limbă)
     ro_u, en_u = (path, alt) if L == 'ro' else (alt, path)
@@ -540,6 +541,7 @@ bm = re.search(r'([a-zăâîșț]+)\s+(\d{4})', str(D.get('built', '')), re.I)
 if bm and bm.group(1).lower() in RM:
     en = re.sub(r'<span id="fdate">.*?</span>', f'<span id="fdate">Data from Spotify plus my own research, updated {EM[RM.index(bm.group(1).lower())]} {bm.group(2)}.</span>', en, count=1)
 en = en.replace('<a href="/discografie" data-t>', '<a href="/discography" data-t>')
+en = en.replace(f'{SITE}/og.png', f'{SITE}/og-en.png')
 open(os.path.join(ROOT, 'en.html'), 'w', encoding='utf-8').write(en)
 llms = [f'# Lada cu discografii', '', f'> {FAQ[0][1]}', '',
         f'Site: {SITE}/  ·  Creat de: Luca Zima ({AUTHOR_URL}), România  ·  Genuri: hip-hop, rap, trap  ·  Limbi: română și engleză ({SITE}/en)  ·  Gratuit', '',

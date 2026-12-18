@@ -275,6 +275,9 @@ kbd{font:700 11px var(--ui);padding:2px 6px;border-radius:5px;border:1px solid #
 .hb{display:grid;grid-template-columns:110px 1fr 70px;gap:12px;align-items:center;margin:10px 0;font-weight:700;font-size:13.5px}
 .hb .bar{height:12px}
 .hb span:last-child{text-align:right;color:var(--mut)}
+.hbl:not(.open) .hb.hx{display:none}
+.hbm{display:flex;justify-content:center;margin:14px 0 2px}
+.hbm.mob{display:none}
 .chart{width:100%;overflow-x:auto}
 .chart svg{width:100%;height:auto;stroke:none;display:block}
 .chart text{fill:var(--mut);font:600 11px var(--ui)}
@@ -345,6 +348,8 @@ kbd{font:700 11px var(--ui);padding:2px 6px;border-radius:5px;border:1px solid #
   #player{grid-template-columns:44px 1fr auto;gap:10px;bottom:8px}#player img{width:44px;height:44px}
   #plPrev,#plAM{display:none}
   .hb{grid-template-columns:84px 1fr 54px}
+  .hbl:not(.open) .hb.hxm{display:none}
+  .hbm.mob{display:flex}
   .ltr{grid-template-columns:70px 1fr}.axis{margin-left:82px}
   .tier{grid-template-columns:54px 1fr}.tier .lb{font-size:32px}
   .tk,.tk img,.tk svg{width:62px;height:62px}

@@ -812,7 +812,12 @@ function goTo(id) {
 
 /* ---------- statistici ---------- */
 function bars(rows, c) {
-  return rows.map(r => `<div class="hb"><span style="color:${r.c || c}">${esc(r.l)}</span><div class="bar" style="--c:${r.c || c}"><i style="width:${Math.max(0, Math.min(100, r.v * 100))}%"></i></div><span>${esc(r.t)}</span></div>`).join('');
+  return rows.map(r => `<div class="hb${r.x ? ' ' + r.x : ''}"><span style="color:${r.c || c}">${esc(r.l)}</span><div class="bar" style="--c:${r.c || c}"><i style="width:${Math.max(0, Math.min(100, r.v * 100))}%"></i></div><span>${esc(r.t)}</span></div>`).join('');
+}
+// listă de artiști scurtă: primii 8 (5 pe telefon), restul sub „Arată toți”
+function barsMore(rows) {
+  const out = rows.map((r, i) => Object.assign({}, r, { x: i >= 8 ? 'hx' : i >= 5 ? 'hxm' : '' }));
+  return bars(out) + (rows.length > 5 ? `<div class="hbm${rows.length > 8 ? '' : ' mob'}"><button class="btn" data-act="hbmore" aria-expanded="false">${_t('Arată toți ({n})', { n: rows.length })}</button></div>` : '');
 }
 function renderStats() {
   const g = gStats();
@@ -838,6 +843,13 @@ function renderStats() {
   const longest = projDone.filter(p => p.min).sort((x, y) => y.min - x.min)[0];
   const shortTodo = uq(L.artists.flatMap(a => a.projects)).filter(p => !done(p.id) && p.min).sort((x, y) => x.min - y.min)[0];
   const typeCnt = {}; projDone.forEach(p => typeCnt[p.ty] = (typeCnt[p.ty] || 0) + 1);
+  // artiștii cu progres primii, de la cel mai departe; apoi restul, alfabetic
+  const AS = L.artists.map(a => ({ a, s: aStats(a) }));
+  const byName = (x, y) => x.a.name.localeCompare(y.a.name);
+  const byProg = AS.slice().sort((x, y) => (y.s.p ? y.s.pd / y.s.p : 0) - (x.s.p ? x.s.pd / x.s.p : 0) || y.s.pd - x.s.pd || byName(x, y))
+    .map(({ a, s }) => ({ l: a.name, v: s.p ? s.pd / s.p : 0, t: `${s.pd}/${s.p}`, c: a.color }));
+  const byAvg = AS.slice().sort((x, y) => (y.s.avg ?? -1) - (x.s.avg ?? -1) || byName(x, y))
+    .map(({ a, s }) => ({ l: a.name, v: s.avg || 0, t: s.avg != null ? Math.round(s.avg * 100) + '%' : '—', c: a.color }));
   app.innerHTML = `<section style="padding:40px 0 10px"><h1 style="font:clamp(52px,8vw,96px)/.9 var(--disp);text-transform:uppercase;margin:0">${_t('Statistici')}</h1><p style="color:var(--mut);margin:10px 0 24px">${_t('Calculate din bifele și scorurile tale. Minutele vin din duratele oficiale ale pieselor.')}</p></section>
   <div class="kpis">
     <div class="kpi"><b>${g.pd}/${g.p}</b><span>${_t('proiecte ascultate ({p}%)', { p: Math.round(g.pd / g.p * 100) })}</span></div>
@@ -846,8 +858,8 @@ function renderStats() {
     <div class="kpi"><b>${g.sd + g.fd}</b><span>${_t('single-uri și featuring-uri bifate')}</span></div>
   </div>
   <div class="sgrid">
-    <div class="box"><h3>${_t('Progres pe artist')}</h3><p class="d">${_t('Proiecte ascultate din discografie')}</p>${bars(L.artists.map(a => { const s = aStats(a); return { l: a.name, v: s.p ? s.pd / s.p : 0, t: `${s.pd}/${s.p}`, c: a.color }; }))}</div>
-    <div class="box"><h3>${_t('Scor mediu pe artist')}</h3><p class="d">${_t('Media „păstrate/total” la proiectele cu scor')}</p>${bars(L.artists.map(a => { const s = aStats(a); return { l: a.name, v: s.avg || 0, t: s.avg != null ? Math.round(s.avg * 100) + '%' : '—', c: a.color }; }))}</div>
+    <div class="box hbl"><h3>${_t('Progres pe artist')}</h3><p class="d">${_t('Proiecte ascultate din discografie. Sus sunt artiștii la care ai ajuns cel mai departe.')}</p>${barsMore(byProg)}</div>
+    <div class="box hbl"><h3>${_t('Scor mediu pe artist')}</h3><p class="d">${_t('Media „păstrate/total” la proiectele cu scor. Sus sunt cei cu cel mai mare scor.')}</p>${barsMore(byAvg)}</div>
     <div class="box e"><h3>${_t('Lună de lună')}</h3><p class="d">${_t('Ore ascultate pe lună, pe ultimele 12 luni (doar proiectele cu dată). Fiecare bucată e un album; ține mouse-ul pe ea.')}</p><div class="chart">${monthSvg}</div></div>
     <div class="box t"><h3>${_t('Cât de bune au fost')}</h3><p class="d">${_t('Câte proiecte au intrat în fiecare interval de scor')}</p>${bars(bk.map((b, i) => ({ l: b[0], v: bkc[i] / bmax, t: String(bkc[i]) })), 'var(--ac)')}</div>
     <div class="box"><h3>${_t('Top 10 după scor')}</h3><p class="d">${_t('Procent piese păstrate')}</p><div class="rows toplist">${ranked.slice(0, 10).map((p, i) => `<div class="row" data-open="${esc(p.id)}" style="--c:${A[p.a].color}"><span class="rk">${i + 1}</span>${p.art ? `<img src="${esc(size(p.art, 120))}" alt="" data-fb="${esc(p.id)}">` : `<span class="ph">${gen(p)}</span>`}<div class="rt"><b>${esc(p.t)}</b><span>${esc(A[p.a].name)} · ${st(p.id).kept}/${st(p.id).total || p.n}</span></div><span class="yr" style="color:${A[p.a].color}">${Math.round(pct(p) * 100)}%</span></div>`).join('') || `<p class="d">${_t('Încă nu ai scoruri.')}</p>`}</div></div>
@@ -2483,6 +2495,7 @@ document.addEventListener('click', e => {
     if (k === 'join') { e.preventDefault(); return onboarding('up', ''); }
     if (k === 'login') { e.preventDefault(); return onboarding('in', ''); }
     if (k === 'biomore') { const b = $('#abio'); const o = b.classList.toggle('open'); act.textContent = o ? _t('Mai puțin') : _t('Citește tot'); return; }
+    if (k === 'hbmore') { const b = act.closest('.hbl'); const o = b.classList.toggle('open'); act.setAttribute('aria-expanded', o); act.textContent = o ? _t('Arată mai puțini') : _t('Arată toți ({n})', { n: $$('.hb', b).length }); if (!o && b.getBoundingClientRect().top < 0) b.scrollIntoView({ block: 'start' }); return; }
     if (k === 'topmore') { topN += 60; const y = scrollY; renderTop('rank'); scrollTo(0, y); return; }
     if (k === 'lang') { e.preventDefault(); closeLayer(); return setLang(LANG === 'en' ? 'ro' : 'en'); }
     if (k === 'gbx') { try { localStorage.setItem('lada-gband-x', '1'); } catch (e2) {} const b = act.closest('.gband'); if (b) b.remove(); return; }

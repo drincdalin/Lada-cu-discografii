@@ -159,9 +159,7 @@
  "{n} minute din proiecte": "{n} minutes of projects",
  "single-uri și featuring-uri bifate": "singles and features checked off",
  "Progres pe artist": "Progress by artist",
- "Proiecte ascultate din discografie": "Projects listened to from the discography",
  "Scor mediu pe artist": "Average score by artist",
- "Media „păstrate/total” la proiectele cu scor": "Average \"kept/total\" for scored projects",
  "Lună de lună": "Month by month",
  "Ore ascultate pe lună, pe ultimele 12 luni (doar proiectele cu dată). Fiecare bucată e un album; ține mouse-ul pe ea.": "Hours listened per month over the last 12 months (only projects with a date). Each block is an album; hover over it.",
  "Cât de bune au fost": "How good they were",
@@ -742,5 +740,9 @@
  "La mulți ani de la Lada! 🎆": "Happy New Year from Lada! 🎆",
  "Ce album îți deschide anul {y}? Dacă nu te hotărăști, apasă „Alege-mi”.": "Which album kicks off {y} for you? If you can't decide, hit “Pick for me”.",
  "✨ Oprește artificiile": "✨ Turn fireworks off",
- "✨ Pornește artificiile": "✨ Turn fireworks on"
+ "✨ Pornește artificiile": "✨ Turn fireworks on",
+ "Arată toți ({n})": "Show all ({n})",
+ "Arată mai puțini": "Show fewer",
+ "Proiecte ascultate din discografie. Sus sunt artiștii la care ai ajuns cel mai departe.": "Projects listened to from the discography. The artists you are furthest along with are at the top.",
+ "Media „păstrate/total” la proiectele cu scor. Sus sunt cei cu cel mai mare scor.": "Average \"kept/total\" for scored projects. The highest scores are at the top."
 }

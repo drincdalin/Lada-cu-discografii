@@ -52,9 +52,13 @@ Most music sites put a community average next to every album and a wall of publi
 ## Screenshots
 
 <div align="center">
-<img src="docs/acasa.png" width="49%" alt="Home"> <img src="docs/album.png" width="49%" alt="Album page">
-<img src="docs/insigne.png" width="49%" alt="Badges"> <img src="docs/blindtest.png" width="49%" alt="Blind test">
-<img src="docs/comparatii.png" width="70%" alt="Head to head">
+<img src="docs/acasa.png" width="49%" alt="Home page with your progress"> <img src="docs/artist.png" width="49%" alt="An artist's discography">
+<img src="docs/album.png" width="49%" alt="Album page with your score"> <img src="docs/statistici.png" width="49%" alt="Stats">
+<img src="docs/clasament.png" width="49%" alt="Tier list"> <img src="docs/insigne.png" width="49%" alt="Badges">
+<img src="docs/blindtest.png" width="49%" alt="Blind test"> <img src="docs/comparatii.png" width="49%" alt="Head to head">
+<br><br>
+<img src="docs/telefon.png" width="100%" alt="On a phone: home, discography, album and profile">
+<br><sub>Screenshots use a demo account with test progress.</sub>
 </div>
 
 ## Artists
