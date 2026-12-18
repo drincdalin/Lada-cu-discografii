@@ -1,0 +1,88 @@
+# Lansări noi: în fiecare luni caută ce au scos artiștii de pe Lada și deschide un issue cu ele.
+# Tu debifezi ce nu vrei și închizi issue-ul; atunci ce a rămas bifat intră singur pe site.
+#
+# Merge fără nimic în plus (Apple Music nu cere cheie). Opțional, pentru featuring-uri și link-uri Spotify,
+# pune în Settings -> Secrets and variables -> Actions două secrete: SPOTIFY_CLIENT_ID și SPOTIFY_CLIENT_SECRET.
+# Mod complet automat (fără issue): în unelte/actualizari/stare.json pune "automat": true.
+# Se poate porni și de mână: Actions -> Lansări noi -> Run workflow.
+name: Lansări noi
+
+on:
+  schedule:
+    - cron: '41 5 * * 1'   # luni, 05:41 UTC (07:41 / 08:41 la noi)
+  workflow_dispatch:
+  issues:
+    types: [closed]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: lansari
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  cauta:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Caută lansări noi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+        run: python unelte/actualizari/lansari.py cauta
+      - name: Salvează (id-urile Apple găsite sau, în modul automat, lansările)
+        run: |
+          # commit-ul apare pe numele tău, ca Vercel să-l publice ca pe orice push de-al tău
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nimic de salvat"; exit 0; fi
+          if git diff --cached --name-only | grep -q '^data.js$'; then echo "DATE_NOI=1" >> "$GITHUB_ENV"; fi
+          git commit -q -m "Lansări noi: actualizare automată $(date -u +%Y-%m-%d)"
+          git pull -q --rebase && git push -q
+      - name: Anunță Bing și ChatGPT search că s-au schimbat paginile (IndexNow)
+        if: env.DATE_NOI == '1'
+        run: sleep 150 && python unelte/scripturi/indexnow.py
+
+  aplica:
+    if: >-
+      github.event_name == 'issues' &&
+      contains(github.event.issue.labels.*.name, 'lansari') &&
+      github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pune pe site ce ai bifat
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+        run: python unelte/actualizari/lansari.py aplica
+      - name: Salvează
+        run: |
+          # commit-ul apare pe numele tău, ca Vercel să-l publice ca pe orice push de-al tău
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nimic de salvat"; exit 0; fi
+          if git diff --cached --name-only | grep -q '^data.js$'; then echo "DATE_NOI=1" >> "$GITHUB_ENV"; fi
+          git commit -q -m "Lansări noi din issue #${{ github.event.issue.number }}"
+          git pull -q --rebase && git push -q
+      - name: Anunță Bing și ChatGPT search că s-au schimbat paginile (IndexNow)
+        if: env.DATE_NOI == '1'
+        run: sleep 150 && python unelte/scripturi/indexnow.py

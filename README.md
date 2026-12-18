@@ -7,12 +7,13 @@
 **Your personal tracker for hip-hop, rap and trap discographies.**<br>
 Think Letterboxd for music, but without public ratings or reviews: what you listen to and how you rate it stays yours.
 
-[**🎧 Open the site →**](https://lada-cu-discografii.vercel.app) · [Privacy](https://lada-cu-discografii.vercel.app/confidentialitate.html) · [All discographies](https://lada-cu-discografii.vercel.app/discografie)
+[**🎧 Open the site →**](https://lada-cu-discografii.vercel.app) · [Privacy](https://lada-cu-discografii.vercel.app/confidentialitate.html) · [All discographies](https://lada-cu-discografii.vercel.app/discography) · [În română](https://lada-cu-discografii.vercel.app/discografie)
 
 ![Artists](https://img.shields.io/badge/artists-76-5fd4ff?style=flat-square)
-![Entries](https://img.shields.io/badge/entries-5445-a47bff?style=flat-square)
-![Tracks](https://img.shields.io/badge/tracks-16040-7ee08a?style=flat-square)
+![Entries](https://img.shields.io/badge/entries-5425-a47bff?style=flat-square)
+![Tracks](https://img.shields.io/badge/tracks-19605-7ee08a?style=flat-square)
 ![Genres](https://img.shields.io/badge/genres-hip--hop%20·%20rap%20·%20trap-f5b14c?style=flat-square)
+![Languages](https://img.shields.io/badge/languages-English%20·%20Română-ef6f6c?style=flat-square)
 ![Made in Romania](https://img.shields.io/badge/made%20in-Romania-002B7F?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
@@ -44,6 +45,8 @@ Most music sites put a community average next to every album and a wall of publi
 | ☁️ **Account and sync** | Email/password or Google. Progress syncs across laptop, phone and tablet, and works offline. |
 | 👤 **Profile** | Username, picture, bio, profile colour, favourite artist and album, an optional Instagram button, a showcase of 3 badges you pick, and a `/u/username` page showing only what you chose to share. |
 | 🤝 **Friends** | Friend requests with approval, a feed of what friends listened to, a leaderboard between friends. |
+| 🌍 **Two languages** | English and Romanian, picked from your browser and saved in your account. |
+| 🎄 **Themes by date** | The site dresses up on its own for Christmas and New Year's Eve, with more days of the year coming. |
 | 🔗 **Share cards** | A link preview for WhatsApp or Discord, plus Instagram post (4:5) and story (9:16) cards where you choose what goes on them. |
 
 ## Screenshots
@@ -58,7 +61,7 @@ Most music sites put a community average next to every album and a wall of publi
 
 Yeat · Don Toliver · Drake · Future · ian · Zukenee · YoungBoy Never Broke Again · Travis Scott · Eminem · Lil Wayne · J. Cole · 21 Savage · Lil Baby · Lil Uzi Vert · A$AP Rocky · Playboi Carti · Young Thug · Gunna · Kendrick Lamar · A Boogie Wit da Hoodie · Tyler, The Creator · JID · Baby Keem · Kanye West · 50 Cent · JAY-Z · MF DOOM · 2Pac · Snoop Dogg · Ice Cube · Dr. Dre · T.I. · Gucci Mane · Rick Ross · Kid Cudi · Wiz Khalifa · Soulja Boy · Flo Rida · Nas · Ludacris · Lil Jon · Jeezy · Nelly · DMX · Nardo Wick · BigXthaPlug · Veeze · Cash Cobain · Ken Carson · EsDeeKid · Central Cee · OsamaSon · Rich Amiri · Destroy Lonely · DDG · Che · NLE Choppa · GloRilla · Migos · Quavo · Offset · Takeoff · Pusha T · Chief Keef · Kodak Black · Juice WRLD · Childish Gambino · Denzel Curry · Polo G · Roddy Ricch · Mac Miller · Nicki Minaj · G-Eazy · Big Sean · Chance the Rapper · Ski Mask The Slump God
 
-Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe editions, singles and features, with covers, tracklists and 30-second previews. A shared project (like *Watch The Throne*) counts once, even if it appears under both artists.
+Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe editions, singles and features, with covers, tracklists and 30-second previews. New releases are checked every week. A shared project (like *Watch The Throne*) counts once, even if it appears under both artists.
 
 ## Roadmap
 
@@ -75,11 +78,12 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 
 - **Frontend:** plain HTML, CSS and JavaScript. No framework, no build step: `index.html`, `app.js`, `style.css`, with a small discography index in `data.js` and each artist's tracklists and previews in `date/`, loaded only when you open that artist.
 - **Data:** discographies from Spotify's public pages, completed with Apple Music data and manual research.
+- **New releases:** every Monday a GitHub Action (`unelte/actualizari/lansari.py`) checks Apple Music (and Spotify for features) for anything released in the last 60 days and opens an issue with the list. Closing the issue adds whatever is still ticked, rebuilds the data and the SEO pages, and pings search engines through IndexNow.
 - **Accounts and progress:** [Supabase](https://supabase.com). Email/password and Google auth; each account's progress is a JSON document protected by Row Level Security. Sync merges changes from several devices tick by tick.
 - **Social layer:** profiles, friendships and avatars in Supabase (tables + Storage). Nobody reads another person's progress directly: it goes through SQL functions that filter it by that person's privacy settings and by friendship.
 - **Languages:** Romanian and English. Every interface text in `app.js` is written in Romanian inside `_t('…')` (or `_n(…)` for plurals); `i18n/en.js` maps each one to English and only loads for English visitors. `/en` (`en.html`, generated by `gen_seo.py`) is the English entry point; elsewhere the language comes from your choice, your account, then your browser. `unelte/traduceri/interfata.py check` lists texts that still need English.
 - **Share cards:** a Vercel function (`api/og.js`, using `@vercel/og`) draws the preview image for each profile.
-- **SEO:** static pages per artist in `discografie/`, JSON-LD, a sitemap and `llms.txt` for AI assistants.
+- **SEO and AI search:** a static page per artist in Romanian (`discografie/`) and English (`discography/`), linked with hreflang. Each page opens with a short factual summary, lists the studio albums in order and answers common questions, all mirrored in JSON-LD (`MusicGroup`, `MusicAlbum`, `ItemList`, `FAQPage`, `BreadcrumbList`). Plus a sitemap with both languages, a `robots.txt` that welcomes AI search crawlers, `llms.txt` and `llms-full.txt` (every discography in one file) for AI assistants, and IndexNow for Bing.
 - **Hosting:** [Vercel](https://vercel.com), deployed automatically on every push.
 
 ```
@@ -93,14 +97,18 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 ├── teme/                   seasonal themes that switch on by date (Christmas, New Year's Eve)
 ├── config.js               Supabase project URL + publishable key (safe to be public)
 ├── animate/                animated covers
-├── discografie/            static artist pages for search engines
+├── discografie/            static artist pages for search engines (Romanian)
+├── discography/            the same pages in English
+├── 404.html                not-found page
 ├── api/                    Vercel functions: profile previews (/u/username) and share cards
 ├── fonts/                  self-hosted site fonts (woff2 + fonts.css) and the TTFs used by the share cards
 ├── confidentialitate.html  privacy policy
 ├── llms.txt                site description for AI assistants
+├── llms-full.txt           every discography in one file, for AI assistants
+├── .github/workflows/      weekly new-release check and the database backup
 ├── sql/                    Supabase tables, access rules and functions
 ├── docs/                   README screenshots and notes
-└── unelte/                 helper scripts and the full data master (unelte/date/lada.json)
+└── unelte/                 helper scripts, the weekly release check (actualizari/) and the full data master (date/lada.json)
 ```
 
 ## Running locally
@@ -117,7 +125,7 @@ To use your own backend, create a Supabase project, run the files in `sql/` in o
 
 Made in Romania by [Luca Zima](https://zimaluca.ro/) as a personal, non-commercial hobby project. Feedback and artist requests are welcome through the "Raportează o problemă" button on the site.
 
-Covers, previews and track names belong to the artists and their labels. They are shown only to describe each discography, and every entry links to Spotify. Lada is not affiliated with Spotify, Apple or any artist.
+Covers, previews and track names belong to the artists and their labels. They are shown only to describe each discography, and every entry links to Spotify or Apple Music. Lada is not affiliated with Spotify, Apple or any artist.
 
 The code is released under the MIT License (see `LICENSE`).
 

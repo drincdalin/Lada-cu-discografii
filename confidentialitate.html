@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Confidențialitate · Lada cu discografii</title>
 <meta name="description" content="Ce date păstrează Lada cu discografii, cine le vede și cum le ștergi. Fără reclame, fără analytics, fără note publice.">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://lada-cu-discografii.vercel.app/confidentialitate.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b0b0e">
@@ -25,7 +26,7 @@ hr{border:0;border-top:1px solid #24222b;margin:40px 0}
 <body><main>
 <p><a href="/">← Înapoi la Lada cu discografii</a></p>
 <h1>Confidențialitate</h1>
-<small>Ultima actualizare: 14 decembrie 2026 · <a href="#en">English summary</a></small>
+<small>Ultima actualizare: 18 decembrie 2026 · <a href="#en">English summary</a></small>
 
 <div class="box">
 <p><b>Pe scurt:</b> Lada e trackerul tău. Nu are reclame, nu are instrumente de analiză și nu vinde și nu dă datele nimănui. Nu există note publice sau review-uri. Tu alegi ce văd ceilalți, iar contul îl poți șterge singur, oricând, cu tot ce ține de el.</p>
@@ -62,15 +63,17 @@ hr{border:0;border-top:1px solid #24222b;margin:40px 0}
 
 <h2 id="unde">Unde stau datele</h2>
 <p>Conturile, profilurile, progresul și pozele de profil sunt la <a href="https://supabase.com" rel="noopener">Supabase</a>. Site-ul e găzduit la <a href="https://vercel.com" rel="noopener">Vercel</a>, care generează și cardurile de share. Ca orice server web, acestea primesc adresa IP și informații tehnice despre browser atunci când încarci pagina.</p>
+<p><b>Copii de siguranță:</b> o dată pe săptămână se face automat o copie a bazei de date (conturi, profiluri, progres, prietenii), care se păstrează într-un depozit privat pe GitHub, la care am acces doar eu. Se păstrează ultimele 12 copii, deci după ce îți ștergi contul datele tale dispar și din copii în cel mult 12 săptămâni.</p>
 
 <h2 id="local">Ce păstrează browserul tău</h2>
-<p>Nu folosesc cookie-uri de reclamă și nici instrumente de analiză (Google Analytics sau altele). În memoria browserului (localStorage) rămân doar lucruri care fac site-ul să meargă: sesiunea de login, limba aleasă, tema și culorile alese, volumul, o copie a progresului ca să meargă și fără internet, feedback-ul trimis din acel browser, dacă ai închis banda de bun venit, pagina pe care erai când ți-ai făcut cont (ca să te întorc acolo) și câteva informații despre albume salvate ca să se încarce mai repede. Le ștergi oricând din setările browserului.</p>
+<p>Nu folosesc cookie-uri de reclamă și nici instrumente de analiză (Google Analytics sau altele). În memoria browserului (localStorage) rămân doar lucruri care fac site-ul să meargă: sesiunea de login, limba aleasă, tema și culorile alese, volumul, o copie a progresului ca să meargă și fără internet, feedback-ul trimis din acel browser, dacă ai închis banda de bun venit sau banda temei de sărbători, dacă ai oprit zăpada sau artificiile, pagina pe care erai când ți-ai făcut cont (ca să te întorc acolo) și câteva informații despre albume salvate ca să se încarce mai repede. Le ștergi oricând din setările browserului.</p>
 
 <h2 id="altii">Alte servicii pe care le atinge site-ul</h2>
 <ul>
 <li><b>Coperți și preview-uri:</b> se încarcă direct de la Apple Music și Spotify, deci serverele lor văd că le-ai cerut.</li>
 <li><b>Biblioteca de login:</b> codul Supabase se încarcă de pe jsDelivr (cdn.jsdelivr.net).</li>
 <li><b>Login cu Google:</b> doar dacă alegi această variantă, prin pagina Google.</li>
+<li><b>Actualizarea discografiilor:</b> o dată pe săptămână, un script de pe GitHub citește cataloagele publice Apple Music și Spotify ca să găsească lansările noi. Nu folosește și nu trimite nimic despre tine.</li>
 <li><b>Linkuri spre Spotify, Apple Music sau SoundCloud:</b> când apeși pe ele, ajungi pe site-ul lor, cu regulile lor de confidențialitate.</li>
 </ul>
 
@@ -90,10 +93,10 @@ hr{border:0;border-top:1px solid #24222b;margin:40px 0}
 <div lang="en">
 <p>Lada cu discografii is a personal, non-commercial hobby project made in Romania by <a href="https://zimaluca.ro/">Luca Zima</a>. No ads, no analytics, no selling or sharing of data, and no public ratings or reviews.</p>
 <ul>
-<li><b>What is stored:</b> your email and name (and, with Google sign-in, the name and email Google provides), your profile (username, display name, optional picture, bio, profile colour, favourite artist and album, privacy settings), your Instagram username if you add one, your progress (ticks, scores, notes, tier list, badges, blind test results), friendships and any feedback you send. Hosted on Supabase; the site runs on Vercel.</li>
+<li><b>What is stored:</b> your email and name (and, with Google sign-in, the name and email Google provides), your profile (username, display name, optional picture, bio, profile colour, favourite artist and album, privacy settings), your Instagram username if you add one, your progress (ticks, scores, notes, tier list, badges, blind test results), friendships and any feedback you send. Hosted on Supabase; the site runs on Vercel. A weekly automatic backup of the database is kept in a private GitHub repository only I can access; the last 12 copies are kept, so after you delete your account your data is gone from the backups within 12 weeks.</li>
 <li><b>Who sees what:</b> for progress, scores, activity, notes and Instagram you choose Public, Friends or Only me (default: friends, and only you for notes). Your username, name, picture, bio, profile colour, favourite artist and album and friend count are always public. Instagram share cards are made only when you ask for one; when you make your own, your session is sent to the image function so it can include private stats, and the image is not stored on the server. The weekly “what people listen to” list shows anonymous counts only (minimum 3 people) and leaves out anyone whose activity is set to Only me. Every new account starts as friends with Luca, and you can remove him anytime.</li>
-<li><b>In your browser:</b> only what the app needs (login session, language, theme, volume, an offline copy of your progress, a cache of album info). No tracking cookies.</li>
-<li><b>Third parties:</b> covers and previews load from Apple Music and Spotify, the login library from jsDelivr, and Google sign-in only if you choose it.</li>
+<li><b>In your browser:</b> only what the app needs (login session, language, theme, whether you turned off the holiday effects, volume, an offline copy of your progress, a cache of album info). No tracking cookies.</li>
+<li><b>Third parties:</b> covers and previews load from Apple Music and Spotify, the login library from jsDelivr, and Google sign-in only if you choose it. Once a week a script on GitHub reads the public Apple Music and Spotify catalogs to find new releases; it uses nothing about you.</li>
 <li><b>Deleting:</b> “Șterge-mi contul” in the account menu deletes your account, profile, picture, progress and friendships. Feedback you sent is kept without your name or account.</li>
 </ul>
 </div>

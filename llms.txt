@@ -58,7 +58,7 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [Discografia JAY-Z](https://lada-cu-discografii.vercel.app/discografie/jay-z): 16 proiecte, 12 single-uri, 7 featuring-uri
 - [Discografia MF DOOM](https://lada-cu-discografii.vercel.app/discografie/mf-doom): 24 proiecte, 5 single-uri, 10 featuring-uri
 - [Discografia 2Pac](https://lada-cu-discografii.vercel.app/discografie/2pac): 15 proiecte, 1 single-uri, 1 featuring-uri
-- [Discografia Snoop Dogg](https://lada-cu-discografii.vercel.app/discografie/snoop-dogg): 46 proiecte, 94 single-uri, 94 featuring-uri
+- [Discografia Snoop Dogg](https://lada-cu-discografii.vercel.app/discografie/snoop-dogg): 46 proiecte, 74 single-uri, 94 featuring-uri
 - [Discografia Ice Cube](https://lada-cu-discografii.vercel.app/discografie/ice-cube): 18 proiecte, 12 single-uri, 11 featuring-uri
 - [Discografia Dr. Dre](https://lada-cu-discografii.vercel.app/discografie/dr-dre): 10 proiecte, 9 single-uri, 8 featuring-uri
 - [Discografia T.I.](https://lada-cu-discografii.vercel.app/discografie/ti): 24 proiecte, 41 single-uri, 24 featuring-uri
@@ -137,7 +137,7 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [JAY-Z discography](https://lada-cu-discografii.vercel.app/discography/jay-z): 16 projects, 12 singles, 7 features
 - [MF DOOM discography](https://lada-cu-discografii.vercel.app/discography/mf-doom): 24 projects, 5 singles, 10 features
 - [2Pac discography](https://lada-cu-discografii.vercel.app/discography/2pac): 15 projects, 1 singles, 1 features
-- [Snoop Dogg discography](https://lada-cu-discografii.vercel.app/discography/snoop-dogg): 46 projects, 94 singles, 94 features
+- [Snoop Dogg discography](https://lada-cu-discografii.vercel.app/discography/snoop-dogg): 46 projects, 74 singles, 94 features
 - [Ice Cube discography](https://lada-cu-discografii.vercel.app/discography/ice-cube): 18 projects, 12 singles, 11 features
 - [Dr. Dre discography](https://lada-cu-discografii.vercel.app/discography/dr-dre): 10 projects, 9 singles, 8 features
 - [T.I. discography](https://lada-cu-discografii.vercel.app/discography/ti): 24 projects, 41 singles, 24 features
@@ -188,6 +188,7 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 
 ## Pagini
 
+- [Toate discografiile, cu albumele în ordine, într-un singur fișier (engleză)](https://lada-cu-discografii.vercel.app/llms-full.txt)
 - [Toate discografiile](https://lada-cu-discografii.vercel.app/discografie)
 - [All discographies (English)](https://lada-cu-discografii.vercel.app/discography)
 - [Aplicația](https://lada-cu-discografii.vercel.app/)
