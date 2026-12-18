@@ -868,6 +868,18 @@ body[data-page=home] .kpis{margin-bottom:0}
 
 /* ---------- cont ---------- */
 .ob.auth{max-width:440px}
+.ovl.onb{overflow-y:auto;overscroll-behavior:contain;align-items:flex-start;padding:28px 20px}
+.ovl.onb>.ob{margin:auto}
+@media (max-height:920px) and (min-width:641px){
+  .onb .obv{margin-bottom:10px}.onb .obv .disc{width:86px;height:86px}
+  .ob.auth h1{font-size:54px;margin-bottom:10px}
+  .ob.auth p{font-size:15px;margin-bottom:16px}
+  .ob.auth .atabs{margin-bottom:12px}
+}
+@media (max-height:760px){
+  .onb .obv{display:none}
+  .ob.auth h1{font-size:44px}
+}
 .ob.auth h1{font-size:clamp(44px,7vw,64px)}
 .atabs{display:inline-flex;margin:4px auto 16px}
 .atabs button{padding:8px 16px;font-size:13.5px}
