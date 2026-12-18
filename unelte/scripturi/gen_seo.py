@@ -221,7 +221,7 @@ open(os.path.join(ROOT, 'discografie', 'index.html'), 'w', encoding='utf-8').wri
 pages.insert(0, ('/discografie', '0.9'))
 
 # ---------- sitemap + robots ----------
-urls = [('/', '1.0')] + pages + [('/confidentialitate.html', '0.2')]
+urls = [('/', '1.0'), ('/en', '0.9')] + pages + [('/confidentialitate.html', '0.2')]
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n' for u, p in urls) +
@@ -238,13 +238,16 @@ static = ('<main id="app"><div class="seo-home"><h1>Lada cu discografii</h1>'
           '</ul></div></main>')
 idx = re.sub(r'<main id="app">.*?</main>', static, idx, flags=re.S)
 big = ['Kendrick Lamar', 'Drake', 'Kanye West', 'Travis Scott', 'Eminem', 'Yeat']
-hdesc = (f"Un fel de Letterboxd pentru muzică, făcut în România: trackerul tău pentru discografiile hip-hop, rap și trap ale lui {', '.join(n for n in big if n in NAMES)} și alți {num(len(ARTS) - len([n for n in big if n in NAMES]), 'rapper', 'rapperi').split(' ',1)[0]}{' de' if (len(ARTS) - len([n for n in big if n in NAMES])) % 100 >= 20 else ''} rapperi. "
+nbig = [n for n in big if n in NAMES]
+hdesc = (f"Trackerul tău pentru discografiile hip-hop, rap și trap ale lui {', '.join(nbig)} și alți {len(ARTS) - len(nbig)}{' de' if (len(ARTS) - len(nbig)) % 100 >= 20 else ''} rapperi, făcut în România. "
          "Fără note publice și fără review-uri: bifezi ce ai ascultat și îți dai propriile note.")
+hdesc_en = (f"Your tracker for the hip-hop, rap and trap discographies of {', '.join(nbig)} and {len(ARTS) - len(nbig)} more rappers, made in Romania. "
+            "No public ratings and no reviews: check off what you've heard and give your own scores.")
 for pat in (r'(<meta name="description" content=")[^"]*(")', r'(<meta property="og:description" content=")[^"]*(")', r'(<meta name="twitter:description" content=")[^"]*(")'):
     idx = re.sub(pat, lambda m: m.group(1) + e(hdesc) + m.group(2), idx)
 hld = {'@context': 'https://schema.org', '@graph': [
-    {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Lada cu discografii', 'alternateName': ['Lada', 'Letterboxd pentru muzică', 'Letterboxd for music'], 'url': SITE + '/', 'inLanguage': 'ro', 'description': hdesc,
-     'countryOfOrigin': ROMANIA, 'genre': GENRES, 'keywords': 'tracker muzică, discografii rap, hip-hop, trap, Letterboxd pentru muzică, music tracker, album checklist',
+    {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Lada cu discografii', 'alternateName': ['Lada'], 'url': SITE + '/', 'inLanguage': 'ro', 'description': hdesc,
+     'countryOfOrigin': ROMANIA, 'genre': GENRES, 'keywords': 'tracker muzică, discografii rap, hip-hop, trap, music tracker, album checklist',
      'creator': {'@id': PERSON['@id']}, 'author': {'@id': PERSON['@id']}, 'publisher': {'@id': PERSON['@id']}},
     {'@type': 'WebApplication', 'name': 'Lada cu discografii', 'url': SITE + '/', 'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Web', 'inLanguage': 'ro', 'description': hdesc,
      'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'RON'}, 'isPartOf': {'@id': SITE + '/#site'}, 'author': {'@id': PERSON['@id']},
@@ -252,6 +255,47 @@ hld = {'@context': 'https://schema.org', '@graph': [
      'featureList': ['Discografii complete de hip-hop, rap și trap', 'Bife pentru albume, single-uri și featuring-uri', 'Note proprii și tier list, fără note publice sau review-uri', 'Statistici și insigne', 'Blind test', 'Tu alegi cine vede ce: Public, Prieteni sau Doar eu', 'Prieteni, feed și clasament între prieteni']},
     PERSON]}
 idx = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(hld, ensure_ascii=False) + '</script>', idx, count=1, flags=re.S)
+# legăturile dintre versiunea română (/) și cea engleză (/en), ca Google să le arate pe fiecare cui trebuie
+HREF = f'<link rel="alternate" hreflang="ro" href="{SITE}/"><link rel="alternate" hreflang="en" href="{SITE}/en"><link rel="alternate" hreflang="x-default" href="{SITE}/en">'
+idx = re.sub(r'<link rel="alternate" hreflang[^\n]*\n', '', idx)
+idx = idx.replace(f'<link rel="canonical" href="{SITE}/">\n', f'<link rel="canonical" href="{SITE}/">\n{HREF}\n', 1)
+
+# ---------- /en: aceeași aplicație, cu textele fixe și meta-urile în engleză ----------
+ENJS = os.path.join(ROOT, 'i18n', 'en.js')
+EN = json.loads(open(ENJS, encoding='utf-8').read().split('window.LADA_EN=', 1)[1].rstrip().rstrip(';')) if os.path.exists(ENJS) else {}
+en = idx.replace('<html lang="ro">', '<html lang="en">', 1)
+ETITLE = 'Lada cu discografii: complete rap discographies, checked off album by album'
+en = re.sub(r'<title>.*?</title>', '<title>' + e(ETITLE) + '</title>', en, count=1)
+for pat in (r'(<meta name="description" content=")[^"]*(")', r'(<meta property="og:description" content=")[^"]*(")', r'(<meta name="twitter:description" content=")[^"]*(")'):
+    en = re.sub(pat, lambda m: m.group(1) + e(hdesc_en) + m.group(2), en)
+en = en.replace(f'<link rel="canonical" href="{SITE}/">', f'<link rel="canonical" href="{SITE}/en">', 1)
+en = en.replace(f'<meta property="og:url" content="{SITE}/">', f'<meta property="og:url" content="{SITE}/en">', 1)
+en = en.replace('<meta property="og:locale" content="ro_RO">', '<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ro_RO">', 1)
+hld_en = json.loads(json.dumps(hld))
+for n in hld_en['@graph']:
+    if n.get('inLanguage'): n['inLanguage'] = 'en'
+    if n.get('@type') in ('WebSite', 'WebApplication'): n['description'] = hdesc_en; n['url'] = SITE + '/en'
+    if n.get('@type') == 'WebSite': n['@id'] = SITE + '/en#site'; n['keywords'] = 'music tracker, rap discographies, hip-hop, trap, album checklist'
+    if n.get('@type') == 'WebApplication':
+        n['isPartOf'] = {'@id': SITE + '/en#site'}
+        n['featureList'] = ['Complete hip-hop, rap and trap discographies', 'Check off albums, singles and features', 'Your own ratings and tier list, with no public ratings or reviews', 'Stats and badges', 'Blind test', 'You pick who sees what: Public, Friends or Only me', 'Friends, a feed and a friends leaderboard']
+    if n.get('@type') == 'Person': n['description'] = 'Romanian developer, creator of Lada cu discografii. Builds websites and web projects for fun.'
+en = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(hld_en, ensure_ascii=False) + '</script>', en, count=1, flags=re.S)
+en_static = ('<main id="app"><div class="seo-home"><h1>Lada cu discografii</h1>'
+             f'<p>Complete discographies for {len(ARTS)} hip-hop and rap artists, with {tot("projects")} projects, {tot("singles")} singles and {tot("features")} features. '
+             "Lada is your tracker for hip-hop, rap and trap: check off the albums and songs you've heard, give your own scores, see your stats, play a blind test and unlock badges. No public ratings and no reviews, so nobody judges you for what you play. If you want, add friends and show them what you're listening to. Your progress is saved to your account, on any device. A Romanian project made by Luca Zima.</p>"
+             '<h2>Discographies</h2><ul>' + ''.join(f'<li><a href="/discografie/{a["key"]}">{e(a["name"])} discography</a></li>' for a in ARTS) +
+             '</ul></div></main>')
+en = re.sub(r'<main id="app">.*?</main>', lambda m: en_static, en, flags=re.S)
+# textele fixe (data-t, title, aria-label) direct în engleză, ca să le vadă și Google, și cine n-are JavaScript
+en = re.sub(r'(<(\w+)[^>]*\bdata-t\b[^>]*>)(.*?)(</\2>)', lambda m: m.group(1) + EN.get(m.group(3).strip(), m.group(3)) + m.group(4), en, flags=re.S)
+en = re.sub(r'\b(title|aria-label)="([^"]+)"', lambda m: f'{m.group(1)}="{e(EN.get(m.group(2), m.group(2)))}"', en)
+RM = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie']
+EM = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+bm = re.search(r'([a-zăâîșț]+)\s+(\d{4})', str(D.get('built', '')), re.I)
+if bm and bm.group(1).lower() in RM:
+    en = re.sub(r'<span id="fdate">.*?</span>', f'<span id="fdate">Data from Spotify plus my own research, updated {EM[RM.index(bm.group(1).lower())]} {bm.group(2)}.</span>', en, count=1)
+open(os.path.join(ROOT, 'en.html'), 'w', encoding='utf-8').write(en)
 llms = [f'# Lada cu discografii', '', f'> {FAQ[0][1]}', '',
         f'Site: {SITE}/  ·  Creat de: Luca Zima ({AUTHOR_URL}), România  ·  Genuri: hip-hop, rap, trap  ·  Limba: română (versiunea în engleză e în lucru)  ·  Gratuit', '',
         '## Despre', ''] + [f'**{q}** {a}' + '\n' for q, a in FAQ[1:]] + [

@@ -20,14 +20,14 @@ export async function getProfile(uname, token) { // token = sesiunea proprietaru
   return p && p.username ? p : null;
 }
 
-export function summary(p) {
-  const out = [];
+export function summary(p, lang) {
+  const out = [], en = lang === 'en';
   if (p.checks) {
     const n = Object.entries(p.checks).filter(([k, v]) => k.includes('-p-') && v && v.done !== false).length;
-    out.push([n, n === 1 ? 'proiect ascultat' : 'proiecte ascultate']);
-    const b = Object.keys(p.unl || {}).length; if (b) out.push([b, b === 1 ? 'insignă' : 'insigne']);
+    out.push([n, en ? (n === 1 ? 'project listened to' : 'projects listened to') : n === 1 ? 'proiect ascultat' : 'proiecte ascultate']);
+    const b = Object.keys(p.unl || {}).length; if (b) out.push([b, en ? (b === 1 ? 'badge' : 'badges') : b === 1 ? 'insignă' : 'insigne']);
   }
-  if (p.friends != null) out.push([p.friends, p.friends === 1 ? 'prieten' : 'prieteni']);
+  if (p.friends != null) out.push([p.friends, en ? (p.friends === 1 ? 'friend' : 'friends') : p.friends === 1 ? 'prieten' : 'prieteni']);
   return out;
 }
 
@@ -61,11 +61,11 @@ export const CHECK = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="htt
 export const LOGO = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#111"/><circle cx="32" cy="32" r="25" fill="none" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="32" cy="32" r="20" fill="none" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="32" cy="32" r="10" fill="#5fd4ff"/><circle cx="32" cy="32" r="2.5" fill="#111"/></svg>').toString('base64');
 
 // Desenul (1200×630) – același stil ca site-ul
-export async function cardTree(p) {
+export async function cardTree(p, lang) {
   const av = p ? await avatarData(p.avatar) : null;
   const name = p ? p.name : 'Lada cu discografii';
   const big = name.length > 14 ? (name.length > 20 ? 64 : 80) : 104;
-  const stats = p ? summary(p) : [];
+  const stats = p ? summary(p, lang) : [];
   return h('div', { width: 1200, height: 630, display: 'flex', flexDirection: 'column', background: '#0b0b0d', color: '#f1efe9', fontFamily: 'Manrope', position: 'relative', padding: '46px 56px' },
     h('div', { position: 'absolute', top: -260, right: -200, width: 760, height: 760, borderRadius: 760, background: 'radial-gradient(circle, rgba(95,212,255,.30), rgba(95,212,255,0) 68%)', display: 'flex' }),
     h('div', { position: 'absolute', bottom: -300, left: -180, width: 640, height: 640, borderRadius: 640, background: 'radial-gradient(circle, rgba(255,90,140,.16), rgba(255,90,140,0) 70%)', display: 'flex' }),
@@ -81,7 +81,7 @@ export async function cardTree(p) {
         h('div', { display: 'flex', alignItems: 'center' },
           h('div', { fontFamily: 'Anton', fontSize: big, lineHeight: 1, textTransform: 'uppercase', display: 'flex' }, name),
           p && p.verified ? img(CHECK, { width: big * .55, height: big * .55, marginLeft: 14 }) : null),
-        p ? h('div', { fontSize: 34, fontWeight: 800, color: AC, marginTop: 10, display: 'flex' }, '@' + p.username) : h('div', { fontSize: 30, color: '#9a98a3', marginTop: 10, display: 'flex' }, 'Discografii rap complete, bifate album cu album'),
+        p ? h('div', { fontSize: 34, fontWeight: 800, color: AC, marginTop: 10, display: 'flex' }, '@' + p.username) : h('div', { fontSize: 30, color: '#9a98a3', marginTop: 10, display: 'flex' }, lang === 'en' ? 'Complete rap discographies, checked off album by album' : 'Discografii rap complete, bifate album cu album'),
         p && (p.tags || []).length ? h('div', { display: 'flex', gap: 10, marginTop: 16 }, (p.tags || []).map(t => { const [l, i, bg, fg] = TAG[t] || [String(t).toUpperCase(), '•', '#2a2a33', '#f1efe9']; return h('div', { display: 'flex', alignItems: 'center', gap: 8, padding: '7px 16px', borderRadius: 99, background: bg, color: fg, fontSize: 20, fontWeight: 800, letterSpacing: 2 }, l); })) : null,
         stats.length ? h('div', { display: 'flex', gap: 34, marginTop: 26 }, stats.map(([n, l]) => h('div', { display: 'flex', flexDirection: 'column' }, h('div', { fontFamily: 'Anton', fontSize: 50, lineHeight: 1, display: 'flex' }, String(n)), h('div', { fontSize: 19, color: '#9a98a3', fontWeight: 500, display: 'flex' }, l)))) : null)),
     // colțurile de jos: link + logo

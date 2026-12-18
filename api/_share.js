@@ -6,6 +6,9 @@ import { h, img, avatarData, LOGO, CHECK, TAG } from './_card.js';
 
 // insignele fixe (aceleași ca în app.js): id -> [icon, titlu, raritate]
 const BADGES = {"first": ["🎧", "Primul disc", 1], "p10": ["💿", "Colecționar", 1], "p25": ["📀", "Raft plin", 2], "p50": ["🗄️", "Arhivar", 2], "p100": ["🏛️", "Muzeu", 3], "p250": ["🌌", "Biblioteca din Alexandria", 4], "h10": ["⏱️", "10 ore", 1], "h24": ["🌙", "O zi întreagă", 2], "h50": ["🔋", "Maratonist", 3], "h100": ["🌍", "Turneu mondial", 4], "perf1": ["💯", "Fără skip", 1], "perf5": ["✨", "Gust impecabil", 3], "critic": ["🧊", "Critic dur", 2], "tier10": ["🏆", "Tier master", 2], "tierS": ["👑", "Doar legende", 2], "sf50": ["🎯", "Vânător de single-uri", 2], "sf200": ["📻", "Radio ambulant", 3], "sf500": ["🛰️", "Antena satelit", 4], "old": ["🦕", "Arheolog", 2], "fresh": ["📅", "La zi", 2], "tour": ["🧳", "Turistul", 3], "pick3": ["🎲", "Lasă soarta", 1], "vs": ["⚔️", "Duelist", 1], "bl10": ["👂", "Ureche fină", 1], "bl50": ["🎼", "Shazam uman", 2], "st5": ["🔥", "În formă", 2], "st10": ["☄️", "De neoprit", 3], "bl6k": ["🧠", "Enciclopedie", 4], "night": ["🦉", "Bufnița", 2], "binge": ["🍿", "Binge", 2], "loyal": ["🫡", "Fan devotat", 3]};
+const BADGES_EN = {"first": "First record", "p10": "Collector", "p25": "Full shelf", "p50": "Archivist", "p100": "Museum", "p250": "Library of Alexandria", "h10": "10 hours", "h24": "A whole day", "h50": "Marathoner", "h100": "World tour", "perf1": "No skips", "perf5": "Flawless taste", "critic": "Tough critic", "tier10": "Tier master", "tierS": "Legends only", "sf50": "Singles hunter", "sf200": "Walking radio", "sf500": "Satellite dish", "old": "Archaeologist", "fresh": "Up to date", "tour": "The tourist", "pick3": "Leave it to fate", "vs": "Duelist", "bl10": "Good ear", "bl50": "Human Shazam", "st5": "On a roll", "st10": "Unstoppable", "bl6k": "Encyclopedia", "night": "Night owl", "binge": "Binge", "loyal": "Die-hard fan"};
+// textele cardului în engleză (?l=en, când omul folosește site-ul în engleză)
+const EN = { 'proiecte ascultate': 'projects listened to', 'de muzică': 'of music', 'insigne': 'badges', 'ARTIST PREFERAT': 'FAVORITE ARTIST', 'ALBUM PREFERAT': 'FAVORITE ALBUM', 'VITRINA': 'SHOWCASE', 'ASCULTATE RECENT': 'RECENTLY PLAYED', 'BRONZ': 'BRONZE', 'ARGINT': 'SILVER', 'AUR': 'GOLD', 'DIAMANT': 'DIAMOND' };
 const TIERC = ['', ['#8a5a35', '#f3c49a'], ['#80868f', '#f4f7fa'], ['#a87b16', '#fff0b0'], ['#4fc8f5', '#e7c8ff']];
 const TIERN = ['', 'BRONZ', 'ARGINT', 'AUR', 'DIAMANT'];
 
@@ -22,10 +25,10 @@ function data() { // data.js (indexul site-ului): titluri, coperți, minute
   }
   return DATA = { A, ITEM };
 }
-function badge(id, A) {
-  if (BADGES[id]) return { ic: BADGES[id][0], t: BADGES[id][1], tier: BADGES[id][2] };
+function badge(id, A, en) {
+  if (BADGES[id]) return { ic: BADGES[id][0], t: en ? BADGES_EN[id] || BADGES[id][1] : BADGES[id][1], tier: BADGES[id][2] };
   const m = /^(half|all)-(.+)$/.exec(id); if (!m || !A[m[2]]) return null;
-  return m[1] === 'half' ? { ic: '🌗', t: 'Jumătate din ' + A[m[2]].name, tier: 2 } : { ic: '🏁', t: 'Discografia lui ' + A[m[2]].name, tier: 4 };
+  return m[1] === 'half' ? { ic: '🌗', t: (en ? 'Half of ' : 'Jumătate din ') + A[m[2]].name, tier: 2 } : { ic: '🏁', t: en ? A[m[2]].name + "'s discography" : 'Discografia lui ' + A[m[2]].name, tier: 4 };
 }
 const small = u => !u ? u : u.replace(/\d+x\d+bb/, '300x300bb').replace('ab67616d0000b273', 'ab67616d00001e02');
 async function pic(u) { // copertă -> data URI (doar jpg/png), cu limită de timp
@@ -42,7 +45,8 @@ async function pic(u) { // copertă -> data URI (doar jpg/png), cu limită de ti
 const okCol = c => /^#[0-9a-f]{6}$/.test(c || '') ? c : '#5fd4ff';
 const fmtH = m => m >= 60 ? Math.round(m / 60) + ' h' : m + ' min';
 
-export async function shareTree(p, fmt, inc) {
+export async function shareTree(p, fmt, inc, lang) {
+  const en = lang === 'en', T = s => en ? EN[s] || s : s;
   const W = 1080, H = fmt === 'story' ? 1920 : 1350, story = fmt === 'story';
   const { A, ITEM } = data(), ac = okCol(p.color);
   const checks = p.checks || {}, unl = p.unl || {};
@@ -50,12 +54,12 @@ export async function shareTree(p, fmt, inc) {
   const proj = done.filter(([k]) => ITEM[k].kind === 'p');
   // secțiunile alese (și pe care profilul le are)
   const S = [];
-  if (inc.has('s') && p.checks) S.push(['s', [[proj.length, 'proiecte ascultate'], [fmtH(proj.reduce((s, [k]) => s + ITEM[k].min, 0)), 'de muzică'], [Object.keys(unl).length, 'insigne']]]);
+  if (inc.has('s') && p.checks) S.push(['s', [[proj.length, T('proiecte ascultate')], [fmtH(proj.reduce((s, [k]) => s + ITEM[k].min, 0)), T('de muzică')], [Object.keys(unl).length, T('insigne')]]]);
   if (inc.has('f') && (A[p.fav_artist] || ITEM[p.fav_album])) S.push(['f', null]);
   if (inc.has('b') && p.unl) {
-    const got = Object.keys(unl).map(id => [id, badge(id, A)]).filter(x => x[1]);
-    const pins = ((p.meta || {}).pins || []).filter(id => unl[id] && badge(id, A));
-    const list = (pins.length ? pins.map(id => badge(id, A)) : got.sort((x, y) => y[1].tier - x[1].tier || String(unl[y[0]]).localeCompare(String(unl[x[0]]))).map(x => x[1])).slice(0, 3);
+    const got = Object.keys(unl).map(id => [id, badge(id, A, en)]).filter(x => x[1]);
+    const pins = ((p.meta || {}).pins || []).filter(id => unl[id] && badge(id, A, en));
+    const list = (pins.length ? pins.map(id => badge(id, A, en)) : got.sort((x, y) => y[1].tier - x[1].tier || String(unl[y[0]]).localeCompare(String(unl[x[0]]))).map(x => x[1])).slice(0, 3);
     if (list.length) S.push(['b', list]);
   }
   if (inc.has('t') && p.tiers) { const L = Object.keys(p.tiers).filter(k => p.tiers[k] === 'S' && ITEM[k]).slice(0, 5); if (L.length) S.push(['t', L]); }
@@ -86,15 +90,15 @@ export async function shareTree(p, fmt, inc) {
           h('div', { fontFamily: 'Anton', fontSize: 44 * k, lineHeight: 1.05, textTransform: 'uppercase', display: 'flex', marginTop: 6, overflow: 'hidden', maxHeight: 96 * k }, title.length > 26 ? title.slice(0, 25) + '…' : title),
           sub ? h('div', { fontSize: 22 * k, color: '#9a98a3', fontWeight: 800, display: 'flex', marginTop: 4 }, sub) : null));
       return h('div', { display: 'flex', flexDirection: story ? 'column' : 'row', gap: 20 * k },
-        fa ? tile(fa.art, true, 'ARTIST PREFERAT', fa.name, null, fa.color) : null,
-        fl ? tile(fl.art, false, 'ALBUM PREFERAT', fl.t, A[fl.a].name + ' · ' + fl.y, A[fl.a].color) : null); }
-    if (t === 'b') return h('div', { display: 'flex', flexDirection: 'column' }, label('VITRINA'), h('div', { display: 'flex', gap: 22 * k }, v.map(b => h('div', { display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1, padding: `${24 * k}px 12px`, borderRadius: 26, background: '#17171c', border: '2px solid #26262e' },
+        fa ? tile(fa.art, true, T('ARTIST PREFERAT'), fa.name, null, fa.color) : null,
+        fl ? tile(fl.art, false, T('ALBUM PREFERAT'), fl.t, A[fl.a].name + ' · ' + fl.y, A[fl.a].color) : null); }
+    if (t === 'b') return h('div', { display: 'flex', flexDirection: 'column' }, label(T('VITRINA')), h('div', { display: 'flex', gap: 22 * k }, v.map(b => h('div', { display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1, padding: `${24 * k}px 12px`, borderRadius: 26, background: '#17171c', border: '2px solid #26262e' },
       h('div', { width: 128 * k, height: 128 * k, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundImage: `linear-gradient(135deg, ${TIERC[b.tier][1]}, ${TIERC[b.tier][0]} 55%, ${TIERC[b.tier][1]})` },
         h('div', { width: 108 * k, height: 108 * k, borderRadius: 999, background: '#16161c', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 58 * k }, b.ic)),
       h('div', { fontFamily: 'Anton', fontSize: 34 * k, textTransform: 'uppercase', textAlign: 'center', marginTop: 16 * k, display: 'flex', lineHeight: 1.05 }, b.t.length > 22 ? b.t.slice(0, 21) + '…' : b.t),
-      h('div', { fontSize: 17 * k, fontWeight: 800, letterSpacing: 2, color: '#000', background: TIERC[b.tier][1], borderRadius: 99, padding: '4px 14px', marginTop: 10 * k, display: 'flex' }, TIERN[b.tier])))));
+      h('div', { fontSize: 17 * k, fontWeight: 800, letterSpacing: 2, color: '#000', background: TIERC[b.tier][1], borderRadius: 99, padding: '4px 14px', marginTop: 10 * k, display: 'flex' }, T(TIERN[b.tier]))))));
     const L = v.slice(0, 5), s = Math.floor(covW(L.length) * k);
-    return h('div', { display: 'flex', flexDirection: 'column' }, label(t === 't' ? 'TIER S' : 'ASCULTATE RECENT'),
+    return h('div', { display: 'flex', flexDirection: 'column' }, label(t === 't' ? 'TIER S' : T('ASCULTATE RECENT')),
       h('div', { display: 'flex', gap: 18 }, L.map(id => cov(ITEM[id].art, s, 18))));
   };
   const name = p.name || '', big = (name.length > 14 ? (name.length > 20 ? 64 : 84) : 108) * (story ? 1.08 : 1);
