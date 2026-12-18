@@ -319,7 +319,7 @@ function openMore() {
     ['#/insigne', 'insigne', _t('Insigne'), _t('Ce ai deblocat până acum'), '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>']];
   layer.innerHTML = `<div class="ovl sheet"><div class="sht"><i class="grab"></i>
     <div class="shg">${L2.map(x => `<a href="${x[0]}" class="${cur === x[1] ? 'on' : ''}"><svg viewBox="0 0 24 24">${x[4]}</svg>${x[1] === 'prieteni' ? '<i class="frn"></i>' : ''}<b>${x[2]}</b><span>${x[3]}</span></a>`).join('')}${me() && me().user ? `<a href="#/u/${esc(me().user)}" class="${cur === 'profile' ? 'on' : ''}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>${_t('Profilul meu')}</b><span>@${esc(me().user)}</span></a>` : ''}</div>
-    <div class="shl"><button data-act="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>${_t('Caută')}</button><a href="/discografie"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>${_t('Toate discografiile')}</a><button data-act="theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>${_t('Schimbă tema')}</button><button data-act="fb"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1 4 1 4H5"/></svg>${_t('Feedback')}</button></div></div></div>`;
+    <div class="shl"><button data-act="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>${_t('Caută')}</button><a href="${LANG === 'en' ? '/discography' : '/discografie'}"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>${_t('Toate discografiile')}</a><button data-act="theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>${_t('Schimbă tema')}</button><button data-act="fb"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-1 4 1 4H5"/></svg>${_t('Feedback')}</button></div></div></div>`;
   document.body.style.overflow = 'hidden'; frBadge();
   const o = $('.ovl', layer); o.addEventListener('click', e => { if (e.target === o || e.target.closest('.shg a,.shl a')) closeLayer(); });
 }
@@ -2538,6 +2538,7 @@ window.addEventListener('storage', e => { if (me() && e.key === ckey() && e.newV
 
 if (LANG === 'en') { // textele fixe din index.html; cheile sunt textele românești de acolo
   $$('[data-t]').forEach(el => { el.innerHTML = _t(el.innerHTML.trim()); });
+  $$('#foot a[href="/discografie"]').forEach(a => { a.href = '/discography'; });
   const fd = $('#fdate'), RM = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
   const bm = String(L.built || '').match(/(\d+)?\s*([a-zăâîșț]+)\s+(\d{4})/i), EM = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   if (fd && bm && RM.includes(bm[2].toLowerCase())) fd.textContent = _t('Date de pe Spotify și research propriu, actualizate în {d}.', { d: EM[RM.indexOf(bm[2].toLowerCase())] + ' ' + bm[3] });
