@@ -17,3 +17,7 @@ supabase-fix-*.sql
 
 # copia workflow-ului de backup (se pune pe GitHub din site)
 backup-pentru-github.yml
+
+# lista generata de Curatenie.bat
+unelte/de-sters.txt
+__pycache__/

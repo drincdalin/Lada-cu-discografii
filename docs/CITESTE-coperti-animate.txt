@@ -6,7 +6,7 @@ Site-ul le ia automat dupa nume, din data.js.
 
 Ca sa adaugi una noua: pune originalul aici si cere-i lui Claude sa o comprime si sa o lege.
 Originalele mari (*_artwork_square*.mp4, *_animated_square*.mp4) nu se urca pe GitHub/Vercel;
-'Curata folderul.bat' le muta in _de_sters.
+'unelte\Curatenie.bat' le sterge (dupa ce confirmi).
 
 Total: 85
 

@@ -65,8 +65,10 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 - [ ] More hip-hop, rap and trap artists, added a few at a time
 - [x] English version of the interface at `/en`, with the language saved in your account
 - [x] Home page grouped by generation (2020s, 2010s, 2000s, 1990s…), by year of each artist's first studio album
-- [ ] English versions of the artist pages for search engines
-- [ ] Automatic weekly discography updates
+- [x] English versions of the artist pages for search engines
+- [x] Seasonal themes that switch on by date: Christmas, New Year's Eve
+- [ ] More themes through the year: 1 December (Romania's national day), 4 May (space), 1 June, Halloween
+- [x] Weekly check for new releases (GitHub Actions + Apple Music), approved from a GitHub issue
 - [ ] Other music genres
 
 ## How it's built
@@ -88,7 +90,7 @@ Every discography includes studio albums, mixtapes, EPs, collaborations, deluxe 
 ├── style.css               styles (dark and light theme, mobile, up to 2560×1440)
 ├── data.js                 discography index, loaded on every visit (generated)
 ├── date/                   tracklists and previews per artist, loaded on demand (generated)
-├── teme/                   seasonal themes that switch on by date (e.g. Christmas)
+├── teme/                   seasonal themes that switch on by date (Christmas, New Year's Eve)
 ├── config.js               Supabase project URL + publishable key (safe to be public)
 ├── animate/                animated covers
 ├── discografie/            static artist pages for search engines

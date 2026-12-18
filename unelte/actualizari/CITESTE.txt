@@ -1,0 +1,30 @@
+Lansări noi (actualizări săptămânale)
+=====================================
+
+În fiecare luni dimineață, GitHub caută ce au scos artiștii de pe Lada în ultimele 60 de zile
+și deschide un issue „Lansări noi” în repo. Primești notificare pe GitHub (și pe email, dacă le ai pornite).
+
+Ce faci tu:
+  1. Deschizi issue-ul. Fiecare rând e o lansare, bifată.
+  2. Debifezi ce nu vrei (pe telefon: ⋯ -> Edit, [x] devine [ ]).
+     Dacă tipul e greșit, schimbi primul cuvânt din rând: album, mixtape, ep, colaborare,
+     compilatie, extinsa (deluxe), soundtrack, single.
+  3. Close issue („Close as completed”). În câteva minute ce a rămas bifat e pe site,
+     iar sub issue apare un comentariu cu ce s-a pus.
+  „Close as not planned” = nu se adaugă nimic. Ce debifezi sau respingi nu-ți mai e propus.
+
+Surse:
+  Apple Music: albume, EP-uri, mixtape-uri, single-uri, cu piese și preview-uri. Nu cere cheie.
+  Spotify (opțional): featuring-uri și link-uri „Deschide în Spotify”. Merge doar dacă pui în
+  GitHub -> Settings -> Secrets and variables -> Actions secretele SPOTIFY_CLIENT_ID și SPOTIFY_CLIENT_SECRET
+  (din aplicația ta de pe developer.spotify.com; Spotify cere Premium pe contul care are aplicația).
+  Fără Spotify, featuring-urile noi le adaugi cu Claude, ca până acum.
+
+stare.json:
+  "automat": true   -> sare peste issue și pune direct pe site tot ce găsește
+  "aid"             -> id-ul Apple Music al fiecărui artist (îl caută singur la prima rulare; null = negăsit,
+                       șterge rândul ca să mai încerce)
+  "respinse"        -> ce ai debifat, ca să nu-ți mai fie propus
+
+Pornire de mână: GitHub -> Actions -> Lansări noi -> Run workflow.
+Prima rulare durează mai mult (15-20 de minute), pentru că îi caută pe artiști în Apple Music.

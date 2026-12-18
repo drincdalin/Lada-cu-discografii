@@ -412,12 +412,16 @@ function ringSvg(v, c, bg = 'var(--w08)') {
 }
 /* tema zilei (calendarul e în index.html): bandă mică pe Acasă, se poate închide */
 const TEMA = window.LADA_TEMA || null;
-const temaKey = () => TEMA ? 'lada-tema-x:' + TEMA.id + ':' + new Date().getFullYear() : '';
+const temaKey = () => { if (!TEMA) return ''; const d = new Date(); return 'lada-tema-x:' + TEMA.id + ':' + (d.getMonth() < 6 ? d.getFullYear() - 1 : d.getFullYear()); }; // sezonul de iarnă ține de anul în care a început, ca banda închisă pe 31 să nu reapară pe 1
+/* butonul de efecte din bandă, pe teme: [când sunt pornite, când sunt oprite] */
+const TEMA_FX = { craciun: () => [_t('❄ Oprește zăpada'), _t('❄ Pornește zăpada')], revelion: () => [_t('✨ Oprește artificiile'), _t('✨ Pornește artificiile')] };
+const temaFxLbl = off => TEMA_FX[TEMA.id]()[off ? 1 : 0];
 function temaBand() {
   if (!TEMA || !TEMA.msg) return '';
   try { if (localStorage.getItem(temaKey())) return ''; } catch (e) {}
   const [t, sub] = TEMA.msg.split('|'), off = document.documentElement.classList.contains('fx-off');
-  return `<div class="tema-b"><div class="tx"><b>${esc(_t(t))}</b>${sub ? `<span>${esc(_t(sub))}</span>` : ''}</div>${TEMA.id === 'craciun' ? `<button class="fxb" data-act="fx">${off ? _t('❄ Pornește zăpada') : _t('❄ Oprește zăpada')}</button>` : ''}<button class="ib" data-act="temax" title="${_t('Ascunde')}">${ic.x}</button></div>`;
+  const d = new Date(), v = { y: d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear() };
+  return `<div class="tema-b"><div class="tx"><b>${esc(_t(t, v))}</b>${sub ? `<span>${esc(_t(sub, v))}</span>` : ''}</div>${TEMA_FX[TEMA.id] ? `<button class="fxb" data-act="fx">${temaFxLbl(off)}</button>` : ''}<button class="ib" data-act="temax" title="${_t('Ascunde')}">${ic.x}</button></div>`;
 }
 function renderHome() {
   const g = gStats();
@@ -2491,7 +2495,7 @@ document.addEventListener('click', e => {
       return loadAll(keys).then(() => { if (location.hash.startsWith('#/blind')) bStart(); }, () => { toast(_t('Nu pot încărca piesele (ești online?)')); renderBlind(); });
     }
     if (k === 'retry') return route();
-    if (k === 'fx') { const h = document.documentElement, off = !h.classList.contains('fx-off'); h.classList.toggle('fx-off', off); try { off ? localStorage.setItem('lada-fx-off', '1') : localStorage.removeItem('lada-fx-off'); } catch (e2) {} act.textContent = off ? _t('❄ Pornește zăpada') : _t('❄ Oprește zăpada'); return; }
+    if (k === 'fx') { const h = document.documentElement, off = !h.classList.contains('fx-off'); h.classList.toggle('fx-off', off); try { off ? localStorage.setItem('lada-fx-off', '1') : localStorage.removeItem('lada-fx-off'); } catch (e2) {} act.textContent = temaFxLbl(off); return; }
     if (k === 'temax') { try { localStorage.setItem(temaKey(), '1'); } catch (e2) {} const b = act.closest('.tema-b'); if (b) b.remove(); return; }
     if (k === 'bnext') return bNext();
     if (k === 'bsetup') return renderBlind();

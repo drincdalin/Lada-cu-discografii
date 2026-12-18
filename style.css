@@ -1449,3 +1449,13 @@ button,a,label,[data-act],[data-tick],[data-open]{touch-action:manipulation}
   .rankl{display:block;max-width:none;columns:2;column-gap:34px}
   .rankl>.row{break-inside:avoid;margin-bottom:4px}
 }
+
+/* banda temei zilei pe Acasă (culorile vin din teme/<id>.css) */
+.tema-b{display:flex;align-items:center;gap:12px;margin:16px 0 22px;padding:12px 16px;border-radius:16px;
+  background:var(--w05);border:1px solid var(--w10);font-size:15px;position:relative;z-index:6}
+.tema-b .tx{flex:1;min-width:0}
+.tema-b .tx b{display:block}
+.tema-b .tx span{color:var(--mut);font-size:13px}
+.tema-b .ib{flex:none}
+.tema-b .fxb{font:600 12px/1 inherit;padding:7px 10px;border-radius:999px;border:1px solid var(--w10);background:var(--w05);color:inherit;cursor:pointer;white-space:nowrap}
+@media (max-width:520px){.tema-b{flex-wrap:wrap;padding:12px 14px;gap:8px 10px}.tema-b .tx{flex:1 1 calc(100% - 52px)}.tema-b .ib{order:2}.tema-b .fxb{order:3}}

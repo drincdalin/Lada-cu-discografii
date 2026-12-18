@@ -19,3 +19,6 @@ Engleza:
 Rulare (din folderul site-ului):
   python unelte/scripturi/link_dupes.py
   python unelte/scripturi/gen_seo.py
+
+Lansări noi: unelte/actualizari/lansari.py (rulează singur pe GitHub în fiecare luni, vezi unelte/actualizari/CITESTE.txt)
+Curățenie: unelte/Curatenie.bat (arată ce nu mai folosește site-ul și șterge doar dacă confirmi)
