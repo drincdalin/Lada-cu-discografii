@@ -744,5 +744,6 @@
  "Arată toți ({n})": "Show all ({n})",
  "Arată mai puțini": "Show fewer",
  "Proiecte ascultate din discografie. Sus sunt artiștii la care ai ajuns cel mai departe.": "Projects listened to from the discography. The artists you are furthest along with are at the top.",
- "Media „păstrate/total” la proiectele cu scor. Sus sunt cei cu cel mai mare scor.": "Average \"kept/total\" for scored projects. The highest scores are at the top."
+ "Media „păstrate/total” la proiectele cu scor. Sus sunt cei cu cel mai mare scor.": "Average \"kept/total\" for scored projects. The highest scores are at the top.",
+ "Nimic nebifat nu încape în {m} min. Cel mai scurt e <b>{t}</b> ({d}), deci mărește timpul sau alege alți artiști.": "Nothing unchecked fits in {m} min. The shortest is <b>{t}</b> ({d}), so raise the time or pick other artists."
 }

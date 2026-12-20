@@ -747,22 +747,28 @@ function bindPick(o) {
 function choose() {
   const m = pickSet.mins;
   const pool = uq(L.artists.filter(a => pickSet.arts.has(a.key)).flatMap(a => a.projects)).filter(p => !done(p.id) && p.min && p.av !== 'uk');
-  const fresh = pool.filter(p => !pickSet.seen.has(p.id));
-  const P = fresh.length ? fresh : (pickSet.seen.clear(), pool);
   const lo = m - Math.max(6, m * .15), hi = m + Math.max(4, m * .08);
-  const singles = P.filter(p => p.min >= lo && p.min <= hi);
-  const short = P.filter(p => p.min < m - 3);
-  const combos = [];
-  for (let t = 0; t < 400 && combos.length < 30; t++) {
-    const k = Math.random() < .55 ? 2 : 3, pick = [], used = new Set();
-    for (let j = 0; j < k; j++) { const x = short[Math.floor(Math.random() * short.length)]; if (!x || used.has(x.id)) break; used.add(x.id); pick.push(x); }
-    if (pick.length !== k) continue;
-    const s = pick.reduce((a, b) => a + b.min, 0); if (s >= lo && s <= hi) combos.push(pick);
-  }
-  if (singles.length && (!combos.length || Math.random() < .6)) return [singles[Math.floor(Math.random() * singles.length)]];
-  if (combos.length) return combos[Math.floor(Math.random() * combos.length)];
-  const near = P.slice().sort((x, y) => Math.abs(x.min - m) - Math.abs(y.min - m));
-  return near.length ? [near[0]] : [];
+  // nu propunem niciodată ceva mai lung decât timpul ales (+ o marjă mică)
+  const tryFrom = P => {
+    const singles = P.filter(p => p.min >= lo && p.min <= hi);
+    const short = P.filter(p => p.min < m - 3);
+    const combos = [];
+    for (let t = 0; t < 400 && combos.length < 30; t++) {
+      const k = Math.random() < .55 ? 2 : 3, pick = [], used = new Set();
+      for (let j = 0; j < k; j++) { const x = short[Math.floor(Math.random() * short.length)]; if (!x || used.has(x.id)) break; used.add(x.id); pick.push(x); }
+      if (pick.length !== k) continue;
+      const s = pick.reduce((a, b) => a + b.min, 0); if (s >= lo && s <= hi) combos.push(pick);
+    }
+    if (singles.length && (!combos.length || Math.random() < .6)) return [singles[Math.floor(Math.random() * singles.length)]];
+    if (combos.length) return combos[Math.floor(Math.random() * combos.length)];
+    const near = P.filter(p => p.min <= hi).sort((x, y) => Math.abs(x.min - m) - Math.abs(y.min - m));
+    return near.length ? [near[0]] : [];
+  };
+  const fresh = pool.filter(p => !pickSet.seen.has(p.id));
+  let r = fresh.length ? tryFrom(fresh) : [];
+  if (!r.length) { pickSet.seen.clear(); r = tryFrom(pool); }
+  choose.shortest = r.length ? null : pool.slice().sort((x, y) => x.min - y.min)[0] || null;
+  return r;
 }
 function spin(o) {
   S.meta = S.meta || {}; S.meta.picks = (S.meta.picks || 0) + 1; save();
@@ -772,7 +778,7 @@ function spin(o) {
   setTimeout(() => {
     d.className = 'disc slow'; $('#pGo', o).disabled = false; $('#pGo', o).innerHTML = `${ic.play} ${_t('Altceva')}`;
     const lb = $('.lbl', d); if (lb) lb.style.backgroundImage = res[0] && res[0].art ? `url("${size(res[0].art, 300)}")` : '';
-    if (!res.length) { out.innerHTML = `<p class="sum">${_t('N-am găsit nimic nebifat pentru timpul ăsta. Încearcă alt interval sau alți artiști.')}</p>`; return; }
+    if (!res.length) { const sh = choose.shortest; out.innerHTML = `<p class="sum">${sh ? _t('Nimic nebifat nu încape în {m} min. Cel mai scurt e <b>{t}</b> ({d}), deci mărește timpul sau alege alți artiști.', { m: pickSet.mins, t: esc(sh.t), d: fmtMin(sh.min) }) : _t('N-am găsit nimic nebifat pentru timpul ăsta. Încearcă alt interval sau alți artiști.')}</p>`; return; }
     res.forEach(p => pickSet.seen.add(p.id));
     const tot = res.reduce((s, p) => s + p.min, 0);
     out.innerHTML = `<div class="results">${res.map(p => `<div class="res" style="--c:${A[p.a].color}"><div class="rc" data-open="${esc(p.id)}">${cover(p, 400)}</div><b>${esc(p.t)}</b><span style="color:${A[p.a].color}">${esc(A[p.a].name)}</span> <span>· ${TYPE1[p.ty] || ''} · ${p.n ? _n(p.n, '{n} piesă', '{n} piese', '{n} de piese') + ' · ' : ''}${fmtMin(p.min)}</span>
