@@ -193,4 +193,4 @@ Lada deliberately has no public average ratings and no public reviews, so nothin
 - [All discographies (English)](https://lada-cu-discografii.vercel.app/discography)
 - [Aplicația](https://lada-cu-discografii.vercel.app/)
 - [The app in English](https://lada-cu-discografii.vercel.app/en)
-- [Confidențialitate](https://lada-cu-discografii.vercel.app/confidentialitate.html)
+- [Confidențialitate](https://lada-cu-discografii.vercel.app/confidentialitate)

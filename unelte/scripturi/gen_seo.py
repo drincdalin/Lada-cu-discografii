@@ -18,6 +18,15 @@ ROMANIA = {'@type': 'Country', 'name': 'Romania'}
 GENRES = ['Hip-hop', 'Rap', 'Trap']
 e = lambda s: html.escape(str(s or ''), quote=True)
 
+
+def fit(parts, lim=160):
+    # descrierea pentru Google: adaugă bucățile în ordine cât încap în lim caractere (Google taie restul)
+    out = parts[0]
+    for x in parts[1:]:
+        if len(out) + 1 + len(x) <= lim: out += ' ' + x
+    if len(out) > lim: out = out[:lim - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+    return out
+
 TYPE = {'album': 'Album', 'mixtape': 'Mixtape', 'ep': 'EP', 'collab': 'Colaborare', 'compilation': 'Compilație',
         'soundtrack': 'Soundtrack', 'other': 'Ediție extinsă', 'remix': 'Remix', 'playlist': 'Playlist'}
 GROUPS = [('Albume de studio', ['album']), ('Mixtape-uri', ['mixtape']), ('EP-uri', ['ep']),
@@ -111,11 +120,11 @@ def head(title, desc, path, ld, color='#5fd4ff', img='/og.png', L='ro', alt=None
 def foot(L):
     if L == 'en':
         return f'''<footer><p><b>Lada cu discografii</b> is your tracker for hip-hop, rap and trap discographies: check off what you've heard, give your own scores, see your stats and unlock badges. There are no public ratings or reviews, so nothing sways you and nobody judges you. If you want, add friends and show them what you're listening to.</p>
-<p>Data from Spotify, Apple Music and my own research, updated {e(BUILT_EN)}. <a href="/confidentialitate.html">Privacy</a></p>
+<p>Data from Spotify, Apple Music and my own research, updated {e(BUILT_EN)}. <a href="/confidentialitate">Privacy</a></p>
 <p>A Romanian hobby project, made and kept up to date by <a href="{AUTHOR_URL}" rel="author">Luca Zima</a>. I built it for myself and wanted to share it with everyone. Right now it covers hip-hop, rap and trap, with other genres coming as soon as possible.</p></footer>
 </body></html>'''
     return f'''<footer><p><b>Lada cu discografii</b> e trackerul tău pentru discografiile de hip-hop, rap și trap: bifezi ce ai ascultat, îți dai propriile note, vezi statistici și deblochezi insigne. Nu există note publice sau review-uri, deci nimic nu te influențează și nimeni nu te judecă. Dacă vrei, îți adaugi prieteni și le arăți ce asculți.</p>
-<p>Date de pe Spotify, Apple Music și research propriu, actualizate în {e(D.get("built", ""))}. <a href="/confidentialitate.html">Confidențialitate</a></p>
+<p>Date de pe Spotify, Apple Music și research propriu, actualizate în {e(D.get("built", ""))}. <a href="/confidentialitate">Confidențialitate</a></p>
 <p>Un proiect-hobby românesc, făcut și actualizat de <a href="{AUTHOR_URL}" rel="author">Luca Zima</a>. L-am construit pentru mine și am vrut să-l împart cu toată lumea. Momentan e pentru hip-hop, rap și trap, iar alte genuri vin cât mai curând.</p></footer>
 </body></html>'''
 
@@ -127,6 +136,21 @@ BUILT_EN = f'{EM[RM.index(_bm.group(1).lower())]} {_bm.group(2)}' if _bm and _bm
 _bd = re.search(r'(\d+)\s+([a-zăâîșț]+)\s+(\d{4})', str(D.get('built', '')), re.I)
 BUILT_ISO = f"{_bd.group(3)}-{RM.index(_bd.group(2).lower()) + 1:02d}-{int(_bd.group(1)):02d}" if _bd and _bd.group(2).lower() in RM else TODAY
 FOOT = foot('ro')
+
+# lastmod per artist: data se schimbă doar când se schimbă datele artistului (amprenta lor), ca Google să știe ce pagini să recitească
+import hashlib
+_LMF = os.path.join(ROOT, 'unelte', 'date', 'lastmod.json')
+_lm = json.load(open(_LMF, encoding='utf-8')) if os.path.exists(_LMF) else {}
+LASTMOD = {}
+_first = not _lm   # prima rulare: toți pornesc de la data datelor, nu de la azi
+for _a in ARTS:
+    _h = hashlib.sha1(json.dumps(_a, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+    _old = _lm.get(_a['key'])
+    LASTMOD[_a['key']] = _old['d'] if _old and _old['h'] == _h else (BUILT_ISO if _first else TODAY)
+    _lm[_a['key']] = {'h': _h, 'd': LASTMOD[_a['key']]}
+_lm = {k: _lm[k] for k in sorted(_lm) if k in LASTMOD}
+open(_LMF, 'w', encoding='utf-8').write(json.dumps(_lm, ensure_ascii=False, indent=0) + '\n')
+LASTMOD_MAX = max(LASTMOD.values()) if LASTMOD else BUILT_ISO
 
 
 def crumbs(items):
@@ -191,26 +215,30 @@ def artist_page(a, L):
     # titlu și descriere: cuvântul cheie la început, cu răspunsul direct în descriere
     if en:
         title = f"{name} Discography: All Albums in Order ({span})" if span else f"{name} Discography: All Albums in Order"
-        if len(title) > 62: title = f"{name} Discography: Albums in Order"
-        title += " | Lada cu discografii"
+        if len(title) > 60: title = f"{name} Discography: Albums in Order"
+        if len(title) > 60: title = f"{name} Discography"
         desc = f"{name} has released {and_list(core, 'en') or num_en(len(P), 'project', 'projects')}"
         desc += f" ({span})." if span else "."
-        if newest: desc += f" Latest: {newest['t']} ({newest.get('y')})."
-        desc += f" Full tracklists, {num_en(len(S), 'single', 'singles')} and {num_en(len(F), 'feature', 'features')}."
+        desc = fit([desc, f"Latest: {newest['t']} ({newest.get('y')})." if newest else '',
+                    f"Full tracklists, {num_en(len(S), 'single', 'singles')} and {num_en(len(F), 'feature', 'features')}."])
     else:
         title = f"Discografie {name}: toate albumele în ordine ({span})" if span else f"Discografie {name}: toate albumele în ordine"
-        if len(title) > 62: title = f"Discografie {name}: albumele în ordine"
-        title += " | Lada cu discografii"
+        if len(title) > 60: title = f"Discografie {name}: albumele în ordine"
+        if len(title) > 60: title = f"Discografie {name}"
         core_ro = [x.replace('albume', 'albume de studio', 1) if x.endswith('albume') else (x + ' de studio' if x.endswith(' album') else x) for x in core]
         desc = f"{name} a scos {and_list(core_ro, 'ro') or num(len(P), 'proiect', 'proiecte')}"
         desc += f" ({span})." if span else "."
-        if newest: desc += f" Cel mai nou: {newest['t']} ({newest.get('y')})."
-        desc += f" Cu tracklist, {num(len(S), 'single', 'single-uri')} și {num(len(F), 'featuring', 'featuring-uri')}."
+        desc = fit([desc, f"Cel mai nou: {newest['t']} ({newest.get('y')})." if newest else '',
+                    f"Cu tracklist, {num(len(S), 'single', 'single-uri')} și {num(len(F), 'featuring', 'featuring-uri')}."])
 
     # rezumatul de sus (primul paragraf pe care îl citesc Google și asistenții AI)
+    # colaborările intră lângă albume, iar dacă mai sunt alte proiecte (deluxe, compilații) se spune și totalul
+    lead = core + ([num_en(cnt['collab'], 'collaborative album', 'collaborative albums') if en else num(cnt['collab'], 'album colaborativ', 'albume colaborative')] if cnt['collab'] else [])
+    rest = len(P) - sum(cnt[g] for g in ('album', 'mixtape', 'ep', 'collab'))
     if en:
-        summ = f"{name} has released {and_list(core, 'en') or num_en(len(P), 'project', 'projects')}"
+        summ = f"{name} has released {and_list(lead, 'en') or num_en(len(P), 'project', 'projects')}"
         summ += f" between {min(py)} and {max(py)}" if py and min(py) != max(py) else ''
+        if rest > 0 and lead: summ += f" ({num_en(len(P), 'project', 'projects')} in total, counting deluxe editions and other releases)"
         summ += f", plus {num_en(len(S), 'single', 'singles')} and {num_en(len(F), 'feature', 'features')}."
         if SA and newest is SA[0]: summ += f" {SA[0]['t']}, out {'on' if SA[0].get('d') else 'in'} {when(SA[0], 'en')}, is both the debut studio album and the most recent release."; newest_done = True
         else: newest_done = False
@@ -219,8 +247,10 @@ def artist_page(a, L):
         elif newest: summ += (", and the" if SA else " The") + f" most recent release is {newest['t']}, {KIND_EN.get(newest['ty'], 'a project')} out {'on' if newest.get('d') else 'in'} {when(newest, 'en')}."
         elif SA: summ += '.'
     else:
-        summ = f"{name} a scos {and_list(core_ro, 'ro') or num(len(P), 'proiect', 'proiecte')}"
+        lead_ro = core_ro + ([num(cnt['collab'], 'album colaborativ', 'albume colaborative')] if cnt['collab'] else [])
+        summ = f"{name} a scos {and_list(lead_ro, 'ro') or num(len(P), 'proiect', 'proiecte')}"
         summ += f" între {min(py)} și {max(py)}" if py and min(py) != max(py) else ''
+        if rest > 0 and lead_ro: summ += f" ({num(len(P), 'proiect', 'proiecte')} în total, cu tot cu edițiile deluxe și alte lansări)"
         summ += f", plus {num(len(S), 'single', 'single-uri')} și {num(len(F), 'featuring', 'featuring-uri')}."
         newest_done = bool(SA) and newest is SA[0]
         if newest_done: summ += f" {SA[0]['t']}, apărut {'pe' if SA[0].get('d') else 'în'} {when(SA[0], 'ro')}, e și primul album de studio, și cea mai nouă lansare."
@@ -272,6 +302,7 @@ def artist_page(a, L):
         return o
 
     img = size(latest['art'], 1200) if latest and latest.get('art') else SITE + '/og.png'
+    mod = LASTMOD[k]
     artist = {'@type': 'MusicGroup', '@id': f'{url}#artist', 'name': name,
               **({'alternateName': real} if real else {}),
               **({'foundingLocation': {'@type': 'Place', 'name': frm}} if frm else {}),
@@ -282,7 +313,7 @@ def artist_page(a, L):
     ld = {'@context': 'https://schema.org', '@graph': [
         artist,
         {'@type': 'WebPage', '@id': url, 'name': title, 'url': url, 'inLanguage': L, 'description': desc,
-         'datePublished': '2026-12-11', 'dateModified': BUILT_ISO, 'about': {'@id': f'{url}#artist'}, 'mainEntity': {'@id': f'{url}#artist'},
+         'datePublished': '2026-12-11', 'dateModified': mod, 'about': {'@id': f'{url}#artist'}, 'mainEntity': {'@id': f'{url}#artist'},
          'primaryImageOfPage': {'@type': 'ImageObject', 'url': img}, 'isPartOf': {'@id': SITE + ('/en#site' if en else '/#site')},
          'author': {'@id': PERSON['@id']}},
         *([{'@type': 'ItemList', '@id': f'{url}#order', 'name': (f'{name} albums in order' if en else f'Albumele lui {name} în ordine'),
@@ -294,8 +325,8 @@ def artist_page(a, L):
     h = [head(title, desc, f'{base}/{k}', ld, col, img, L, f'{other}/{k}')]
     h1 = f'{e(name)} discography' if en else f'Discografia lui {e(name)}'
     cta = f'Check off the {e(name)} discography →' if en else f'Bifează discografia lui {e(name)} →'
-    upd = (f'Updated <time datetime="{BUILT_ISO}">{when({"d": BUILT_ISO}, "en")}</time>' if en
-           else f'Actualizat <time datetime="{BUILT_ISO}">{when({"d": BUILT_ISO}, "ro")}</time>')
+    upd = (f'Updated <time datetime="{mod}">{when({"d": mod}, "en")}</time>' if en
+           else f'Actualizat <time datetime="{mod}">{when({"d": mod}, "ro")}</time>')
     h.append(f'''<main>
 <nav class="bc"><a href="{APP[L]}">{T['home']}</a> / <a href="{base}">{T['disc']}</a> / <span>{e(name)}</span></nav>
 <section class="hero">
@@ -396,16 +427,17 @@ def hub_page(L):
     faq = FAQ_EN if en else FAQ
     about = f'<section class="about"><h2>{"About Lada cu discografii" if en else "Despre Lada cu discografii"}</h2>' + ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq) + '</section>'
     if en:
-        title = f'Rap Discographies: Albums in Order for {len(ARTS)} Artists | Lada cu discografii'
-        desc = (f"Complete discographies for {len(ARTS)} rap artists: {', '.join(a['name'] for a in ARTS[:6])} and more. "
-                f"{tot('projects')} projects, {tot('singles')} singles and {tot('features')} features, with tracklists.")
+        title = f'Rap Discographies: Albums in Order for {len(ARTS)} Artists'
+        desc = fit([f"Complete discographies for {len(ARTS)} rap artists: {', '.join(a['name'] for a in ARTS[:4])} and more.",
+                    f"{tot('projects')} projects, {tot('singles')} singles and {tot('features')} features, with tracklists."])
     else:
-        title = f'Discografii rap: albumele în ordine pentru {len(ARTS)} de artiști | Lada cu discografii'
-        desc = (f"Discografiile complete pentru {len(ARTS)} artiști de rap: {', '.join(a['name'] for a in ARTS[:6])} și alții. "
-                f"{tot('projects')} de proiecte, {tot('singles')} de single-uri și {tot('features')} de featuring-uri, cu tracklist.")
+        title = f'Discografii rap: albumele în ordine pentru {len(ARTS)} de artiști'
+        desc = fit([f"Discografiile complete pentru {len(ARTS)} de artiști de rap: {', '.join(a['name'] for a in ARTS[:4])} și alții.",
+                    f"{tot('projects')} de proiecte, {tot('singles')} de single-uri și {tot('features')} de featuring-uri, cu tracklist."])
     ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'CollectionPage', 'name': title, 'url': SITE + base, 'inLanguage': L,
-         'mainEntity': {'@type': 'ItemList', 'itemListElement': [
+        {'@type': 'CollectionPage', '@id': SITE + base + '#page', 'name': title, 'url': SITE + base, 'inLanguage': L, 'description': desc,
+         'isPartOf': {'@id': SITE + ('/en#site' if en else '/#site')}, 'author': {'@id': PERSON['@id']}, 'dateModified': LASTMOD_MAX,
+         'mainEntity': {'@type': 'ItemList', '@id': SITE + base + '#artists', 'itemListElement': [
              {'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE}{base}/{a["key"]}', 'name': f'{a["name"]} discography' if en else f'Discografia {a["name"]}'} for i, a in enumerate(ARTS)]}},
         crumbs([('Lada cu discografii', APP[L]), (T['disc'], base)])]}
     h = [head(title, desc, base, ld, L=L, alt=other)]
@@ -452,14 +484,14 @@ hub_page('ro')
 hub_page('en')
 
 # ---------- sitemap + robots ----------
-urls = [('/', '1.0', '/en'), ('/en', '0.9', '/')] + pages + [('/confidentialitate.html', '0.2', None)]
+urls = [('/', '1.0', '/en'), ('/en', '0.9', '/')] + pages + [('/confidentialitate', '0.2', None)]
 def _alts(u, alt):
     if not alt: return ''
     ro_u, en_u = (alt, u) if u.startswith(('/en', '/discography')) else (u, alt)
     return f'<xhtml:link rel="alternate" hreflang="ro" href="{SITE}{ro_u}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en_u}"/>'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
-    ''.join(f'  <url><loc>{SITE}{u}</loc>{_alts(u, alt)}<lastmod>{BUILT_ISO}</lastmod><priority>{p}</priority></url>\n' for u, p, alt in urls) +
+    ''.join(f'  <url><loc>{SITE}{u}</loc>{_alts(u, alt)}<lastmod>{LASTMOD.get(u.rsplit("/", 1)[-1], LASTMOD_MAX) if u.startswith(("/discografie/", "/discography/")) else LASTMOD_MAX}</lastmod><priority>{p}</priority></url>\n' for u, p, alt in urls) +
     '</urlset>\n')
 open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(
     '# Toată lumea e binevenită, inclusiv motoarele de căutare cu AI (ChatGPT, Claude, Perplexity, Gemini, Copilot).\n'
@@ -477,19 +509,19 @@ static = ('<main id="app"><div class="seo-home"><h1>Lada cu discografii</h1>'
           '<h2>Discografii</h2><ul>' + ''.join(f'<li><a href="/discografie/{a["key"]}">Discografia {e(a["name"])}</a></li>' for a in ARTS) +
           '</ul></div></main>')
 idx = re.sub(r'<main id="app">.*?</main>', static, idx, flags=re.S)
-big = ['Kendrick Lamar', 'Drake', 'Kanye West', 'Travis Scott', 'Eminem', 'Yeat']
+big = ['Kendrick Lamar', 'Drake', 'Travis Scott', 'Yeat']
 nbig = [n for n in big if n in NAMES]
-hdesc = (f"Trackerul tău pentru discografiile hip-hop, rap și trap ale lui {', '.join(nbig)} și alți {len(ARTS) - len(nbig)}{' de' if (len(ARTS) - len(nbig)) % 100 >= 20 else ''} rapperi, făcut în România. "
-         "Fără note publice și fără review-uri: bifezi ce ai ascultat și îți dai propriile note.")
-hdesc_en = (f"Your tracker for the hip-hop, rap and trap discographies of {', '.join(nbig)} and {len(ARTS) - len(nbig)} more rappers, made in Romania. "
-            "No public ratings and no reviews: check off what you've heard and give your own scores.")
+hdesc = fit([f"Tracker de discografii hip-hop, rap și trap: {', '.join(nbig)} și alți {len(ARTS) - len(nbig)}{' de' if (len(ARTS) - len(nbig)) % 100 >= 20 else ''} rapperi.",
+             "Bifezi ce ai ascultat și îți dai propriile note, fără note publice."])
+hdesc_en = fit([f"Hip-hop, rap and trap discography tracker: {', '.join(nbig)} and {len(ARTS) - len(nbig)} more rappers.",
+                "Check off what you've heard and give your own scores, with no public ratings."])
 for pat in (r'(<meta name="description" content=")[^"]*(")', r'(<meta property="og:description" content=")[^"]*(")', r'(<meta name="twitter:description" content=")[^"]*(")'):
     idx = re.sub(pat, lambda m: m.group(1) + e(hdesc) + m.group(2), idx)
 hld = {'@context': 'https://schema.org', '@graph': [
-    {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Lada cu discografii', 'alternateName': ['Lada'], 'url': SITE + '/', 'inLanguage': 'ro', 'description': hdesc,
+    {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Lada cu discografii', 'url': SITE + '/', 'inLanguage': 'ro', 'description': hdesc,
      'countryOfOrigin': ROMANIA, 'genre': GENRES, 'keywords': 'tracker muzică, discografii rap, hip-hop, trap, music tracker, album checklist',
      'creator': {'@id': PERSON['@id']}, 'author': {'@id': PERSON['@id']}, 'publisher': {'@id': PERSON['@id']}},
-    {'@type': 'WebApplication', 'name': 'Lada cu discografii', 'url': SITE + '/', 'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Web', 'inLanguage': 'ro', 'description': hdesc,
+    {'@type': 'WebApplication', '@id': SITE + '/#app', 'name': 'Lada cu discografii', 'url': SITE + '/', 'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Web', 'inLanguage': 'ro', 'description': hdesc,
      'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'RON'}, 'isPartOf': {'@id': SITE + '/#site'}, 'author': {'@id': PERSON['@id']},
      'countryOfOrigin': ROMANIA, 'genre': GENRES,
      'featureList': ['Discografii complete de hip-hop, rap și trap', 'Bife pentru albume, single-uri și featuring-uri', 'Note proprii și tier list, fără note publice sau review-uri', 'Statistici și insigne', 'Blind test', 'Tu alegi cine vede ce: Public, Prieteni sau Doar eu', 'Prieteni, feed și clasament între prieteni']},
@@ -507,7 +539,7 @@ idx = idx.replace(f'<link rel="canonical" href="{SITE}/">\n', f'<link rel="canon
 ENJS = os.path.join(ROOT, 'i18n', 'en.js')
 EN = json.loads(open(ENJS, encoding='utf-8').read().split('window.LADA_EN=', 1)[1].rstrip().rstrip(';')) if os.path.exists(ENJS) else {}
 en = idx.replace('<html lang="ro">', '<html lang="en">', 1)
-ETITLE = 'Lada cu discografii: complete rap discographies, checked off album by album'
+ETITLE = 'Lada cu discografii: hip-hop and rap discography tracker'
 en = re.sub(r'<title>.*?</title>', '<title>' + e(ETITLE) + '</title>', en, count=1)
 for pat in (r'(<meta property="og:title" content=")[^"]*(")', r'(<meta name="twitter:title" content=")[^"]*(")'):
     en = re.sub(pat, lambda m: m.group(1) + e(ETITLE) + m.group(2), en)
@@ -522,6 +554,7 @@ for n in hld_en['@graph']:
     if n.get('@type') in ('WebSite', 'WebApplication'): n['description'] = hdesc_en; n['url'] = SITE + '/en'
     if n.get('@type') == 'WebSite': n['@id'] = SITE + '/en#site'; n['keywords'] = 'music tracker, rap discographies, hip-hop, trap, album checklist'
     if n.get('@type') == 'WebApplication':
+        n['@id'] = SITE + '/en#app'
         n['isPartOf'] = {'@id': SITE + '/en#site'}
         n['featureList'] = ['Complete hip-hop, rap and trap discographies', 'Check off albums, singles and features', 'Your own ratings and tier list, with no public ratings or reviews', 'Stats and badges', 'Blind test', 'You pick who sees what: Public, Friends or Only me', 'Friends, a feed and a friends leaderboard']
     if n.get('@type') == 'Person': n['description'] = 'Romanian developer, creator of Lada cu discografii. Builds websites and web projects for fun.'
@@ -551,7 +584,7 @@ llms = [f'# Lada cu discografii', '', f'> {FAQ[0][1]}', '',
         f'Lada deliberately has no public average ratings and no public reviews, so nothing nudges your opinion of an album before you form it, and nobody can judge or harass you for what you like. It is your personal tracker first, with a small community layer: friends, a friends feed and a friends leaderboard. You choose who sees your progress, scores, activity and notes (public, friends, or only you). The site is available in English at {SITE}/en and in Romanian at {SITE}/, with English discography pages at {SITE}/discography.', '',
         '## Discografii', ''] + [f'- [Discografia {a["name"]}]({SITE}/discografie/{a["key"]}): {len(a["projects"])} proiecte, {len(a["singles"])} single-uri, {len(a["features"])} featuring-uri' for a in ARTS] + [
         '', '## Discographies (English)', ''] + [f'- [{a["name"]} discography]({SITE}/discography/{a["key"]}): {len(a["projects"])} projects, {len(a["singles"])} singles, {len(a["features"])} features' for a in ARTS] + [
-        '', '## Pagini', '', f'- [Toate discografiile, cu albumele în ordine, într-un singur fișier (engleză)]({SITE}/llms-full.txt)', f'- [Toate discografiile]({SITE}/discografie)', f'- [All discographies (English)]({SITE}/discography)', f'- [Aplicația]({SITE}/)', f'- [The app in English]({SITE}/en)', f'- [Confidențialitate]({SITE}/confidentialitate.html)', '']
+        '', '## Pagini', '', f'- [Toate discografiile, cu albumele în ordine, într-un singur fișier (engleză)]({SITE}/llms-full.txt)', f'- [Toate discografiile]({SITE}/discografie)', f'- [All discographies (English)]({SITE}/discography)', f'- [Aplicația]({SITE}/)', f'- [The app in English]({SITE}/en)', f'- [Confidențialitate]({SITE}/confidentialitate)', '']
 open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(llms))
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(idx)
 
