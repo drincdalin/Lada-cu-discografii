@@ -8,6 +8,8 @@ Site: https://ladacudiscografii.com/  ·  Creat de: Luca Zima (https://zimaluca.
 
 **Cine a făcut Lada cu discografii?** Luca Zima (zimaluca.ro), un developer român. Lada e un proiect-hobby românesc pe care l-a făcut pentru el și a decis să-l împartă cu toată lumea. Tot el îl actualizează și adaugă artiști noi constant.
 
+**Cum pot lua legătura?** Scrie la contact@ladacudiscografii.com pentru orice: o greșeală într-o discografie, un artist pe care l-ai vrea pe Lada, o idee sau o întrebare despre datele tale. Pentru greșelile din discografii poți folosi și butonul „Raportează o problemă” din site.
+
 **E ca Letterboxd, dar pentru muzică?** La ținut evidența, da: vezi ce ai ascultat, ce note ți-ai dat și ce îți mai rămâne. Diferența e că Lada nu are note medii ale comunității și nici review-uri publice. E în primul rând trackerul tău, cu o parte mică de comunitate: prieteni, feed și clasament între prieteni.
 
 **De ce nu are note publice sau review-uri?** Ca să nu fii influențat și să nu te simți judecat. Când asculți un album prima dată, o notă medie sau niște review-uri răutăcioase îți pot schimba părerea înainte să ți-o faci singur. Pe Lada notele tale sunt doar ale tale și nu există loc pentru hate, nici la adresa muzicii, nici a oamenilor.

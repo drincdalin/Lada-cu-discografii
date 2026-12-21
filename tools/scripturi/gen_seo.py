@@ -2,6 +2,7 @@
 import json, os, html, datetime, re
 
 SITE = 'https://ladacudiscografii.com'
+CONTACT = 'contact@ladacudiscografii.com'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))  # folderul proiectului
 WEB = os.path.join(ROOT, 'public')  # ce se publică pe site
 D = json.load(open(os.path.join(ROOT, 'tools', 'date', 'lada.json'), encoding='utf-8'))  # master-ul complet
@@ -121,11 +122,11 @@ def head(title, desc, path, ld, color='#5fd4ff', img='/og.png', L='ro', alt=None
 def foot(L):
     if L == 'en':
         return f'''<footer><p><b>Lada cu discografii</b> is your tracker for hip-hop, rap and trap discographies: check off what you've heard, give your own scores, see your stats and unlock badges. There are no public ratings or reviews, so nothing sways you and nobody judges you. If you want, add friends and show them what you're listening to.</p>
-<p>Data from Spotify, Apple Music and my own research, updated {e(BUILT_EN)}. <a href="/confidentialitate">Privacy</a></p>
+<p>Data from Spotify, Apple Music and my own research, updated {e(BUILT_EN)}. <a href="/confidentialitate">Privacy</a> · <a href="mailto:{CONTACT}">Contact</a></p>
 <p>A Romanian hobby project, made and kept up to date by <a href="{AUTHOR_URL}" rel="author">Luca Zima</a>. I built it for myself and wanted to share it with everyone. Right now it covers hip-hop, rap and trap, with other genres coming as soon as possible.</p></footer>
 </body></html>'''
     return f'''<footer><p><b>Lada cu discografii</b> e trackerul tău pentru discografiile de hip-hop, rap și trap: bifezi ce ai ascultat, îți dai propriile note, vezi statistici și deblochezi insigne. Nu există note publice sau review-uri, deci nimic nu te influențează și nimeni nu te judecă. Dacă vrei, îți adaugi prieteni și le arăți ce asculți.</p>
-<p>Date de pe Spotify, Apple Music și research propriu, actualizate în {e(D.get("built", ""))}. <a href="/confidentialitate">Confidențialitate</a></p>
+<p>Date de pe Spotify, Apple Music și research propriu, actualizate în {e(D.get("built", ""))}. <a href="/confidentialitate">Confidențialitate</a> · <a href="mailto:{CONTACT}">Contact</a></p>
 <p>Un proiect-hobby românesc, făcut și actualizat de <a href="{AUTHOR_URL}" rel="author">Luca Zima</a>. L-am construit pentru mine și am vrut să-l împart cu toată lumea. Momentan e pentru hip-hop, rap și trap, iar alte genuri vin cât mai curând.</p></footer>
 </body></html>'''
 
@@ -398,9 +399,11 @@ for a in ARTS:
 
 # ---------- despre (vizibil pe hub, același text în llms.txt) ----------
 NAMES = [a['name'] for a in ARTS]
+MAILTO = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
 FAQ = [
  ('Ce este Lada cu discografii?', f'Lada cu discografii e un tracker gratuit, făcut în România, pentru discografiile complete ale artiștilor de hip-hop, rap și trap ({len(ARTS)} acum). Bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat, îți dai propriile note, vezi statistici, joci blind test și deblochezi insigne.'),
  ('Cine a făcut Lada cu discografii?', 'Luca Zima (zimaluca.ro), un developer român. Lada e un proiect-hobby românesc pe care l-a făcut pentru el și a decis să-l împartă cu toată lumea. Tot el îl actualizează și adaugă artiști noi constant.'),
+ ('Cum pot lua legătura?', f'Scrie la {CONTACT} pentru orice: o greșeală într-o discografie, un artist pe care l-ai vrea pe Lada, o idee sau o întrebare despre datele tale. Pentru greșelile din discografii poți folosi și butonul „Raportează o problemă” din site.'),
  ('E ca Letterboxd, dar pentru muzică?', 'La ținut evidența, da: vezi ce ai ascultat, ce note ți-ai dat și ce îți mai rămâne. Diferența e că Lada nu are note medii ale comunității și nici review-uri publice. E în primul rând trackerul tău, cu o parte mică de comunitate: prieteni, feed și clasament între prieteni.'),
  ('De ce nu are note publice sau review-uri?', 'Ca să nu fii influențat și să nu te simți judecat. Când asculți un album prima dată, o notă medie sau niște review-uri răutăcioase îți pot schimba părerea înainte să ți-o faci singur. Pe Lada notele tale sunt doar ale tale și nu există loc pentru hate, nici la adresa muzicii, nici a oamenilor.'),
  ('Cine vede ce ascult?', 'Tu alegi. Pentru progres, scoruri, activitate și notițe alegi separat Public, Prieteni sau Doar eu. Implicit le văd doar prietenii, iar notițele doar tu. Topul „Ce ascultă lumea” arată doar numere, fără nume, și un album apare acolo doar dacă l-au ascultat minim 3 oameni în aceeași săptămână.'),
@@ -412,6 +415,7 @@ FAQ = [
 FAQ_EN = [
  ('What is Lada cu discografii?', f"Lada cu discografii is a free tracker, made in Romania, for the complete discographies of hip-hop, rap and trap artists ({len(ARTS)} for now). You check off the albums, mixtapes, EPs, singles and features you've heard, give your own scores, see your stats, play a blind test and unlock badges."),
  ('Who made Lada cu discografii?', 'Luca Zima (zimaluca.ro), a Romanian developer. Lada is a Romanian hobby project he built for himself and decided to share with everyone. He keeps it updated and adds new artists all the time.'),
+ ('How can I get in touch?', f'Email {CONTACT} about anything: a mistake in a discography, an artist you\'d like on Lada, an idea or a question about your data. For mistakes in a discography you can also use the “Report a problem” button on the site.'),
  ('Is it like Letterboxd, but for music?', "For keeping track, yes: you see what you've heard, how you scored it and what's left. The difference is that Lada has no community average ratings and no public reviews. It's your tracker first, with a small community side: friends, a feed and a friends leaderboard."),
  ('Why are there no public ratings or reviews?', "So you don't get swayed and don't feel judged. When you hear an album for the first time, an average score or a few nasty reviews can change your mind before you've made it up yourself. On Lada your scores are yours alone, and there's no room for hate, toward the music or toward people."),
  ('Who can see what I listen to?', 'You decide. For progress, scores, activity and notes you pick Public, Friends or Only me separately. By default only friends see them, and only you see your notes. The "What everyone\'s playing" chart shows numbers only, no names, and an album only shows up there if at least 3 people played it in the same week.'),
@@ -426,7 +430,7 @@ def hub_page(L):
     en, T, base, other = L == 'en', TX[L], BASE[L], BASE['ro' if L == 'en' else 'en']
     app = APP[L] + '#'
     faq = FAQ_EN if en else FAQ
-    about = f'<section class="about"><h2>{"About Lada cu discografii" if en else "Despre Lada cu discografii"}</h2>' + ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq) + '</section>'
+    about = f'<section class="about"><h2>{"About Lada cu discografii" if en else "Despre Lada cu discografii"}</h2>' + ''.join(f'<h3>{e(q)}</h3><p>{e(a).replace(CONTACT, MAILTO)}</p>' for q, a in faq) + '</section>'
     if en:
         title = f'Rap Discographies: Albums in Order for {len(ARTS)} Artists'
         desc = fit([f"Complete discographies for {len(ARTS)} rap artists: {', '.join(a['name'] for a in ARTS[:4])} and more.",
