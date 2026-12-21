@@ -1,6 +1,6 @@
 # Lada cu discografii: complete hip-hop, rap and trap discographies
 
-> Lada cu discografii is a free tracker, made in Romania, for the complete discographies of hip-hop, rap and trap artists (76 for now). You check off the albums, mixtapes, EPs, singles and features you've heard, give your own scores, see your stats, play a blind test and unlock badges. Made by Luca Zima (https://zimaluca.ro/), Romania. Data from Spotify, Apple Music and my own research, last updated December 18, 2026.
+> Lada cu discografii is a free tracker, made in Romania, for the complete discographies of hip-hop, rap and trap artists (76 for now). You check off the albums, mixtapes, EPs, singles and features you've heard, give your own scores, see your stats, play a blind test and unlock badges. Made by Luca Zima (https://zimaluca.ro/), Romania. Data from Spotify, Apple Music and my own research, last updated December 21, 2026.
 
 Each section below lists one artist: who they are, their studio albums in order, mixtapes and EPs, and counts. The full page for each artist, with tracklists, is linked in the heading. Romanian pages: https://ladacudiscografii.com/discografie/<artist>.
 
@@ -92,7 +92,7 @@ BigXthaPlug is from Dallas and has one of the deepest voices in rap right now. "
 
 ## [Cash Cobain](https://ladacudiscografii.com/discography/cash-cobain)
 
-Real name: Cashmere Lavon Small · From: New York (Bronx), New York, USA · 4 projects, 26 singles, 28 features
+Real name: Cashmere Lavon Small · From: New York (Bronx), New York, USA · 4 projects, 26 singles, 29 features
 
 Cash Cobain is a rapper and producer from the Bronx, New York, and is credited with inventing "sexy drill": drill over old R&B samples, with lyrics about girls instead of beef. "Fisherrr" with Bay Swag became a hit in 2024, the same year he released his debut album, PLAY CASH COBAIN.
 
@@ -123,7 +123,7 @@ Chance the Rapper is from Chicago and made it big without a record label, just w
 
 ## [Che](https://ladacudiscografii.com/discography/che)
 
-Real name: Chase Shaun Mitchell · From: Atlanta, Georgia, USA · 9 projects, 21 singles, 2 features
+Real name: Chase Shaun Mitchell · From: Atlanta, Georgia, USA · 9 projects, 21 singles, 3 features
 
 Che is from Atlanta, was born in 2006 and produces much of his own music. He makes maximalist rage, with distorted bass and live-show energy, and he started out online with remixes of Yeat. REST IN BASS, from 2025, was very well received by critics: Pitchfork gave it an 8.3.
 
@@ -158,7 +158,7 @@ Childish Gambino is the music name of Donald Glover, known first as an actor on 
 
 ## [DDG](https://ladacudiscografii.com/discography/ddg)
 
-Real name: Darryl Dwayne Granberry Jr. · From: Pontiac, Michigan, USA · 13 projects, 81 singles, 17 features
+Real name: Darryl Dwayne Granberry Jr. · From: Pontiac, Michigan, USA · 13 projects, 81 singles, 18 features
 
 DDG is from Pontiac, Michigan, and started out as a YouTuber in 2014 before switching to rap. "Moonwalking in Calabasas" went double platinum, and in 2021 he made the XXL Freshman Class. His trap is light and pop-leaning, and he has stayed active as a streamer too.
 
@@ -621,7 +621,7 @@ Offset is the Migos member with the most aggressive flow; much of "Bad and Bouje
 
 ## [OsamaSon](https://ladacudiscografii.com/discography/osamason)
 
-Real name: Amari Deshawn Adham Middleton · From: Columbus, Ohio (born); raised in Goose Creek, South Carolina, USA · 7 projects, 29 singles, 1 feature
+Real name: Amari Deshawn Adham Middleton · From: Columbus, Ohio (born); raised in Goose Creek, South Carolina, USA · 7 projects, 29 singles, 2 features
 
 OsamaSon was born in Ohio and grew up in South Carolina. He makes rage at full volume: blown-out beats, distorted vocals and chaotic energy. "Cts-V" and "Troops" made him known in the underground in 2023, and Jump Out was his first album to enter the Billboard 200.
 
@@ -805,7 +805,7 @@ Wiz Khalifa was born in North Dakota, but he belongs to Pittsburgh: "Black and Y
 
 ## [Yeat](https://ladacudiscografii.com/discography/yeat)
 
-Real name: Noah Olivier Smith · From: Portland, Oregon · 18 projects, 29 singles, 52 features
+Real name: Noah Olivier Smith · From: Portland, Oregon · 18 projects, 29 singles, 53 features
 
 Yeat came out of the SoundCloud underground with a sound all his own: rage beats full of bells, vocals pushed through Auto-Tune until they become an instrument, and slang he made up himself ("twizzy", "luh geeky"). "Gët Busy" and "Money So Big" took him to TikTok in 2021. From there he put out almost one project a year, up to LYFESTYLE, his first album to hit No. 1 on the Billboard 200.
 
@@ -829,7 +829,7 @@ Young Thug is one of the most influential Atlanta rappers of the last 15 years. 
 
 ## [YoungBoy Never Broke Again](https://ladacudiscografii.com/discography/youngboy)
 
-Real name: Kentrell DeSean Gaulden · From: Baton Rouge, Louisiana · 39 projects, 88 singles, 31 features
+Real name: Kentrell DeSean Gaulden · From: Baton Rouge, Louisiana · 39 projects, 88 singles, 32 features
 
 YoungBoy Never Broke Again (NBA YoungBoy) started recording as a teenager in Baton Rouge and became one of the most prolific rappers of his generation: dozens of mixtapes on top of his studio albums. His style mixes hard street rap with very emotional songs, sung close to shouting. The RIAA named him the most certified rapper in history.
 
