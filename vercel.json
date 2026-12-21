@@ -66,6 +66,19 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "lada-cu-discografii.vercel.app"
+        }
+      ],
+      "destination": "https://ladacudiscografii.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/u/:name",

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 export const SB_URL = 'https://bjonpwvdsbbpetfzuilc.supabase.co';
 export const SB_KEY = 'sb_publishable_oFJ1VJIZ08hxabXVRYEHSA_2DK-vHBv'; // cheie publică (aceeași ca în config.js)
-export const SITE = 'https://lada-cu-discografii.vercel.app';
+export const SITE = 'https://ladacudiscografii.com';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const cleanUser = u => String(u || '').toLowerCase().replace(/[^a-z0-9_.]/g, '').slice(0, 20);
@@ -86,6 +86,6 @@ export async function cardTree(p, lang) {
         stats.length ? h('div', { display: 'flex', gap: 34, marginTop: 26 }, stats.map(([n, l]) => h('div', { display: 'flex', flexDirection: 'column' }, h('div', { fontFamily: 'Anton', fontSize: 50, lineHeight: 1, display: 'flex' }, String(n)), h('div', { fontSize: 19, color: '#9a98a3', fontWeight: 500, display: 'flex' }, l)))) : null)),
     // colțurile de jos: link + logo
     h('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
-      h('div', { fontSize: 22, fontWeight: 800, color: AC, display: 'flex' }, p ? `lada-cu-discografii.vercel.app/u/${p.username}` : 'lada-cu-discografii.vercel.app'),
+      h('div', { fontSize: 22, fontWeight: 800, color: AC, display: 'flex' }, p ? `ladacudiscografii.com/u/${p.username}` : 'ladacudiscografii.com'),
       h('div', { display: 'flex', alignItems: 'center', gap: 10, color: '#9a98a3', fontSize: 18, fontWeight: 800, letterSpacing: 2 }, 'LADA', img(LOGO, { width: 30, height: 30 }))));
 }

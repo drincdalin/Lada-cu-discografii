@@ -1,7 +1,7 @@
 # Genereaza paginile statice pentru SEO: /discografie, /discografie/<artist>, sitemap.xml, robots.txt
 import json, os, html, datetime, re
 
-SITE = 'https://lada-cu-discografii.vercel.app'
+SITE = 'https://ladacudiscografii.com'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))  # folderul proiectului
 WEB = os.path.join(ROOT, 'public')  # ce se publică pe site
 D = json.load(open(os.path.join(ROOT, 'tools', 'date', 'lada.json'), encoding='utf-8'))  # master-ul complet

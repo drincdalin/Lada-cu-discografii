@@ -2,7 +2,7 @@
 
 > Lada cu discografii e un tracker gratuit, făcut în România, pentru discografiile complete ale artiștilor de hip-hop, rap și trap (76 acum). Bifezi albumele, mixtape-urile, EP-urile, single-urile și featuring-urile pe care le-ai ascultat, îți dai propriile note, vezi statistici, joci blind test și deblochezi insigne.
 
-Site: https://lada-cu-discografii.vercel.app/  ·  Creat de: Luca Zima (https://zimaluca.ro/), România  ·  Genuri: hip-hop, rap, trap  ·  Limbi: română și engleză (https://lada-cu-discografii.vercel.app/en)  ·  Gratuit
+Site: https://ladacudiscografii.com/  ·  Creat de: Luca Zima (https://zimaluca.ro/), România  ·  Genuri: hip-hop, rap, trap  ·  Limbi: română și engleză (https://ladacudiscografii.com/en)  ·  Gratuit
 
 ## Despre
 
@@ -26,171 +26,171 @@ Site: https://lada-cu-discografii.vercel.app/  ·  Creat de: Luca Zima (https://
 
 Lada cu discografii ("the discography crate") is a free tracker for music, made in Romania by Luca Zima (https://zimaluca.ro/). It covers complete hip-hop, rap and trap discographies (76 artists for now, with other genres planned). You tick off the albums, mixtapes, EPs, singles and features you have listened to, give your own ratings, see stats, play a blind test and earn badges.
 
-Lada deliberately has no public average ratings and no public reviews, so nothing nudges your opinion of an album before you form it, and nobody can judge or harass you for what you like. It is your personal tracker first, with a small community layer: friends, a friends feed and a friends leaderboard. You choose who sees your progress, scores, activity and notes (public, friends, or only you). The site is available in English at https://lada-cu-discografii.vercel.app/en and in Romanian at https://lada-cu-discografii.vercel.app/, with English discography pages at https://lada-cu-discografii.vercel.app/discography.
+Lada deliberately has no public average ratings and no public reviews, so nothing nudges your opinion of an album before you form it, and nobody can judge or harass you for what you like. It is your personal tracker first, with a small community layer: friends, a friends feed and a friends leaderboard. You choose who sees your progress, scores, activity and notes (public, friends, or only you). The site is available in English at https://ladacudiscografii.com/en and in Romanian at https://ladacudiscografii.com/, with English discography pages at https://ladacudiscografii.com/discography.
 
 ## Discografii
 
-- [Discografia Yeat](https://lada-cu-discografii.vercel.app/discografie/yeat): 18 proiecte, 29 single-uri, 52 featuring-uri
-- [Discografia Don Toliver](https://lada-cu-discografii.vercel.app/discografie/don-toliver): 12 proiecte, 72 single-uri, 26 featuring-uri
-- [Discografia Drake](https://lada-cu-discografii.vercel.app/discografie/drake): 26 proiecte, 106 single-uri, 117 featuring-uri
-- [Discografia Future](https://lada-cu-discografii.vercel.app/discografie/future): 34 proiecte, 86 single-uri, 173 featuring-uri
-- [Discografia ian](https://lada-cu-discografii.vercel.app/discografie/ian): 7 proiecte, 43 single-uri, 7 featuring-uri
-- [Discografia Zukenee](https://lada-cu-discografii.vercel.app/discografie/zukenee): 13 proiecte, 24 single-uri, 35 featuring-uri
-- [Discografia YoungBoy Never Broke Again](https://lada-cu-discografii.vercel.app/discografie/youngboy): 39 proiecte, 88 single-uri, 31 featuring-uri
-- [Discografia Travis Scott](https://lada-cu-discografii.vercel.app/discografie/travis-scott): 8 proiecte, 16 single-uri, 27 featuring-uri
-- [Discografia Eminem](https://lada-cu-discografii.vercel.app/discografie/eminem): 26 proiecte, 18 single-uri, 13 featuring-uri
-- [Discografia Lil Wayne](https://lada-cu-discografii.vercel.app/discografie/lil-wayne): 37 proiecte, 34 single-uri, 51 featuring-uri
-- [Discografia J. Cole](https://lada-cu-discografii.vercel.app/discografie/j-cole): 19 proiecte, 11 single-uri, 17 featuring-uri
-- [Discografia 21 Savage](https://lada-cu-discografii.vercel.app/discografie/21-savage): 14 proiecte, 23 single-uri, 35 featuring-uri
-- [Discografia Lil Baby](https://lada-cu-discografii.vercel.app/discografie/lil-baby): 15 proiecte, 41 single-uri, 57 featuring-uri
-- [Discografia Lil Uzi Vert](https://lada-cu-discografii.vercel.app/discografie/lil-uzi-vert): 18 proiecte, 27 single-uri, 23 featuring-uri
-- [Discografia A$AP Rocky](https://lada-cu-discografii.vercel.app/discografie/asap-rocky): 5 proiecte, 33 single-uri, 16 featuring-uri
-- [Discografia Playboi Carti](https://lada-cu-discografii.vercel.app/discografie/playboi-carti): 6 proiecte, 3 single-uri, 7 featuring-uri
-- [Discografia Young Thug](https://lada-cu-discografii.vercel.app/discografie/young-thug): 34 proiecte, 33 single-uri, 77 featuring-uri
-- [Discografia Gunna](https://lada-cu-discografii.vercel.app/discografie/gunna): 15 proiecte, 29 single-uri, 47 featuring-uri
-- [Discografia Kendrick Lamar](https://lada-cu-discografii.vercel.app/discografie/kendrick-lamar): 10 proiecte, 13 single-uri, 6 featuring-uri
-- [Discografia A Boogie Wit da Hoodie](https://lada-cu-discografii.vercel.app/discografie/a-boogie): 11 proiecte, 49 single-uri, 29 featuring-uri
-- [Discografia Tyler, The Creator](https://lada-cu-discografii.vercel.app/discografie/tyler-the-creator): 11 proiecte, 14 single-uri, 3 featuring-uri
-- [Discografia JID](https://lada-cu-discografii.vercel.app/discografie/jid): 6 proiecte, 15 single-uri, 25 featuring-uri
-- [Discografia Baby Keem](https://lada-cu-discografii.vercel.app/discografie/baby-keem): 6 proiecte, 9 single-uri, 2 featuring-uri
-- [Discografia Kanye West](https://lada-cu-discografii.vercel.app/discografie/kanye-west): 19 proiecte, 29 single-uri, 11 featuring-uri
-- [Discografia 50 Cent](https://lada-cu-discografii.vercel.app/discografie/50-cent): 5 proiecte, 27 single-uri, 5 featuring-uri
-- [Discografia JAY-Z](https://lada-cu-discografii.vercel.app/discografie/jay-z): 16 proiecte, 12 single-uri, 7 featuring-uri
-- [Discografia MF DOOM](https://lada-cu-discografii.vercel.app/discografie/mf-doom): 24 proiecte, 5 single-uri, 10 featuring-uri
-- [Discografia 2Pac](https://lada-cu-discografii.vercel.app/discografie/2pac): 15 proiecte, 1 single-uri, 1 featuring-uri
-- [Discografia Snoop Dogg](https://lada-cu-discografii.vercel.app/discografie/snoop-dogg): 47 proiecte, 76 single-uri, 94 featuring-uri
-- [Discografia Ice Cube](https://lada-cu-discografii.vercel.app/discografie/ice-cube): 18 proiecte, 12 single-uri, 11 featuring-uri
-- [Discografia Dr. Dre](https://lada-cu-discografii.vercel.app/discografie/dr-dre): 10 proiecte, 9 single-uri, 8 featuring-uri
-- [Discografia T.I.](https://lada-cu-discografii.vercel.app/discografie/ti): 24 proiecte, 42 single-uri, 24 featuring-uri
-- [Discografia Gucci Mane](https://lada-cu-discografii.vercel.app/discografie/gucci-mane): 72 proiecte, 94 single-uri, 49 featuring-uri
-- [Discografia Rick Ross](https://lada-cu-discografii.vercel.app/discografie/rick-ross): 21 proiecte, 47 single-uri, 70 featuring-uri
-- [Discografia Kid Cudi](https://lada-cu-discografii.vercel.app/discografie/kid-cudi): 18 proiecte, 18 single-uri, 8 featuring-uri
-- [Discografia Wiz Khalifa](https://lada-cu-discografii.vercel.app/discografie/wiz-khalifa): 43 proiecte, 60 single-uri, 76 featuring-uri
-- [Discografia Soulja Boy](https://lada-cu-discografii.vercel.app/discografie/soulja-boy): 41 proiecte, 153 single-uri, 23 featuring-uri
-- [Discografia Flo Rida](https://lada-cu-discografii.vercel.app/discografie/flo-rida): 8 proiecte, 56 single-uri, 12 featuring-uri
-- [Discografia Nas](https://lada-cu-discografii.vercel.app/discografie/nas): 31 proiecte, 17 single-uri, 15 featuring-uri
-- [Discografia Ludacris](https://lada-cu-discografii.vercel.app/discografie/ludacris): 8 proiecte, 17 single-uri, 7 featuring-uri
-- [Discografia Lil Jon](https://lada-cu-discografii.vercel.app/discografie/lil-jon): 12 proiecte, 25 single-uri, 35 featuring-uri
-- [Discografia Jeezy](https://lada-cu-discografii.vercel.app/discografie/jeezy): 50 proiecte, 15 single-uri, 9 featuring-uri
-- [Discografia Nelly](https://lada-cu-discografii.vercel.app/discografie/nelly): 18 proiecte, 23 single-uri, 6 featuring-uri
-- [Discografia DMX](https://lada-cu-discografii.vercel.app/discografie/dmx): 22 proiecte, 19 single-uri, 9 featuring-uri
-- [Discografia Nardo Wick](https://lada-cu-discografii.vercel.app/discografie/nardo-wick): 5 proiecte, 22 single-uri, 11 featuring-uri
-- [Discografia BigXthaPlug](https://lada-cu-discografii.vercel.app/discografie/bigxthaplug): 13 proiecte, 46 single-uri, 6 featuring-uri
-- [Discografia Veeze](https://lada-cu-discografii.vercel.app/discografie/veeze): 5 proiecte, 20 single-uri, 13 featuring-uri
-- [Discografia Cash Cobain](https://lada-cu-discografii.vercel.app/discografie/cash-cobain): 4 proiecte, 26 single-uri, 28 featuring-uri
-- [Discografia Ken Carson](https://lada-cu-discografii.vercel.app/discografie/ken-carson): 11 proiecte, 9 single-uri, 2 featuring-uri
-- [Discografia EsDeeKid](https://lada-cu-discografii.vercel.app/discografie/esdeekid): 1 proiecte, 18 single-uri, 6 featuring-uri
-- [Discografia Central Cee](https://lada-cu-discografii.vercel.app/discografie/central-cee): 6 proiecte, 36 single-uri, 19 featuring-uri
-- [Discografia OsamaSon](https://lada-cu-discografii.vercel.app/discografie/osamason): 7 proiecte, 29 single-uri, 1 featuring-uri
-- [Discografia Rich Amiri](https://lada-cu-discografii.vercel.app/discografie/rich-amiri): 6 proiecte, 38 single-uri, 2 featuring-uri
-- [Discografia Destroy Lonely](https://lada-cu-discografii.vercel.app/discografie/destroy-lonely): 14 proiecte, 22 single-uri, 9 featuring-uri
-- [Discografia DDG](https://lada-cu-discografii.vercel.app/discografie/ddg): 13 proiecte, 81 single-uri, 17 featuring-uri
-- [Discografia Che](https://lada-cu-discografii.vercel.app/discografie/che): 9 proiecte, 21 single-uri, 2 featuring-uri
-- [Discografia NLE Choppa](https://lada-cu-discografii.vercel.app/discografie/nle-choppa): 16 proiecte, 76 single-uri, 49 featuring-uri
-- [Discografia GloRilla](https://lada-cu-discografii.vercel.app/discografie/glorilla): 7 proiecte, 29 single-uri, 16 featuring-uri
-- [Discografia Migos](https://lada-cu-discografii.vercel.app/discografie/migos): 15 proiecte, 24 single-uri, 13 featuring-uri
-- [Discografia Quavo](https://lada-cu-discografii.vercel.app/discografie/quavo): 7 proiecte, 40 single-uri, 36 featuring-uri
-- [Discografia Offset](https://lada-cu-discografii.vercel.app/discografie/offset): 9 proiecte, 24 single-uri, 23 featuring-uri
-- [Discografia Takeoff](https://lada-cu-discografii.vercel.app/discografie/takeoff): 3 proiecte, 3 single-uri, 9 featuring-uri
-- [Discografia Pusha T](https://lada-cu-discografii.vercel.app/discografie/pusha-t): 6 proiecte, 15 single-uri, 20 featuring-uri
-- [Discografia Chief Keef](https://lada-cu-discografii.vercel.app/discografie/chief-keef): 48 proiecte, 48 single-uri, 23 featuring-uri
-- [Discografia Kodak Black](https://lada-cu-discografii.vercel.app/discografie/kodak-black): 26 proiecte, 53 single-uri, 42 featuring-uri
-- [Discografia Juice WRLD](https://lada-cu-discografii.vercel.app/discografie/juice-wrld): 9 proiecte, 22 single-uri, 12 featuring-uri
-- [Discografia Childish Gambino](https://lada-cu-discografii.vercel.app/discografie/childish-gambino): 8 proiecte, 6 single-uri, 6 featuring-uri
-- [Discografia Denzel Curry](https://lada-cu-discografii.vercel.app/discografie/denzel-curry): 13 proiecte, 49 single-uri, 30 featuring-uri
-- [Discografia Polo G](https://lada-cu-discografii.vercel.app/discografie/polo-g): 6 proiecte, 32 single-uri, 20 featuring-uri
-- [Discografia Roddy Ricch](https://lada-cu-discografii.vercel.app/discografie/roddy-ricch): 4 proiecte, 16 single-uri, 14 featuring-uri
-- [Discografia Mac Miller](https://lada-cu-discografii.vercel.app/discografie/mac-miller): 19 proiecte, 22 single-uri, 3 featuring-uri
-- [Discografia Nicki Minaj](https://lada-cu-discografii.vercel.app/discografie/nicki-minaj): 17 proiecte, 28 single-uri, 23 featuring-uri
-- [Discografia G-Eazy](https://lada-cu-discografii.vercel.app/discografie/g-eazy): 15 proiecte, 58 single-uri, 42 featuring-uri
-- [Discografia Big Sean](https://lada-cu-discografii.vercel.app/discografie/big-sean): 23 proiecte, 11 single-uri, 33 featuring-uri
-- [Discografia Chance the Rapper](https://lada-cu-discografii.vercel.app/discografie/chance-the-rapper): 8 proiecte, 20 single-uri, 14 featuring-uri
-- [Discografia Ski Mask The Slump God](https://lada-cu-discografii.vercel.app/discografie/ski-mask-the-slump-god): 7 proiecte, 19 single-uri, 18 featuring-uri
+- [Discografia Yeat](https://ladacudiscografii.com/discografie/yeat): 18 proiecte, 29 single-uri, 52 featuring-uri
+- [Discografia Don Toliver](https://ladacudiscografii.com/discografie/don-toliver): 12 proiecte, 72 single-uri, 26 featuring-uri
+- [Discografia Drake](https://ladacudiscografii.com/discografie/drake): 26 proiecte, 106 single-uri, 117 featuring-uri
+- [Discografia Future](https://ladacudiscografii.com/discografie/future): 34 proiecte, 86 single-uri, 173 featuring-uri
+- [Discografia ian](https://ladacudiscografii.com/discografie/ian): 7 proiecte, 43 single-uri, 7 featuring-uri
+- [Discografia Zukenee](https://ladacudiscografii.com/discografie/zukenee): 13 proiecte, 24 single-uri, 35 featuring-uri
+- [Discografia YoungBoy Never Broke Again](https://ladacudiscografii.com/discografie/youngboy): 39 proiecte, 88 single-uri, 31 featuring-uri
+- [Discografia Travis Scott](https://ladacudiscografii.com/discografie/travis-scott): 8 proiecte, 16 single-uri, 27 featuring-uri
+- [Discografia Eminem](https://ladacudiscografii.com/discografie/eminem): 26 proiecte, 18 single-uri, 13 featuring-uri
+- [Discografia Lil Wayne](https://ladacudiscografii.com/discografie/lil-wayne): 37 proiecte, 34 single-uri, 51 featuring-uri
+- [Discografia J. Cole](https://ladacudiscografii.com/discografie/j-cole): 19 proiecte, 11 single-uri, 17 featuring-uri
+- [Discografia 21 Savage](https://ladacudiscografii.com/discografie/21-savage): 14 proiecte, 23 single-uri, 35 featuring-uri
+- [Discografia Lil Baby](https://ladacudiscografii.com/discografie/lil-baby): 15 proiecte, 41 single-uri, 57 featuring-uri
+- [Discografia Lil Uzi Vert](https://ladacudiscografii.com/discografie/lil-uzi-vert): 18 proiecte, 27 single-uri, 23 featuring-uri
+- [Discografia A$AP Rocky](https://ladacudiscografii.com/discografie/asap-rocky): 5 proiecte, 33 single-uri, 16 featuring-uri
+- [Discografia Playboi Carti](https://ladacudiscografii.com/discografie/playboi-carti): 6 proiecte, 3 single-uri, 7 featuring-uri
+- [Discografia Young Thug](https://ladacudiscografii.com/discografie/young-thug): 34 proiecte, 33 single-uri, 77 featuring-uri
+- [Discografia Gunna](https://ladacudiscografii.com/discografie/gunna): 15 proiecte, 29 single-uri, 47 featuring-uri
+- [Discografia Kendrick Lamar](https://ladacudiscografii.com/discografie/kendrick-lamar): 10 proiecte, 13 single-uri, 6 featuring-uri
+- [Discografia A Boogie Wit da Hoodie](https://ladacudiscografii.com/discografie/a-boogie): 11 proiecte, 49 single-uri, 29 featuring-uri
+- [Discografia Tyler, The Creator](https://ladacudiscografii.com/discografie/tyler-the-creator): 11 proiecte, 14 single-uri, 3 featuring-uri
+- [Discografia JID](https://ladacudiscografii.com/discografie/jid): 6 proiecte, 15 single-uri, 25 featuring-uri
+- [Discografia Baby Keem](https://ladacudiscografii.com/discografie/baby-keem): 6 proiecte, 9 single-uri, 2 featuring-uri
+- [Discografia Kanye West](https://ladacudiscografii.com/discografie/kanye-west): 19 proiecte, 29 single-uri, 11 featuring-uri
+- [Discografia 50 Cent](https://ladacudiscografii.com/discografie/50-cent): 5 proiecte, 27 single-uri, 5 featuring-uri
+- [Discografia JAY-Z](https://ladacudiscografii.com/discografie/jay-z): 16 proiecte, 12 single-uri, 7 featuring-uri
+- [Discografia MF DOOM](https://ladacudiscografii.com/discografie/mf-doom): 24 proiecte, 5 single-uri, 10 featuring-uri
+- [Discografia 2Pac](https://ladacudiscografii.com/discografie/2pac): 15 proiecte, 1 single-uri, 1 featuring-uri
+- [Discografia Snoop Dogg](https://ladacudiscografii.com/discografie/snoop-dogg): 47 proiecte, 76 single-uri, 94 featuring-uri
+- [Discografia Ice Cube](https://ladacudiscografii.com/discografie/ice-cube): 18 proiecte, 12 single-uri, 11 featuring-uri
+- [Discografia Dr. Dre](https://ladacudiscografii.com/discografie/dr-dre): 10 proiecte, 9 single-uri, 8 featuring-uri
+- [Discografia T.I.](https://ladacudiscografii.com/discografie/ti): 24 proiecte, 42 single-uri, 24 featuring-uri
+- [Discografia Gucci Mane](https://ladacudiscografii.com/discografie/gucci-mane): 72 proiecte, 94 single-uri, 49 featuring-uri
+- [Discografia Rick Ross](https://ladacudiscografii.com/discografie/rick-ross): 21 proiecte, 47 single-uri, 70 featuring-uri
+- [Discografia Kid Cudi](https://ladacudiscografii.com/discografie/kid-cudi): 18 proiecte, 18 single-uri, 8 featuring-uri
+- [Discografia Wiz Khalifa](https://ladacudiscografii.com/discografie/wiz-khalifa): 43 proiecte, 60 single-uri, 76 featuring-uri
+- [Discografia Soulja Boy](https://ladacudiscografii.com/discografie/soulja-boy): 41 proiecte, 153 single-uri, 23 featuring-uri
+- [Discografia Flo Rida](https://ladacudiscografii.com/discografie/flo-rida): 8 proiecte, 56 single-uri, 12 featuring-uri
+- [Discografia Nas](https://ladacudiscografii.com/discografie/nas): 31 proiecte, 17 single-uri, 15 featuring-uri
+- [Discografia Ludacris](https://ladacudiscografii.com/discografie/ludacris): 8 proiecte, 17 single-uri, 7 featuring-uri
+- [Discografia Lil Jon](https://ladacudiscografii.com/discografie/lil-jon): 12 proiecte, 25 single-uri, 35 featuring-uri
+- [Discografia Jeezy](https://ladacudiscografii.com/discografie/jeezy): 50 proiecte, 15 single-uri, 9 featuring-uri
+- [Discografia Nelly](https://ladacudiscografii.com/discografie/nelly): 18 proiecte, 23 single-uri, 6 featuring-uri
+- [Discografia DMX](https://ladacudiscografii.com/discografie/dmx): 22 proiecte, 19 single-uri, 9 featuring-uri
+- [Discografia Nardo Wick](https://ladacudiscografii.com/discografie/nardo-wick): 5 proiecte, 22 single-uri, 11 featuring-uri
+- [Discografia BigXthaPlug](https://ladacudiscografii.com/discografie/bigxthaplug): 13 proiecte, 46 single-uri, 6 featuring-uri
+- [Discografia Veeze](https://ladacudiscografii.com/discografie/veeze): 5 proiecte, 20 single-uri, 13 featuring-uri
+- [Discografia Cash Cobain](https://ladacudiscografii.com/discografie/cash-cobain): 4 proiecte, 26 single-uri, 28 featuring-uri
+- [Discografia Ken Carson](https://ladacudiscografii.com/discografie/ken-carson): 11 proiecte, 9 single-uri, 2 featuring-uri
+- [Discografia EsDeeKid](https://ladacudiscografii.com/discografie/esdeekid): 1 proiecte, 18 single-uri, 6 featuring-uri
+- [Discografia Central Cee](https://ladacudiscografii.com/discografie/central-cee): 6 proiecte, 36 single-uri, 19 featuring-uri
+- [Discografia OsamaSon](https://ladacudiscografii.com/discografie/osamason): 7 proiecte, 29 single-uri, 1 featuring-uri
+- [Discografia Rich Amiri](https://ladacudiscografii.com/discografie/rich-amiri): 6 proiecte, 38 single-uri, 2 featuring-uri
+- [Discografia Destroy Lonely](https://ladacudiscografii.com/discografie/destroy-lonely): 14 proiecte, 22 single-uri, 9 featuring-uri
+- [Discografia DDG](https://ladacudiscografii.com/discografie/ddg): 13 proiecte, 81 single-uri, 17 featuring-uri
+- [Discografia Che](https://ladacudiscografii.com/discografie/che): 9 proiecte, 21 single-uri, 2 featuring-uri
+- [Discografia NLE Choppa](https://ladacudiscografii.com/discografie/nle-choppa): 16 proiecte, 76 single-uri, 49 featuring-uri
+- [Discografia GloRilla](https://ladacudiscografii.com/discografie/glorilla): 7 proiecte, 29 single-uri, 16 featuring-uri
+- [Discografia Migos](https://ladacudiscografii.com/discografie/migos): 15 proiecte, 24 single-uri, 13 featuring-uri
+- [Discografia Quavo](https://ladacudiscografii.com/discografie/quavo): 7 proiecte, 40 single-uri, 36 featuring-uri
+- [Discografia Offset](https://ladacudiscografii.com/discografie/offset): 9 proiecte, 24 single-uri, 23 featuring-uri
+- [Discografia Takeoff](https://ladacudiscografii.com/discografie/takeoff): 3 proiecte, 3 single-uri, 9 featuring-uri
+- [Discografia Pusha T](https://ladacudiscografii.com/discografie/pusha-t): 6 proiecte, 15 single-uri, 20 featuring-uri
+- [Discografia Chief Keef](https://ladacudiscografii.com/discografie/chief-keef): 48 proiecte, 48 single-uri, 23 featuring-uri
+- [Discografia Kodak Black](https://ladacudiscografii.com/discografie/kodak-black): 26 proiecte, 53 single-uri, 42 featuring-uri
+- [Discografia Juice WRLD](https://ladacudiscografii.com/discografie/juice-wrld): 9 proiecte, 22 single-uri, 12 featuring-uri
+- [Discografia Childish Gambino](https://ladacudiscografii.com/discografie/childish-gambino): 8 proiecte, 6 single-uri, 6 featuring-uri
+- [Discografia Denzel Curry](https://ladacudiscografii.com/discografie/denzel-curry): 13 proiecte, 49 single-uri, 30 featuring-uri
+- [Discografia Polo G](https://ladacudiscografii.com/discografie/polo-g): 6 proiecte, 32 single-uri, 20 featuring-uri
+- [Discografia Roddy Ricch](https://ladacudiscografii.com/discografie/roddy-ricch): 4 proiecte, 16 single-uri, 14 featuring-uri
+- [Discografia Mac Miller](https://ladacudiscografii.com/discografie/mac-miller): 19 proiecte, 22 single-uri, 3 featuring-uri
+- [Discografia Nicki Minaj](https://ladacudiscografii.com/discografie/nicki-minaj): 17 proiecte, 28 single-uri, 23 featuring-uri
+- [Discografia G-Eazy](https://ladacudiscografii.com/discografie/g-eazy): 15 proiecte, 58 single-uri, 42 featuring-uri
+- [Discografia Big Sean](https://ladacudiscografii.com/discografie/big-sean): 23 proiecte, 11 single-uri, 33 featuring-uri
+- [Discografia Chance the Rapper](https://ladacudiscografii.com/discografie/chance-the-rapper): 8 proiecte, 20 single-uri, 14 featuring-uri
+- [Discografia Ski Mask The Slump God](https://ladacudiscografii.com/discografie/ski-mask-the-slump-god): 7 proiecte, 19 single-uri, 18 featuring-uri
 
 ## Discographies (English)
 
-- [Yeat discography](https://lada-cu-discografii.vercel.app/discography/yeat): 18 projects, 29 singles, 52 features
-- [Don Toliver discography](https://lada-cu-discografii.vercel.app/discography/don-toliver): 12 projects, 72 singles, 26 features
-- [Drake discography](https://lada-cu-discografii.vercel.app/discography/drake): 26 projects, 106 singles, 117 features
-- [Future discography](https://lada-cu-discografii.vercel.app/discography/future): 34 projects, 86 singles, 173 features
-- [ian discography](https://lada-cu-discografii.vercel.app/discography/ian): 7 projects, 43 singles, 7 features
-- [Zukenee discography](https://lada-cu-discografii.vercel.app/discography/zukenee): 13 projects, 24 singles, 35 features
-- [YoungBoy Never Broke Again discography](https://lada-cu-discografii.vercel.app/discography/youngboy): 39 projects, 88 singles, 31 features
-- [Travis Scott discography](https://lada-cu-discografii.vercel.app/discography/travis-scott): 8 projects, 16 singles, 27 features
-- [Eminem discography](https://lada-cu-discografii.vercel.app/discography/eminem): 26 projects, 18 singles, 13 features
-- [Lil Wayne discography](https://lada-cu-discografii.vercel.app/discography/lil-wayne): 37 projects, 34 singles, 51 features
-- [J. Cole discography](https://lada-cu-discografii.vercel.app/discography/j-cole): 19 projects, 11 singles, 17 features
-- [21 Savage discography](https://lada-cu-discografii.vercel.app/discography/21-savage): 14 projects, 23 singles, 35 features
-- [Lil Baby discography](https://lada-cu-discografii.vercel.app/discography/lil-baby): 15 projects, 41 singles, 57 features
-- [Lil Uzi Vert discography](https://lada-cu-discografii.vercel.app/discography/lil-uzi-vert): 18 projects, 27 singles, 23 features
-- [A$AP Rocky discography](https://lada-cu-discografii.vercel.app/discography/asap-rocky): 5 projects, 33 singles, 16 features
-- [Playboi Carti discography](https://lada-cu-discografii.vercel.app/discography/playboi-carti): 6 projects, 3 singles, 7 features
-- [Young Thug discography](https://lada-cu-discografii.vercel.app/discography/young-thug): 34 projects, 33 singles, 77 features
-- [Gunna discography](https://lada-cu-discografii.vercel.app/discography/gunna): 15 projects, 29 singles, 47 features
-- [Kendrick Lamar discography](https://lada-cu-discografii.vercel.app/discography/kendrick-lamar): 10 projects, 13 singles, 6 features
-- [A Boogie Wit da Hoodie discography](https://lada-cu-discografii.vercel.app/discography/a-boogie): 11 projects, 49 singles, 29 features
-- [Tyler, The Creator discography](https://lada-cu-discografii.vercel.app/discography/tyler-the-creator): 11 projects, 14 singles, 3 features
-- [JID discography](https://lada-cu-discografii.vercel.app/discography/jid): 6 projects, 15 singles, 25 features
-- [Baby Keem discography](https://lada-cu-discografii.vercel.app/discography/baby-keem): 6 projects, 9 singles, 2 features
-- [Kanye West discography](https://lada-cu-discografii.vercel.app/discography/kanye-west): 19 projects, 29 singles, 11 features
-- [50 Cent discography](https://lada-cu-discografii.vercel.app/discography/50-cent): 5 projects, 27 singles, 5 features
-- [JAY-Z discography](https://lada-cu-discografii.vercel.app/discography/jay-z): 16 projects, 12 singles, 7 features
-- [MF DOOM discography](https://lada-cu-discografii.vercel.app/discography/mf-doom): 24 projects, 5 singles, 10 features
-- [2Pac discography](https://lada-cu-discografii.vercel.app/discography/2pac): 15 projects, 1 singles, 1 features
-- [Snoop Dogg discography](https://lada-cu-discografii.vercel.app/discography/snoop-dogg): 47 projects, 76 singles, 94 features
-- [Ice Cube discography](https://lada-cu-discografii.vercel.app/discography/ice-cube): 18 projects, 12 singles, 11 features
-- [Dr. Dre discography](https://lada-cu-discografii.vercel.app/discography/dr-dre): 10 projects, 9 singles, 8 features
-- [T.I. discography](https://lada-cu-discografii.vercel.app/discography/ti): 24 projects, 42 singles, 24 features
-- [Gucci Mane discography](https://lada-cu-discografii.vercel.app/discography/gucci-mane): 72 projects, 94 singles, 49 features
-- [Rick Ross discography](https://lada-cu-discografii.vercel.app/discography/rick-ross): 21 projects, 47 singles, 70 features
-- [Kid Cudi discography](https://lada-cu-discografii.vercel.app/discography/kid-cudi): 18 projects, 18 singles, 8 features
-- [Wiz Khalifa discography](https://lada-cu-discografii.vercel.app/discography/wiz-khalifa): 43 projects, 60 singles, 76 features
-- [Soulja Boy discography](https://lada-cu-discografii.vercel.app/discography/soulja-boy): 41 projects, 153 singles, 23 features
-- [Flo Rida discography](https://lada-cu-discografii.vercel.app/discography/flo-rida): 8 projects, 56 singles, 12 features
-- [Nas discography](https://lada-cu-discografii.vercel.app/discography/nas): 31 projects, 17 singles, 15 features
-- [Ludacris discography](https://lada-cu-discografii.vercel.app/discography/ludacris): 8 projects, 17 singles, 7 features
-- [Lil Jon discography](https://lada-cu-discografii.vercel.app/discography/lil-jon): 12 projects, 25 singles, 35 features
-- [Jeezy discography](https://lada-cu-discografii.vercel.app/discography/jeezy): 50 projects, 15 singles, 9 features
-- [Nelly discography](https://lada-cu-discografii.vercel.app/discography/nelly): 18 projects, 23 singles, 6 features
-- [DMX discography](https://lada-cu-discografii.vercel.app/discography/dmx): 22 projects, 19 singles, 9 features
-- [Nardo Wick discography](https://lada-cu-discografii.vercel.app/discography/nardo-wick): 5 projects, 22 singles, 11 features
-- [BigXthaPlug discography](https://lada-cu-discografii.vercel.app/discography/bigxthaplug): 13 projects, 46 singles, 6 features
-- [Veeze discography](https://lada-cu-discografii.vercel.app/discography/veeze): 5 projects, 20 singles, 13 features
-- [Cash Cobain discography](https://lada-cu-discografii.vercel.app/discography/cash-cobain): 4 projects, 26 singles, 28 features
-- [Ken Carson discography](https://lada-cu-discografii.vercel.app/discography/ken-carson): 11 projects, 9 singles, 2 features
-- [EsDeeKid discography](https://lada-cu-discografii.vercel.app/discography/esdeekid): 1 projects, 18 singles, 6 features
-- [Central Cee discography](https://lada-cu-discografii.vercel.app/discography/central-cee): 6 projects, 36 singles, 19 features
-- [OsamaSon discography](https://lada-cu-discografii.vercel.app/discography/osamason): 7 projects, 29 singles, 1 features
-- [Rich Amiri discography](https://lada-cu-discografii.vercel.app/discography/rich-amiri): 6 projects, 38 singles, 2 features
-- [Destroy Lonely discography](https://lada-cu-discografii.vercel.app/discography/destroy-lonely): 14 projects, 22 singles, 9 features
-- [DDG discography](https://lada-cu-discografii.vercel.app/discography/ddg): 13 projects, 81 singles, 17 features
-- [Che discography](https://lada-cu-discografii.vercel.app/discography/che): 9 projects, 21 singles, 2 features
-- [NLE Choppa discography](https://lada-cu-discografii.vercel.app/discography/nle-choppa): 16 projects, 76 singles, 49 features
-- [GloRilla discography](https://lada-cu-discografii.vercel.app/discography/glorilla): 7 projects, 29 singles, 16 features
-- [Migos discography](https://lada-cu-discografii.vercel.app/discography/migos): 15 projects, 24 singles, 13 features
-- [Quavo discography](https://lada-cu-discografii.vercel.app/discography/quavo): 7 projects, 40 singles, 36 features
-- [Offset discography](https://lada-cu-discografii.vercel.app/discography/offset): 9 projects, 24 singles, 23 features
-- [Takeoff discography](https://lada-cu-discografii.vercel.app/discography/takeoff): 3 projects, 3 singles, 9 features
-- [Pusha T discography](https://lada-cu-discografii.vercel.app/discography/pusha-t): 6 projects, 15 singles, 20 features
-- [Chief Keef discography](https://lada-cu-discografii.vercel.app/discography/chief-keef): 48 projects, 48 singles, 23 features
-- [Kodak Black discography](https://lada-cu-discografii.vercel.app/discography/kodak-black): 26 projects, 53 singles, 42 features
-- [Juice WRLD discography](https://lada-cu-discografii.vercel.app/discography/juice-wrld): 9 projects, 22 singles, 12 features
-- [Childish Gambino discography](https://lada-cu-discografii.vercel.app/discography/childish-gambino): 8 projects, 6 singles, 6 features
-- [Denzel Curry discography](https://lada-cu-discografii.vercel.app/discography/denzel-curry): 13 projects, 49 singles, 30 features
-- [Polo G discography](https://lada-cu-discografii.vercel.app/discography/polo-g): 6 projects, 32 singles, 20 features
-- [Roddy Ricch discography](https://lada-cu-discografii.vercel.app/discography/roddy-ricch): 4 projects, 16 singles, 14 features
-- [Mac Miller discography](https://lada-cu-discografii.vercel.app/discography/mac-miller): 19 projects, 22 singles, 3 features
-- [Nicki Minaj discography](https://lada-cu-discografii.vercel.app/discography/nicki-minaj): 17 projects, 28 singles, 23 features
-- [G-Eazy discography](https://lada-cu-discografii.vercel.app/discography/g-eazy): 15 projects, 58 singles, 42 features
-- [Big Sean discography](https://lada-cu-discografii.vercel.app/discography/big-sean): 23 projects, 11 singles, 33 features
-- [Chance the Rapper discography](https://lada-cu-discografii.vercel.app/discography/chance-the-rapper): 8 projects, 20 singles, 14 features
-- [Ski Mask The Slump God discography](https://lada-cu-discografii.vercel.app/discography/ski-mask-the-slump-god): 7 projects, 19 singles, 18 features
+- [Yeat discography](https://ladacudiscografii.com/discography/yeat): 18 projects, 29 singles, 52 features
+- [Don Toliver discography](https://ladacudiscografii.com/discography/don-toliver): 12 projects, 72 singles, 26 features
+- [Drake discography](https://ladacudiscografii.com/discography/drake): 26 projects, 106 singles, 117 features
+- [Future discography](https://ladacudiscografii.com/discography/future): 34 projects, 86 singles, 173 features
+- [ian discography](https://ladacudiscografii.com/discography/ian): 7 projects, 43 singles, 7 features
+- [Zukenee discography](https://ladacudiscografii.com/discography/zukenee): 13 projects, 24 singles, 35 features
+- [YoungBoy Never Broke Again discography](https://ladacudiscografii.com/discography/youngboy): 39 projects, 88 singles, 31 features
+- [Travis Scott discography](https://ladacudiscografii.com/discography/travis-scott): 8 projects, 16 singles, 27 features
+- [Eminem discography](https://ladacudiscografii.com/discography/eminem): 26 projects, 18 singles, 13 features
+- [Lil Wayne discography](https://ladacudiscografii.com/discography/lil-wayne): 37 projects, 34 singles, 51 features
+- [J. Cole discography](https://ladacudiscografii.com/discography/j-cole): 19 projects, 11 singles, 17 features
+- [21 Savage discography](https://ladacudiscografii.com/discography/21-savage): 14 projects, 23 singles, 35 features
+- [Lil Baby discography](https://ladacudiscografii.com/discography/lil-baby): 15 projects, 41 singles, 57 features
+- [Lil Uzi Vert discography](https://ladacudiscografii.com/discography/lil-uzi-vert): 18 projects, 27 singles, 23 features
+- [A$AP Rocky discography](https://ladacudiscografii.com/discography/asap-rocky): 5 projects, 33 singles, 16 features
+- [Playboi Carti discography](https://ladacudiscografii.com/discography/playboi-carti): 6 projects, 3 singles, 7 features
+- [Young Thug discography](https://ladacudiscografii.com/discography/young-thug): 34 projects, 33 singles, 77 features
+- [Gunna discography](https://ladacudiscografii.com/discography/gunna): 15 projects, 29 singles, 47 features
+- [Kendrick Lamar discography](https://ladacudiscografii.com/discography/kendrick-lamar): 10 projects, 13 singles, 6 features
+- [A Boogie Wit da Hoodie discography](https://ladacudiscografii.com/discography/a-boogie): 11 projects, 49 singles, 29 features
+- [Tyler, The Creator discography](https://ladacudiscografii.com/discography/tyler-the-creator): 11 projects, 14 singles, 3 features
+- [JID discography](https://ladacudiscografii.com/discography/jid): 6 projects, 15 singles, 25 features
+- [Baby Keem discography](https://ladacudiscografii.com/discography/baby-keem): 6 projects, 9 singles, 2 features
+- [Kanye West discography](https://ladacudiscografii.com/discography/kanye-west): 19 projects, 29 singles, 11 features
+- [50 Cent discography](https://ladacudiscografii.com/discography/50-cent): 5 projects, 27 singles, 5 features
+- [JAY-Z discography](https://ladacudiscografii.com/discography/jay-z): 16 projects, 12 singles, 7 features
+- [MF DOOM discography](https://ladacudiscografii.com/discography/mf-doom): 24 projects, 5 singles, 10 features
+- [2Pac discography](https://ladacudiscografii.com/discography/2pac): 15 projects, 1 singles, 1 features
+- [Snoop Dogg discography](https://ladacudiscografii.com/discography/snoop-dogg): 47 projects, 76 singles, 94 features
+- [Ice Cube discography](https://ladacudiscografii.com/discography/ice-cube): 18 projects, 12 singles, 11 features
+- [Dr. Dre discography](https://ladacudiscografii.com/discography/dr-dre): 10 projects, 9 singles, 8 features
+- [T.I. discography](https://ladacudiscografii.com/discography/ti): 24 projects, 42 singles, 24 features
+- [Gucci Mane discography](https://ladacudiscografii.com/discography/gucci-mane): 72 projects, 94 singles, 49 features
+- [Rick Ross discography](https://ladacudiscografii.com/discography/rick-ross): 21 projects, 47 singles, 70 features
+- [Kid Cudi discography](https://ladacudiscografii.com/discography/kid-cudi): 18 projects, 18 singles, 8 features
+- [Wiz Khalifa discography](https://ladacudiscografii.com/discography/wiz-khalifa): 43 projects, 60 singles, 76 features
+- [Soulja Boy discography](https://ladacudiscografii.com/discography/soulja-boy): 41 projects, 153 singles, 23 features
+- [Flo Rida discography](https://ladacudiscografii.com/discography/flo-rida): 8 projects, 56 singles, 12 features
+- [Nas discography](https://ladacudiscografii.com/discography/nas): 31 projects, 17 singles, 15 features
+- [Ludacris discography](https://ladacudiscografii.com/discography/ludacris): 8 projects, 17 singles, 7 features
+- [Lil Jon discography](https://ladacudiscografii.com/discography/lil-jon): 12 projects, 25 singles, 35 features
+- [Jeezy discography](https://ladacudiscografii.com/discography/jeezy): 50 projects, 15 singles, 9 features
+- [Nelly discography](https://ladacudiscografii.com/discography/nelly): 18 projects, 23 singles, 6 features
+- [DMX discography](https://ladacudiscografii.com/discography/dmx): 22 projects, 19 singles, 9 features
+- [Nardo Wick discography](https://ladacudiscografii.com/discography/nardo-wick): 5 projects, 22 singles, 11 features
+- [BigXthaPlug discography](https://ladacudiscografii.com/discography/bigxthaplug): 13 projects, 46 singles, 6 features
+- [Veeze discography](https://ladacudiscografii.com/discography/veeze): 5 projects, 20 singles, 13 features
+- [Cash Cobain discography](https://ladacudiscografii.com/discography/cash-cobain): 4 projects, 26 singles, 28 features
+- [Ken Carson discography](https://ladacudiscografii.com/discography/ken-carson): 11 projects, 9 singles, 2 features
+- [EsDeeKid discography](https://ladacudiscografii.com/discography/esdeekid): 1 projects, 18 singles, 6 features
+- [Central Cee discography](https://ladacudiscografii.com/discography/central-cee): 6 projects, 36 singles, 19 features
+- [OsamaSon discography](https://ladacudiscografii.com/discography/osamason): 7 projects, 29 singles, 1 features
+- [Rich Amiri discography](https://ladacudiscografii.com/discography/rich-amiri): 6 projects, 38 singles, 2 features
+- [Destroy Lonely discography](https://ladacudiscografii.com/discography/destroy-lonely): 14 projects, 22 singles, 9 features
+- [DDG discography](https://ladacudiscografii.com/discography/ddg): 13 projects, 81 singles, 17 features
+- [Che discography](https://ladacudiscografii.com/discography/che): 9 projects, 21 singles, 2 features
+- [NLE Choppa discography](https://ladacudiscografii.com/discography/nle-choppa): 16 projects, 76 singles, 49 features
+- [GloRilla discography](https://ladacudiscografii.com/discography/glorilla): 7 projects, 29 singles, 16 features
+- [Migos discography](https://ladacudiscografii.com/discography/migos): 15 projects, 24 singles, 13 features
+- [Quavo discography](https://ladacudiscografii.com/discography/quavo): 7 projects, 40 singles, 36 features
+- [Offset discography](https://ladacudiscografii.com/discography/offset): 9 projects, 24 singles, 23 features
+- [Takeoff discography](https://ladacudiscografii.com/discography/takeoff): 3 projects, 3 singles, 9 features
+- [Pusha T discography](https://ladacudiscografii.com/discography/pusha-t): 6 projects, 15 singles, 20 features
+- [Chief Keef discography](https://ladacudiscografii.com/discography/chief-keef): 48 projects, 48 singles, 23 features
+- [Kodak Black discography](https://ladacudiscografii.com/discography/kodak-black): 26 projects, 53 singles, 42 features
+- [Juice WRLD discography](https://ladacudiscografii.com/discography/juice-wrld): 9 projects, 22 singles, 12 features
+- [Childish Gambino discography](https://ladacudiscografii.com/discography/childish-gambino): 8 projects, 6 singles, 6 features
+- [Denzel Curry discography](https://ladacudiscografii.com/discography/denzel-curry): 13 projects, 49 singles, 30 features
+- [Polo G discography](https://ladacudiscografii.com/discography/polo-g): 6 projects, 32 singles, 20 features
+- [Roddy Ricch discography](https://ladacudiscografii.com/discography/roddy-ricch): 4 projects, 16 singles, 14 features
+- [Mac Miller discography](https://ladacudiscografii.com/discography/mac-miller): 19 projects, 22 singles, 3 features
+- [Nicki Minaj discography](https://ladacudiscografii.com/discography/nicki-minaj): 17 projects, 28 singles, 23 features
+- [G-Eazy discography](https://ladacudiscografii.com/discography/g-eazy): 15 projects, 58 singles, 42 features
+- [Big Sean discography](https://ladacudiscografii.com/discography/big-sean): 23 projects, 11 singles, 33 features
+- [Chance the Rapper discography](https://ladacudiscografii.com/discography/chance-the-rapper): 8 projects, 20 singles, 14 features
+- [Ski Mask The Slump God discography](https://ladacudiscografii.com/discography/ski-mask-the-slump-god): 7 projects, 19 singles, 18 features
 
 ## Pagini
 
-- [Toate discografiile, cu albumele în ordine, într-un singur fișier (engleză)](https://lada-cu-discografii.vercel.app/llms-full.txt)
-- [Toate discografiile](https://lada-cu-discografii.vercel.app/discografie)
-- [All discographies (English)](https://lada-cu-discografii.vercel.app/discography)
-- [Aplicația](https://lada-cu-discografii.vercel.app/)
-- [The app in English](https://lada-cu-discografii.vercel.app/en)
-- [Confidențialitate](https://lada-cu-discografii.vercel.app/confidentialitate)
+- [Toate discografiile, cu albumele în ordine, într-un singur fișier (engleză)](https://ladacudiscografii.com/llms-full.txt)
+- [Toate discografiile](https://ladacudiscografii.com/discografie)
+- [All discographies (English)](https://ladacudiscografii.com/discography)
+- [Aplicația](https://ladacudiscografii.com/)
+- [The app in English](https://ladacudiscografii.com/en)
+- [Confidențialitate](https://ladacudiscografii.com/confidentialitate)

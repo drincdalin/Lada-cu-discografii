@@ -21,4 +21,4 @@ User-agent: meta-externalagent
 Allow: /
 Disallow: /animate/
 
-Sitemap: https://lada-cu-discografii.vercel.app/sitemap.xml
+Sitemap: https://ladacudiscografii.com/sitemap.xml

@@ -2,9 +2,9 @@
 
 > Lada cu discografii is a free tracker, made in Romania, for the complete discographies of hip-hop, rap and trap artists (76 for now). You check off the albums, mixtapes, EPs, singles and features you've heard, give your own scores, see your stats, play a blind test and unlock badges. Made by Luca Zima (https://zimaluca.ro/), Romania. Data from Spotify, Apple Music and my own research, last updated December 18, 2026.
 
-Each section below lists one artist: who they are, their studio albums in order, mixtapes and EPs, and counts. The full page for each artist, with tracklists, is linked in the heading. Romanian pages: https://lada-cu-discografii.vercel.app/discografie/<artist>.
+Each section below lists one artist: who they are, their studio albums in order, mixtapes and EPs, and counts. The full page for each artist, with tracklists, is linked in the heading. Romanian pages: https://ladacudiscografii.com/discografie/<artist>.
 
-## [21 Savage](https://lada-cu-discografii.vercel.app/discography/21-savage)
+## [21 Savage](https://ladacudiscografii.com/discography/21-savage)
 
 Real name: Shéyaa Bin Abraham-Joseph · From: Atlanta, Georgia (born in London) · 14 projects, 23 singles, 35 features
 
@@ -16,7 +16,7 @@ Real name: Shéyaa Bin Abraham-Joseph · From: Atlanta, Georgia (born in London)
 - Compilations and soundtracks: Spiral: From The Book of Saw Soundtrack (2021)
 - Deluxe and expanded editions: i am > i was (Deluxe) (2018)
 
-## [2Pac](https://lada-cu-discografii.vercel.app/discography/2pac)
+## [2Pac](https://ladacudiscografii.com/discography/2pac)
 
 Real name: Tupac Amaru Shakur · From: East Harlem, New York / Marin City, California · 15 projects, 1 single, 1 feature
 
@@ -27,7 +27,7 @@ Real name: Tupac Amaru Shakur · From: East Harlem, New York / Marin City, Calif
 - Compilations and soundtracks: The Rose That Grew From Concrete (October 17, 2000); Tupac: Resurrection (November 11, 2003)
 - Deluxe and expanded editions: Strictly 4 My N.I.G.G.A.Z... (Expanded Edition) (February 17, 2023)
 
-## [50 Cent](https://lada-cu-discografii.vercel.app/discography/50-cent)
+## [50 Cent](https://ladacudiscografii.com/discography/50-cent)
 
 Real name: Curtis James Jackson III · From: Queens, New York · 5 projects, 27 singles, 5 features
 
@@ -35,7 +35,7 @@ Real name: Curtis James Jackson III · From: Queens, New York · 5 projects, 27 
 
 - Studio albums in order: Get Rich Or Die Tryin' (February 6, 2003); The Massacre (March 3, 2005); Curtis (January 1, 2007); Before I Self-Destruct (January 1, 2009); Animal Ambition: An Untamed Desire To Win (May 30, 2014)
 
-## [A Boogie Wit da Hoodie](https://lada-cu-discografii.vercel.app/discography/a-boogie)
+## [A Boogie Wit da Hoodie](https://ladacudiscografii.com/discography/a-boogie)
 
 Real name: Artist Julius Dubose · From: The Bronx, New York · 11 projects, 49 singles, 29 features
 
@@ -46,7 +46,7 @@ A Boogie Wit da Hoodie is from the Bronx and took his name from the character Ac
 - EPs: TBA (October 28, 2016); International Artist (June 20, 2018); B4 AVA (December 10, 2021); Before Artistry (February 13, 2026)
 - Deluxe and expanded editions: Artist 2.0 (Deluxe) (2020)
 
-## [A$AP Rocky](https://lada-cu-discografii.vercel.app/discography/asap-rocky)
+## [A$AP Rocky](https://ladacudiscografii.com/discography/asap-rocky)
 
 Real name: Rakim Athelaston Mayers · From: Harlem, New York · 5 projects, 33 singles, 16 features
 
@@ -55,7 +55,7 @@ A$AP Rocky leads the A$AP Mob collective from Harlem. He brought the slow, hazy 
 - Studio albums in order: LONG.LIVE.A$AP (Deluxe Version) (2013); AT.LONG.LAST.A$AP (2015); TESTING (2018); Don't Be Dumb (January 21, 2026)
 - Mixtapes: LIVE.LOVE.A$AP (2011)
 
-## [Baby Keem](https://lada-cu-discografii.vercel.app/discography/baby-keem)
+## [Baby Keem](https://ladacudiscografii.com/discography/baby-keem)
 
 Real name: Hykeem Jamaal Carter Jr. · From: Las Vegas, Nevada · 6 projects, 9 singles, 2 features
 
@@ -66,7 +66,7 @@ Baby Keem grew up in Las Vegas and is Kendrick Lamar's cousin, signed to pgLang,
 - EPs: Hearts and Darts (August 16, 2018)
 - Deluxe and expanded editions: The Melodic Blue (Deluxe) (2022)
 
-## [Big Sean](https://lada-cu-discografii.vercel.app/discography/big-sean)
+## [Big Sean](https://ladacudiscografii.com/discography/big-sean)
 
 Real name: Sean Michael Leonard Anderson · From: Detroit, Michigan (born in Santa Monica, California) · 23 projects, 11 singles, 33 features
 
@@ -79,7 +79,7 @@ Big Sean is from Detroit and was signed by Kanye West after handing him a demo a
 - Compilations and soundtracks: UKNOWBIGSEAN (June 22, 2021); East English Village (September 16, 2022); Rosedale Park (September 16, 2022); Sherwood Forest (September 23, 2022); Indian Village (September 30, 2022); Capitol Park (October 7, 2022)
 - Deluxe and expanded editions: Finally Famous (Deluxe) (2011); Hall Of Fame (Deluxe) (2013); Dark Sky Paradise (Deluxe) (February 23, 2015); Finally Famous (10th Anniversary Deluxe Edition Remixed and Remastered) (June 25, 2021); Detroit 2 (Deluxe) (September 19, 2022)
 
-## [BigXthaPlug](https://lada-cu-discografii.vercel.app/discography/bigxthaplug)
+## [BigXthaPlug](https://ladacudiscografii.com/discography/bigxthaplug)
 
 Real name: Xavier Landum · From: Dallas, Texas, USA · 13 projects, 46 singles, 6 features
 
@@ -90,7 +90,7 @@ BigXthaPlug is from Dallas and has one of the deepest voices in rap right now. "
 - Collaborative albums: MEET THE 6IXERS (May 10, 2024); 6WA (March 20, 2026)
 - Deluxe and expanded editions: AMAR (Deluxe) (April 28, 2023); TAKE CARE (DELUXE) (January 24, 2025); I Hope You're Happy (Deluxe) (November 21, 2025); BETTER OVER TIME (November 2, 2026)
 
-## [Cash Cobain](https://lada-cu-discografii.vercel.app/discography/cash-cobain)
+## [Cash Cobain](https://ladacudiscografii.com/discography/cash-cobain)
 
 Real name: Cashmere Lavon Small · From: New York (Bronx), New York, USA · 4 projects, 26 singles, 28 features
 
@@ -100,7 +100,7 @@ Cash Cobain is a rapper and producer from the Bronx, New York, and is credited w
 - Mixtapes: Nirvana (August 6, 2021); Pretty Girls Love Slizzy (September 13, 2023)
 - Deluxe and expanded editions: 719 (Deluxe) (March 31, 2021)
 
-## [Central Cee](https://lada-cu-discografii.vercel.app/discography/central-cee)
+## [Central Cee](https://ladacudiscografii.com/discography/central-cee)
 
 Real name: Oakley Neil Caesar-Su · From: Shepherd's Bush, London, England · 6 projects, 36 singles, 19 features
 
@@ -111,7 +111,7 @@ Central Cee is from Shepherd's Bush, London, and is the biggest name in UK drill
 - EPs: No More Leaks (October 14, 2022); ALL ROADS LEAD HOME (March 27, 2026)
 - Collaborative albums: Split Decision (June 4, 2023)
 
-## [Chance the Rapper](https://lada-cu-discografii.vercel.app/discography/chance-the-rapper)
+## [Chance the Rapper](https://ladacudiscografii.com/discography/chance-the-rapper)
 
 Real name: Chancelor Jonathan Bennett · From: Chicago, Illinois · 8 projects, 20 singles, 14 features
 
@@ -121,7 +121,7 @@ Chance the Rapper is from Chicago and made it big without a record label, just w
 - Mixtapes: Acid Rap (April 30, 2013); Coloring Book (May 27, 2016); 10 Day (June 28, 2019)
 - Deluxe and expanded editions: Acid Rap (10th Anniversary - Complete Edition) (April 30, 2023); Coloring Book (10 Year Anniversary Edition) (December 11, 2026)
 
-## [Che](https://lada-cu-discografii.vercel.app/discography/che)
+## [Che](https://ladacudiscografii.com/discography/che)
 
 Real name: Chase Shaun Mitchell · From: Atlanta, Georgia, USA · 9 projects, 21 singles, 2 features
 
@@ -133,7 +133,7 @@ Che is from Atlanta, was born in 2006 and produces much of his own music. He mak
 - Collaborative albums: RichPhønks (September 25, 2026)
 - Deluxe and expanded editions: REST IN BASS: ENCORE (December 25, 2025)
 
-## [Chief Keef](https://lada-cu-discografii.vercel.app/discography/chief-keef)
+## [Chief Keef](https://ladacudiscografii.com/discography/chief-keef)
 
 Real name: Keith Farrelle Cozart · From: Chicago, Illinois · 48 projects, 48 singles, 23 features
 
@@ -145,7 +145,7 @@ Chief Keef is from Chicago and is the one who took drill into the mainstream, at
 - Collaborative albums: Nobody (December 16, 2014); Big Gucci Sosa (December 11, 2015)
 - Deluxe and expanded editions: Finally Rich (Deluxe) (2012); Sorry 4 the Weight (Deluxe Edition) (March 17, 2015); Finally Rollin 2 (Deluxe Edition) (November 14, 2015); Finally Rollin 2 (Glo'd Up Deluxe Edition) (December 14, 2015); Two Zero One Seven (Deluxe Edition) (January 13, 2017); Bang (10th Anniversary Edition) (October 12, 2021); Finally Rich (Complete Edition) (December 16, 2022)
 
-## [Childish Gambino](https://lada-cu-discografii.vercel.app/discography/childish-gambino)
+## [Childish Gambino](https://ladacudiscografii.com/discography/childish-gambino)
 
 Real name: Donald McKinley Glover Jr. · From: Stone Mountain, Georgia (born at Edwards Air Force Base, California) · 8 projects, 6 singles, 6 features
 
@@ -156,7 +156,7 @@ Childish Gambino is the music name of Donald Glover, known first as an actor on 
 - Compilations and soundtracks: Bando Stone and The New World (July 19, 2024)
 - Deluxe and expanded editions: Camp (Deluxe Edition) (2011)
 
-## [DDG](https://lada-cu-discografii.vercel.app/discography/ddg)
+## [DDG](https://ladacudiscografii.com/discography/ddg)
 
 Real name: Darryl Dwayne Granberry Jr. · From: Pontiac, Michigan, USA · 13 projects, 81 singles, 17 features
 
@@ -167,7 +167,7 @@ DDG is from Pontiac, Michigan, and started out as a YouTuber in 2014 before swit
 - Collaborative albums: Die 4 Respect (June 15, 2021)
 - Deluxe and expanded editions: It's Not Me It's You (Deluxe) (October 7, 2022); HIT-A-THON (Deluxe) (October 9, 2026)
 
-## [Denzel Curry](https://lada-cu-discografii.vercel.app/discography/denzel-curry)
+## [Denzel Curry](https://ladacudiscografii.com/discography/denzel-curry)
 
 Real name: Denzel Rae Don Curry · From: Carol City, Miami Gardens, Florida · 13 projects, 49 singles, 30 features
 
@@ -179,7 +179,7 @@ Denzel Curry is from Carol City, Miami, and came out of the SoundCloud scene wit
 - Collaborative albums: Strictly 4 The Scythe (March 6, 2026); ii (August 21, 2026)
 - Deluxe and expanded editions: Melt My Eyez See Your Future (The Extended Edition) (September 30, 2022)
 
-## [Destroy Lonely](https://lada-cu-discografii.vercel.app/discography/destroy-lonely)
+## [Destroy Lonely](https://ladacudiscografii.com/discography/destroy-lonely)
 
 Real name: Bobby Wardell Sandimanie III · From: Atlanta, Georgia, USA · 14 projects, 22 singles, 9 features
 
@@ -190,7 +190,7 @@ Destroy Lonely is from Atlanta and was spotted by Playboi Carti in 2020, who the
 - EPs: Forever, ILY. (August 23, 2019); LORD (June 26, 2020)
 - Deluxe and expanded editions: </3² (October 31, 2020); NS+ (ULTRA) (November 18, 2022); If Looks Could Kill (Directors Cut) (September 29, 2023); LOVE LASTS FOREVER: PRESENTED BY BLAKAMERIKA (September 5, 2024); LOVE LASTS FOREVER V2.5 (September 20, 2024)
 
-## [DMX](https://lada-cu-discografii.vercel.app/discography/dmx)
+## [DMX](https://ladacudiscografii.com/discography/dmx)
 
 Real name: Earl Simmons · From: Mount Vernon, New York · 22 projects, 19 singles, 9 features
 
@@ -200,7 +200,7 @@ DMX was from Yonkers, New York, and brought a raw, almost animal energy to rap: 
 - EPs: We In Here - 5 Pack (April 18, 2006); Lord Give Me A Sign (July 21, 2006); A Dog's Prayers (April 9, 2021)
 - Compilations and soundtracks: The Definition Of X: Pick Of The Litter (June 12, 2007); The Best Of DMX (January 26, 2010); Greatest Hits with a Twist - Deluxe Edition (March 8, 2011); DMX: Don't Try to Understand (November 26, 2021); DMX: The Legacy (December 10, 2021)
 
-## [Don Toliver](https://lada-cu-discografii.vercel.app/discography/don-toliver)
+## [Don Toliver](https://ladacudiscografii.com/discography/don-toliver)
 
 Real name: Caleb Zackery Toliver · From: Houston, Texas · 12 projects, 72 singles, 26 features
 
@@ -212,7 +212,7 @@ Don Toliver is the melodic voice of Cactus Jack. Travis Scott signed him after t
 - Collaborative albums: JackBoys (December 27, 2019); JackBoys 2 (July 13, 2025)
 - Deluxe and expanded editions: Love Sick (Deluxe) (February 24, 2023)
 
-## [Dr. Dre](https://lada-cu-discografii.vercel.app/discography/dr-dre)
+## [Dr. Dre](https://ladacudiscografii.com/discography/dr-dre)
 
 Real name: Andre Romell Young · From: Compton, California · 10 projects, 9 singles, 8 features
 
@@ -223,7 +223,7 @@ Dr. Dre is from Compton and was the producer behind N.W.A, after starting out in
 - Collaborative albums: World Class (1984); Rapped in Romance (1985); Straight Outta Compton (August 8, 1988); Efil4zaggin (May 28, 1991); Missionary (December 13, 2024)
 - Compilations and soundtracks: Dr. Dre Presents... The Aftermath (November 26, 1996)
 
-## [Drake](https://lada-cu-discografii.vercel.app/discography/drake)
+## [Drake](https://ladacudiscografii.com/discography/drake)
 
 Real name: Aubrey Drake Graham · From: Toronto, Canada · 26 projects, 106 singles, 117 features
 
@@ -236,7 +236,7 @@ He started out on the TV show Degrassi and moved on to mixtapes. So Far Gone (20
 - Compilations and soundtracks: Care Package (August 2, 2019)
 - Deluxe and expanded editions: Nothing Was The Same (Deluxe) (January 1, 2013); For All the Dogs Scary Hours Edition (November 17, 2023); Habibti (FOMO) (October 2, 2026)
 
-## [Eminem](https://lada-cu-discografii.vercel.app/discography/eminem)
+## [Eminem](https://ladacudiscografii.com/discography/eminem)
 
 Real name: Marshall Bruce Mathers III · From: Detroit, Michigan · 26 projects, 18 singles, 13 features
 
@@ -247,7 +247,7 @@ Eminem is the Detroit rapper Dr. Dre discovered in the late 90s. With his Slim S
 - Compilations and soundtracks: The Slim Shady LP (Expanded Edition) (1999); Curtain Call: The Hits (Deluxe Edition) (2005); Curtain Call: The Hits (2005); Eminem Presents The Re-Up (2006); Curtain Call 2 (2022); STANS (The Official Soundtrack) (August 26, 2025)
 - Deluxe and expanded editions: Relapse: Refill (2009); Relapse [Deluxe] (2009); Recovery (Deluxe Edition) (2010); Music To Be Murdered By - Side B (Deluxe Edition) (2020); The Eminem Show (Expanded Edition) (2022); The Marshall Mathers LP2 (Expanded Edition) (2023); The Death of Slim Shady (Coup De Grâce): Expanded Mourner’s Edition (September 13, 2024); The Marshall Mathers LP (25th Anniversary) (May 23, 2025)
 
-## [EsDeeKid](https://lada-cu-discografii.vercel.app/discography/esdeekid)
+## [EsDeeKid](https://ladacudiscografii.com/discography/esdeekid)
 
 From: Liverpool, England · 1 project, 18 singles, 6 features
 
@@ -255,7 +255,7 @@ EsDeeKid is a masked rapper from Liverpool who raps in a Scouse accent and hasn'
 
 - Studio albums in order: Rebel (June 20, 2025)
 
-## [Flo Rida](https://lada-cu-discografii.vercel.app/discography/flo-rida)
+## [Flo Rida](https://ladacudiscografii.com/discography/flo-rida)
 
 Real name: Tramar Lacel Dillard · From: Carol City, Miami Gardens, Florida · 8 projects, 56 singles, 12 features
 
@@ -265,7 +265,7 @@ Flo Rida is from Carol City, Miami, and he is the king of late-2000s and 2010s c
 - EPs: Come with Me (2010); My House (April 7, 2015); Feels Right (I Love It) [When In Miami] (May 31, 2024)
 - Deluxe and expanded editions: Wild Ones (Deluxe) (June 22, 2012)
 
-## [Future](https://lada-cu-discografii.vercel.app/discography/future)
+## [Future](https://ladacudiscografii.com/discography/future)
 
 Real name: Nayvadius DeMun Wilburn · From: Atlanta, Georgia · 34 projects, 86 singles, 173 features
 
@@ -278,7 +278,7 @@ Future came up around the Dungeon Family and pushed Atlanta trap toward somethin
 - Compilations and soundtracks: Superfly (Original Motion Picture Soundtrack) (June 8, 2018)
 - Deluxe and expanded editions: Pluto 3D (November 27, 2012); DS2 (Deluxe) (July 17, 2015); Pluto x Baby Pluto (Deluxe) (November 17, 2020); I Never Liked You (Deluxe) (May 2, 2022)
 
-## [G-Eazy](https://lada-cu-discografii.vercel.app/discography/g-eazy)
+## [G-Eazy](https://ladacudiscografii.com/discography/g-eazy)
 
 Real name: Gerald Earl Gillum · From: Oakland, California · 15 projects, 58 singles, 42 features
 
@@ -288,7 +288,7 @@ G-Eazy is from Oakland, California, and studied music at Loyola in New Orleans b
 - EPs: Rebel (November 12, 2011); Step Brothers (April 11, 2017); B-Sides (September 19, 2019); Scary Nights (October 18, 2019)
 - Deluxe and expanded editions: When It's Dark Out (Deluxe Edition) (December 11, 2020); The Beautiful & Damned (Deluxe Edition) (December 18, 2020); These Things Happen Too (Deluxe) (September 24, 2021)
 
-## [GloRilla](https://lada-cu-discografii.vercel.app/discography/glorilla)
+## [GloRilla](https://ladacudiscografii.com/discography/glorilla)
 
 Real name: Gloria Hallelujah Woods · From: Memphis, Tennessee, USA · 7 projects, 29 singles, 16 features
 
@@ -300,7 +300,7 @@ GloRilla is from Memphis and broke through in 2022 with "F.N.F. (Let's Go)", a v
 - Compilations and soundtracks: Gangsta Art 2 (September 29, 2023)
 - Deluxe and expanded editions: Anyways, Life’s Great…Bonus Edition (March 15, 2023); Gangsta Art 2: Reloaded (October 3, 2023); GLORIOUS (BONUS TRACK EDITION) (October 23, 2024)
 
-## [Gucci Mane](https://lada-cu-discografii.vercel.app/discography/gucci-mane)
+## [Gucci Mane](https://ladacudiscografii.com/discography/gucci-mane)
 
 Real name: Radric Delantic Davis · From: Bessemer, Alabama · 72 projects, 94 singles, 49 features
 
@@ -313,7 +313,7 @@ Gucci Mane was born in Alabama and grew up in Atlanta, where he became one of th
 - Compilations and soundtracks: Greatest Mixtape Hits (January 8, 2016); Trap God Classics: I Am My Only Competition (November 19, 2020)
 - Deluxe and expanded editions: The State vs. Radric Davis (Deluxe) (September 4, 2009); Ferrari Boyz (Deluxe) (August 5, 2011); Trapology (Deluxe Edition) (July 1, 2015); So Icy Boyz (Deluxe) (October 15, 2021); Greatest Of All Trappers (Gangsta Grillz Edition) (August 16, 2024); Trap House (20th Anniversary Deluxe Edition) (August 22, 2025); Hard to Kill (20th Anniversary Deluxe Edition) (April 24, 2026)
 
-## [Gunna](https://lada-cu-discografii.vercel.app/discography/gunna)
+## [Gunna](https://ladacudiscografii.com/discography/gunna)
 
 Real name: Sergio Giavanni Kitchens · From: College Park, Georgia · 15 projects, 29 singles, 47 features
 
@@ -326,7 +326,7 @@ Gunna was discovered by Young Thug and came up at YSL. His flow is relaxed and m
 - Compilations and soundtracks: Slime Language 2 (2021); Slime Language 2 (Deluxe) (2021)
 - Deluxe and expanded editions: WUNNA (Deluxe) (2020)
 
-## [ian](https://lada-cu-discografii.vercel.app/discography/ian)
+## [ian](https://ladacudiscografii.com/discography/ian)
 
 Real name: Ian O'Neill Smith · From: St. Louis, Missouri (lives in Dallas) · 7 projects, 43 singles, 7 features
 
@@ -337,7 +337,7 @@ ian was born in 2005 and is a rapper and producer. He started with remixes onlin
 - EPs: Only for a While (August 4, 2022); Remembrance (September 24, 2022); Empty Suit (November 23, 2023)
 - Deluxe and expanded editions: Valedictorian (Deluxe) (May 31, 2024)
 
-## [Ice Cube](https://lada-cu-discografii.vercel.app/discography/ice-cube)
+## [Ice Cube](https://ladacudiscografii.com/discography/ice-cube)
 
 Real name: O'Shea Jackson · From: Los Angeles, California · 18 projects, 12 singles, 11 features
 
@@ -349,7 +349,7 @@ Ice Cube is from Los Angeles and wrote a big part of the lyrics on Straight Outt
 - Compilations and soundtracks: Bootlegs And B-Sides (November 22, 1994)
 - Deluxe and expanded editions: Death Certificate (Complete Edition) (October 29, 2021)
 
-## [J. Cole](https://lada-cu-discografii.vercel.app/discography/j-cole)
+## [J. Cole](https://ladacudiscografii.com/discography/j-cole)
 
 Real name: Jermaine Lamarr Cole · From: Fayetteville, North Carolina · 19 projects, 11 singles, 17 features
 
@@ -361,7 +361,7 @@ J. Cole was the first artist Jay-Z signed to Roc Nation. He produces a good chun
 - Compilations and soundtracks: Revenge Of The Dreamers II (2015); Revenge Of The Dreamers III (2019); Revenge Of The Dreamers III: Director's Cut (2020); D-Day: A Gangsta Grillz Mixtape (2022)
 - Deluxe and expanded editions: 2014 Forest Hills Drive (10 Year Anniversary Edition) (December 20, 2024); 4 Your Eyez Only (10th Anniversary Edition) (December 11, 2026)
 
-## [JAY-Z](https://lada-cu-discografii.vercel.app/discography/jay-z)
+## [JAY-Z](https://ladacudiscografii.com/discography/jay-z)
 
 Real name: Shawn Corey Carter · From: Brooklyn, New York · 16 projects, 12 singles, 7 features
 
@@ -371,7 +371,7 @@ JAY-Z grew up in the Marcy Houses in Brooklyn and started his own label, Roc-A-F
 - Collaborative albums: Collision Course (2004); Watch The Throne (August 8, 2011)
 - Deluxe and expanded editions: Watch The Throne (Deluxe) (2011)
 
-## [Jeezy](https://lada-cu-discografii.vercel.app/discography/jeezy)
+## [Jeezy](https://ladacudiscografii.com/discography/jeezy)
 
 Real name: Jay Wayne Jenkins · From: Atlanta, Georgia (born in Columbia, South Carolina) · 50 projects, 15 singles, 9 features
 
@@ -384,7 +384,7 @@ Jeezy, long known as Young Jeezy, is one of the pillars of Atlanta trap, alongsi
 - Compilations and soundtracks: Road Trip Volume 6: Long Road South (December 12, 2006); Thug Motivation (July 26, 2020); Go Crazy (July 28, 2020); Thug Passion (July 29, 2020); GOATED: Jeezy (December 16, 2022)
 - Deluxe and expanded editions: Let’s Get It: Thug Motivation 101 (Deluxe Edition) (July 26, 2005); TM:103 Hustlerz Ambition (Deluxe) (2011); Seen It All: The Autobiography (Deluxe) (September 2, 2014)
 
-## [JID](https://lada-cu-discografii.vercel.app/discography/jid)
+## [JID](https://ladacudiscografii.com/discography/jid)
 
 Real name: Destin Choice Route · From: Atlanta, Georgia · 6 projects, 15 singles, 25 features
 
@@ -394,7 +394,7 @@ JID is from East Atlanta and is signed to Dreamville, J. Cole's label. He's know
 - Collaborative albums: Spilligion (September 25, 2020)
 - Deluxe and expanded editions: God Does Like Ugly (Preluxe Edition) (2025)
 
-## [Juice WRLD](https://lada-cu-discografii.vercel.app/discography/juice-wrld)
+## [Juice WRLD](https://ladacudiscografii.com/discography/juice-wrld)
 
 Real name: Jarad Anthony Higgins · From: Homewood, Illinois · 9 projects, 22 singles, 12 features
 
@@ -404,7 +404,7 @@ Juice WRLD was from the Chicago area and became the voice of emo rap: pop melodi
 - Collaborative albums: Future & Juice WRLD Present... WRLD ON DRUGS (October 19, 2018)
 - Deluxe and expanded editions: Goodbye & Good Riddance (Anniversary) (May 28, 2021); Fighting Demons (Deluxe) (March 18, 2022); Goodbye & Good Riddance (5 Year Anniversary Edition) (May 18, 2023); Legends Never Die (5 Year Anniversary Edition) (July 11, 2025)
 
-## [Kanye West](https://lada-cu-discografii.vercel.app/discography/kanye-west)
+## [Kanye West](https://ladacudiscografii.com/discography/kanye-west)
 
 Real name: Kanye Omari West (Ye) · From: Chicago, Illinois · 19 projects, 29 singles, 11 features
 
@@ -414,7 +414,7 @@ Kanye West (now Ye) started as a producer at Roc-A-Fella, where he worked on JAY
 - Collaborative albums: Watch The Throne (August 8, 2011); KIDS SEE GHOSTS (June 8, 2018); VULTURES 1 (February 9, 2024); VULTURES 2 (August 3, 2024)
 - Deluxe and expanded editions: Watch The Throne (Deluxe) (2011); Donda (Deluxe) (2021); BULLY - DELUXE (2026)
 
-## [Ken Carson](https://lada-cu-discografii.vercel.app/discography/ken-carson)
+## [Ken Carson](https://ladacudiscografii.com/discography/ken-carson)
 
 Real name: Kenyatta Lee Bettis Frazier Jr. · From: Atlanta, Georgia, USA · 11 projects, 9 singles, 2 features
 
@@ -424,7 +424,7 @@ Ken Carson is from Atlanta and started out as a producer in 808 Mafia before sig
 - EPs: Boy Barbie (May 12, 2020); Teen X (August 14, 2020); Teen X : Relapsed (January 2, 2021)
 - Deluxe and expanded editions: XTENDED (October 31, 2022); A Great Chaos (Deluxe) (July 5, 2024); xperiment - cartunez (August 27, 2026)
 
-## [Kendrick Lamar](https://lada-cu-discografii.vercel.app/discography/kendrick-lamar)
+## [Kendrick Lamar](https://ladacudiscografii.com/discography/kendrick-lamar)
 
 Real name: Kendrick Lamar Duckworth · From: Compton, California · 10 projects, 13 singles, 6 features
 
@@ -435,7 +435,7 @@ Kendrick Lamar is the Compton rapper who won the Pulitzer Prize for Music for DA
 - Compilations and soundtracks: untitled unmastered. (March 4, 2016)
 - Deluxe and expanded editions: good kid, m.A.A.d city (Deluxe) (2012); DAMN. COLLECTORS EDITION. (2017)
 
-## [Kid Cudi](https://lada-cu-discografii.vercel.app/discography/kid-cudi)
+## [Kid Cudi](https://ladacudiscografii.com/discography/kid-cudi)
 
 Real name: Scott Ramon Seguro Mescudi · From: Cleveland, Ohio · 18 projects, 18 singles, 8 features
 
@@ -448,7 +448,7 @@ Kid Cudi is from Cleveland and brought a rare vulnerability to rap at the time: 
 - Compilations and soundtracks: The Boy Who Flew To The Moon (Vol. 1) (July 8, 2022)
 - Deluxe and expanded editions: Man On The Moon: The End Of Day (Int'l Version) (2009)
 
-## [Kodak Black](https://lada-cu-discografii.vercel.app/discography/kodak-black)
+## [Kodak Black](https://ladacudiscografii.com/discography/kodak-black)
 
 Real name: Dieuson Octave (legally Bill Kahan Kapri since May 2018) · From: Pompano Beach, Florida · 26 projects, 53 singles, 42 features
 
@@ -459,7 +459,7 @@ Kodak Black is from Pompano Beach, Florida, and has a voice and accent you can't
 - EPs: Psychotic, Iconic Ep 2 (October 29, 2017)
 - Deluxe and expanded editions: Project Baby 2: All Grown Up (Deluxe Edition) (November 24, 2017); Project Baby 2: All Grown Up (Expanded Deluxe Edition) (November 24, 2017); Heart Break Kodak (HBK) [Expanded Edition] (February 14, 2018); Haitian Boy Kodak (Expanded Edition) (May 14, 2021); Happy Birthday Kodak (Expanded Edition) (June 11, 2021)
 
-## [Lil Baby](https://lada-cu-discografii.vercel.app/discography/lil-baby)
+## [Lil Baby](https://ladacudiscografii.com/discography/lil-baby)
 
 Real name: Dominique Armani Jones · From: Atlanta, Georgia · 15 projects, 41 singles, 57 features
 
@@ -470,7 +470,7 @@ Lil Baby only started making music in 2017, pushed by Quality Control. In just a
 - Collaborative albums: Drip Harder (2018); The Voice of the Heroes (2021)
 - Deluxe and expanded editions: My Turn (Deluxe) (2020); FRESH (Deluxe) (December 4, 2026)
 
-## [Lil Jon](https://lada-cu-discografii.vercel.app/discography/lil-jon)
+## [Lil Jon](https://ladacudiscografii.com/discography/lil-jon)
 
 Real name: Jonathan H. Smith · From: Atlanta, Georgia · 12 projects, 25 singles, 35 features
 
@@ -481,7 +481,7 @@ Lil Jon is the man who took crunk worldwide: aggressive beats made for the club,
 - Compilations and soundtracks: Crunkest Hits (March 15, 2011)
 - Deluxe and expanded editions: Crunk Rock (Deluxe) (2010)
 
-## [Lil Uzi Vert](https://lada-cu-discografii.vercel.app/discography/lil-uzi-vert)
+## [Lil Uzi Vert](https://ladacudiscografii.com/discography/lil-uzi-vert)
 
 Real name: Symere Bysil Woods · From: Philadelphia, Pennsylvania · 18 projects, 27 singles, 23 features
 
@@ -493,7 +493,7 @@ Lil Uzi Vert is from Philadelphia and mixes trap with rock and emo energy. "XO T
 - Collaborative albums: Pluto x Baby Pluto (2020)
 - Deluxe and expanded editions: Luv Is Rage 2 (Deluxe) (2017); Pluto x Baby Pluto (Deluxe) (2020); Eternal Atake (Deluxe) - LUV vs. The World 2 (2020); Pink Tape: Boss Battle (2023); Pink Tape: Level 4 (2023); Pink Tape: Level 3 (2023); Pink Tape: Level 2 (2023); Pink Tape: Level 1 (2023)
 
-## [Lil Wayne](https://lada-cu-discografii.vercel.app/discography/lil-wayne)
+## [Lil Wayne](https://ladacudiscografii.com/discography/lil-wayne)
 
 Real name: Dwayne Michael Carter Jr. · From: New Orleans, Louisiana · 37 projects, 34 singles, 51 features
 
@@ -506,7 +506,7 @@ Lil Wayne signed to Cash Money at 11 and came up in the group Hot Boys. The Dedi
 - Compilations and soundtracks: Certified (Collector's Edition) (2010); SUPERFLY (Original Motion Picture Soundtrack) (2018); I Am Music (2023)
 - Deluxe and expanded editions: Rebirth (International Explicit Deluxe Version) (2010); I Am Not A Human Being (Explicit Version) (2010); Tha Carter IV (Complete Edition) (2011); I Am Not A Human Being II (Deluxe) (2013); Tha Carter V (Deluxe) (2020); Funeral (Deluxe) (2020); Tha Fix Before Tha VI (Bonus) (2023); Tha Carter VI (Bonus) (June 12, 2025)
 
-## [Ludacris](https://lada-cu-discografii.vercel.app/discography/ludacris)
+## [Ludacris](https://ladacudiscografii.com/discography/ludacris)
 
 Real name: Christopher Brian Bridges · From: Champaign, Illinois (went to school in Atlanta, Georgia) · 8 projects, 17 singles, 7 features
 
@@ -515,7 +515,7 @@ Ludacris was born in Illinois and came up in Atlanta, where he worked as a radio
 - Studio albums in order: Back For The First Time (2000); Word Of Mouf (November 27, 2001); Chicken - N - Beer (2003); The Red Light District (2004); Release Therapy (2006)
 - Deluxe and expanded editions: Theater Of The Mind (Expanded Edition) (November 24, 2008); Battle Of The Sexes (Deluxe) (2010); Ludaversal (Deluxe) (March 30, 2015)
 
-## [Mac Miller](https://lada-cu-discografii.vercel.app/discography/mac-miller)
+## [Mac Miller](https://ladacudiscografii.com/discography/mac-miller)
 
 Real name: Malcolm James McCormick · From: Pittsburgh, Pennsylvania · 19 projects, 22 singles, 3 features
 
@@ -526,7 +526,7 @@ Mac Miller was from Pittsburgh and started out with upbeat party mixtapes like K
 - EPs: On And On And Beyond (March 29, 2011)
 - Deluxe and expanded editions: K.I.D.S. (Deluxe) (August 13, 2010); Blue Slide Park (Commentary Version) (November 15, 2011); Circles (Deluxe) (March 19, 2020); Watching Movies with the Sound Off (10th Anniversary) (June 23, 2023); GO:OD AM (10th Anniversary) (October 24, 2025); The Divine Feminine (10th Anniversary) (October 2, 2026)
 
-## [MF DOOM](https://lada-cu-discografii.vercel.app/discography/mf-doom)
+## [MF DOOM](https://ladacudiscografii.com/discography/mf-doom)
 
 Real name: Daniel Dumile · From: London, England / Long Island, New York · 24 projects, 5 singles, 10 features
 
@@ -538,7 +538,7 @@ MF DOOM was born in London and grew up in Long Island, New York. He debuted in t
 - Compilations and soundtracks: Madvillainy Demos (January 31, 2025)
 - Deluxe and expanded editions: The Mouse & The Mask (Metalface Edition) (October 10, 2005); Born Like This (Redux) (March 27, 2019); Key to the Kuffs (Redux) (August 22, 2022); MM..FOOD (20th Anniversary Edition) (November 15, 2024)
 
-## [Migos](https://lada-cu-discografii.vercel.app/discography/migos)
+## [Migos](https://ladacudiscografii.com/discography/migos)
 
 From: Lawrenceville, Georgia, USA · 15 projects, 24 singles, 13 features
 
@@ -550,7 +550,7 @@ Migos were the trio from Lawrenceville, Georgia, made up of Quavo, Takeoff and O
 - Collaborative albums: MigoThuggin (March 18, 2016)
 - Deluxe and expanded editions: Culture III (Deluxe) (June 11, 2021)
 
-## [Nardo Wick](https://lada-cu-discografii.vercel.app/discography/nardo-wick)
+## [Nardo Wick](https://ladacudiscografii.com/discography/nardo-wick)
 
 Real name: Horace Bernard Walls III · From: Jacksonville, Florida, USA · 5 projects, 22 singles, 11 features
 
@@ -560,7 +560,7 @@ Nardo Wick is from Jacksonville, Florida, and broke through with "Who Want Smoke
 - EPs: Hold Off (February 7, 2025)
 - Deluxe and expanded editions: Who is Nardo Wick?? (Deluxe) (July 22, 2022); Who is Nardo Wick?? (Deluxe) (October 14, 2022)
 
-## [Nas](https://lada-cu-discografii.vercel.app/discography/nas)
+## [Nas](https://ladacudiscografii.com/discography/nas)
 
 Real name: Nasir bin Olu Dara Jones · From: Queensbridge, Queens, New York City (born in Brooklyn) · 31 projects, 17 singles, 15 features
 
@@ -572,7 +572,7 @@ Nas grew up in Queensbridge, New York, and debuted with Illmatic, which many con
 - Compilations and soundtracks: The Lost Tapes (September 24, 2002); Greatest Hits (November 6, 2007); The Essential Nas (August 20, 2013); The Lost Tapes 2 (July 19, 2019); Feature Presentation 2025 (March 12, 2026)
 - Deluxe and expanded editions: Hip Hop Is Dead (Expanded Edition) (January 23, 2007); It Was Written (Expanded Edition) (July 2, 2021)
 
-## [Nelly](https://lada-cu-discografii.vercel.app/discography/nelly)
+## [Nelly](https://ladacudiscografii.com/discography/nelly)
 
 Real name: Cornell Iral Haynes Jr. · From: Austin, Texas (birthplace; Wikipedia files him under Midwest hip-hop) · 18 projects, 23 singles, 6 features
 
@@ -583,7 +583,7 @@ Nelly put St. Louis on the hip-hop map, with a sing-song style and a pronunciati
 - Compilations and soundtracks: Sweatsuit (November 22, 2005); Best Of Nelly (2009); Still Hot In Herre (October 14, 2022)
 - Deluxe and expanded editions: 5.0 Deluxe (November 12, 2010); M.O. (Deluxe Edition) (September 30, 2013); Country Grammar (Deluxe Edition) (July 24, 2020); Nellyville (Deluxe Edition) (July 29, 2022)
 
-## [Nicki Minaj](https://lada-cu-discografii.vercel.app/discography/nicki-minaj)
+## [Nicki Minaj](https://ladacudiscografii.com/discography/nicki-minaj)
 
 Real name: Onika Tanya Maraj-Petty · From: Queens, New York City (born in Saint James, Port of Spain, Trinidad and Tobago) · 17 projects, 28 singles, 23 features
 
@@ -594,7 +594,7 @@ Nicki Minaj was born in Trinidad and grew up in Queens, New York. She joined You
 - Compilations and soundtracks: Queen Radio: Volume 1 (August 28, 2022)
 - Deluxe and expanded editions: Pink Friday (Complete Edition) (November 22, 2010); Pink Friday (Deluxe Edition) (November 22, 2010); Pink Friday: Roman Reloaded The Re-Up (Explicit Version) (2012); Pink Friday ... Roman Reloaded (Deluxe) (2012); Pink Friday ... Roman Reloaded (Deluxe Edition) (April 3, 2012); The Pinkprint (International Deluxe Explicit) (December 12, 2014); The Pinkprint (Deluxe Edition) (December 15, 2014); Queen (Deluxe) (November 29, 2018); Pink Friday 2 (Gag City Deluxe) (December 15, 2023); Pink Friday 2 (Gag City PLUTO Edition) (January 13, 2024); The Pinkprint (Tenth Anniversary Edition) (November 22, 2024)
 
-## [NLE Choppa](https://lada-cu-discografii.vercel.app/discography/nle-choppa)
+## [NLE Choppa](https://ladacudiscografii.com/discography/nle-choppa)
 
 Real name: Bryson LaShun Potts · From: Memphis, Tennessee, USA · 16 projects, 76 singles, 49 features
 
@@ -607,7 +607,7 @@ NLE Choppa is from Memphis and blew up in 2019, at 16, with "Shotta Flow", a pla
 - Compilations and soundtracks: Shotta Flow Series (February 23, 2024); Certified (April 5, 2024); PICASSO: SLUFFIN SZN X SLUT SZN (December 24, 2024)
 - Deluxe and expanded editions: Cottonwood 2 (Deluxe) (April 17, 2023); Cottonwood 2 (Deluxe 2.0) (October 27, 2023)
 
-## [Offset](https://lada-cu-discografii.vercel.app/discography/offset)
+## [Offset](https://ladacudiscografii.com/discography/offset)
 
 Real name: Kiari Kendrell Cephus · From: Lawrenceville, Georgia, USA · 9 projects, 24 singles, 23 features
 
@@ -619,7 +619,7 @@ Offset is the Migos member with the most aggressive flow; much of "Bad and Bouje
 - Collaborative albums: Without Warning (October 30, 2017)
 - Deluxe and expanded editions: KIARI:OFFSET (August 29, 2025)
 
-## [OsamaSon](https://lada-cu-discografii.vercel.app/discography/osamason)
+## [OsamaSon](https://ladacudiscografii.com/discography/osamason)
 
 Real name: Amari Deshawn Adham Middleton · From: Columbus, Ohio (born); raised in Goose Creek, South Carolina, USA · 7 projects, 29 singles, 1 feature
 
@@ -630,7 +630,7 @@ OsamaSon was born in Ohio and grew up in South Carolina. He makes rage at full v
 - Collaborative albums: 3vil Reflection (May 24, 2024)
 - Deluxe and expanded editions: Flex Musix (FLXTRA) (February 16, 2024); Jump Out (Bonus Tracks) (January 30, 2025)
 
-## [Playboi Carti](https://lada-cu-discografii.vercel.app/discography/playboi-carti)
+## [Playboi Carti](https://ladacudiscografii.com/discography/playboi-carti)
 
 Real name: Jordan Terrell Carter · From: Atlanta, Georgia · 6 projects, 3 singles, 7 features
 
@@ -640,7 +640,7 @@ Playboi Carti is the Atlanta rapper who brought the "baby voice" and punk energy
 - Mixtapes: In Abundance (2016); Playboi Carti (2017)
 - Deluxe and expanded editions: MUSIC - SORRY 4 DA WAIT (March 25, 2025)
 
-## [Polo G](https://lada-cu-discografii.vercel.app/discography/polo-g)
+## [Polo G](https://ladacudiscografii.com/discography/polo-g)
 
 Real name: Taurus Tremani Bartlett · From: Chicago, Illinois · 6 projects, 32 singles, 20 features
 
@@ -649,7 +649,7 @@ Polo G is from Chicago and makes melodic, introspective drill, with stories abou
 - Studio albums in order: Die A Legend (June 7, 2019); THE GOAT (May 15, 2020); Hall of Fame (June 11, 2021); HOOD POET (August 9, 2024)
 - Deluxe and expanded editions: Hall of Fame 2.0 (December 3, 2021); Hood Poet Black Heart Edition (December 19, 2025)
 
-## [Pusha T](https://lada-cu-discografii.vercel.app/discography/pusha-t)
+## [Pusha T](https://ladacudiscografii.com/discography/pusha-t)
 
 Real name: Terrence LeVarr Thornton · From: Virginia Beach, Virginia, USA · 6 projects, 15 singles, 20 features
 
@@ -659,7 +659,7 @@ Pusha T grew up in Virginia Beach and became known as one half of Clipse, with h
 - EPs: Fear of God II: Let Us Pray (November 8, 2011)
 - Collaborative albums: Let God Sort Em Out (July 11, 2025)
 
-## [Quavo](https://lada-cu-discografii.vercel.app/discography/quavo)
+## [Quavo](https://ladacudiscografii.com/discography/quavo)
 
 Real name: Quavious Keyate Marshall · From: Lawrenceville, Georgia, USA · 7 projects, 40 singles, 36 features
 
@@ -670,7 +670,7 @@ Quavo is the hook voice of Migos and the group's best-known solo artist. He appe
 - Collaborative albums: Huncho Jack, Jack Huncho (December 21, 2017); Only Built For Infinity Links (October 7, 2022)
 - Deluxe and expanded editions: QRÖMELIFE (Extended Version) (October 3, 2026)
 
-## [Rich Amiri](https://lada-cu-discografii.vercel.app/discography/rich-amiri)
+## [Rich Amiri](https://ladacudiscografii.com/discography/rich-amiri)
 
 Real name: Elijah Dexter Policard · From: Boston, Massachusetts (born); from Randolph, Massachusetts, USA · 6 projects, 38 singles, 2 features
 
@@ -679,7 +679,7 @@ Rich Amiri is from Boston, Massachusetts, and blends trap, pluggnb and rage with
 - Studio albums in order: For The Better (June 17, 2022); Evolution (March 17, 2023); Ghetto Fabulous (November 17, 2023); War Ready (December 6, 2024); Grit & Grace (October 10, 2025)
 - EPs: CHASE (March 25, 2022)
 
-## [Rick Ross](https://lada-cu-discografii.vercel.app/discography/rick-ross)
+## [Rick Ross](https://ladacudiscografii.com/discography/rick-ross)
 
 Real name: William Leonard Roberts II · From: Miami-Dade County, Florida (born in Clarksdale, Mississippi) · 21 projects, 47 singles, 70 features
 
@@ -690,7 +690,7 @@ Rick Ross was born in Mississippi, but his sound is pure Miami: huge, luxurious 
 - Collaborative albums: Triple C What Da Lick Read (January 23, 2007); Too Good To Be True (November 10, 2023)
 - Deluxe and expanded editions: God Forgives, I Don't (Deluxe Edition) (2012); Mastermind (Deluxe) (2014); Hood Billionaire (Deluxe) (November 24, 2014); Black Market (Deluxe) (December 4, 2015); Richer Than I Ever Been (Deluxe) (January 28, 2022)
 
-## [Roddy Ricch](https://lada-cu-discografii.vercel.app/discography/roddy-ricch)
+## [Roddy Ricch](https://ladacudiscografii.com/discography/roddy-ricch)
 
 Real name: Rodrick Wayne Moore Jr. · From: Compton, California · 4 projects, 16 singles, 14 features
 
@@ -699,7 +699,7 @@ Roddy Ricch is from Compton and blends trap with sung, almost R&B melodies. "The
 - Studio albums in order: Please Excuse Me for Being Antisocial (December 6, 2019); LIVE LIFE FAST (December 17, 2021)
 - Mixtapes: Feed Tha Streets II (November 2, 2018); Feed Tha Streets III (November 18, 2022)
 
-## [Ski Mask The Slump God](https://lada-cu-discografii.vercel.app/discography/ski-mask-the-slump-god)
+## [Ski Mask The Slump God](https://ladacudiscografii.com/discography/ski-mask-the-slump-god)
 
 Real name: Stokeley Clevon Goulbourne · From: Broward County, Florida (born in Fort Lauderdale) · 7 projects, 19 singles, 18 features
 
@@ -711,7 +711,7 @@ Ski Mask the Slump God is from Fort Lauderdale, Florida, has Jamaican roots and 
 - Compilations and soundtracks: The Lost Files (July 30, 2025)
 - Deluxe and expanded editions: You Will Regret (Reloaded) (February 2, 2018)
 
-## [Snoop Dogg](https://lada-cu-discografii.vercel.app/discography/snoop-dogg)
+## [Snoop Dogg](https://ladacudiscografii.com/discography/snoop-dogg)
 
 Real name: Calvin Cordozar Broadus Jr. · From: Long Beach, California · 47 projects, 76 singles, 94 features
 
@@ -724,7 +724,7 @@ Snoop Dogg is from Long Beach, California, and broke through next to Dr. Dre, on
 - Compilations and soundtracks: Murder Was the Case (October 14, 1994); Welcome to Tha Chuuch: Tha Album (December 13, 2005); Christmas In The Dogghouse (December 16, 2008); Death Row: The Lost Sessions, Vol. 1 (October 13, 2009); Mac and Devin Go to High School (December 12, 2011); Snoop Dogg Presents Algorithm (November 19, 2021); Snoop Dogg Presents Death Row Summer 2022 (June 17, 2022); Metaverse: The NFT Drop, Vol. 2 (September 2, 2022); The Underdoggs (January 26, 2024); Bosco (Side A) (September 27, 2024)
 - Deluxe and expanded editions: Snoop Dogg Presents Algorithm (Global Edition) (December 10, 2021); Doggystyle (30th Anniversary Edition) (November 24, 2023)
 
-## [Soulja Boy](https://lada-cu-discografii.vercel.app/discography/soulja-boy)
+## [Soulja Boy](https://ladacudiscografii.com/discography/soulja-boy)
 
 Real name: DeAndre Cortez Way · From: Chicago, Illinois · 41 projects, 153 singles, 23 features
 
@@ -736,7 +736,7 @@ Soulja Boy is one of the first rappers who blew up through the internet: he uplo
 - Collaborative albums: Soulja World (February 1, 2021)
 - Deluxe and expanded editions: iSouljaBoyTellem (International Version) (2008); The DeAndre Way (Deluxe Explicit Version) (2010)
 
-## [T.I.](https://lada-cu-discografii.vercel.app/discography/ti)
+## [T.I.](https://ladacudiscografii.com/discography/ti)
 
 Real name: Clifford Joseph Harris Jr. · From: Atlanta, Georgia · 24 projects, 42 singles, 24 features
 
@@ -748,7 +748,7 @@ T.I. is from Atlanta and is one of the people who gave the genre its name: his 2
 - Compilations and soundtracks: Hustle Gang (June 18, 2013)
 - Deluxe and expanded editions: Paperwork (Deluxe Explicit) (October 21, 2014)
 
-## [Takeoff](https://lada-cu-discografii.vercel.app/discography/takeoff)
+## [Takeoff](https://ladacudiscografii.com/discography/takeoff)
 
 Real name: Kirsnick Khari Ball · From: Lawrenceville, Georgia, USA · 3 projects, 3 singles, 9 features
 
@@ -758,7 +758,7 @@ Takeoff was the youngest member of Migos and, for many fans, the most technical:
 - EPs: Culture III (Takeoff's Way) (June 10, 2021)
 - Collaborative albums: Only Built For Infinity Links (October 7, 2022)
 
-## [Travis Scott](https://lada-cu-discografii.vercel.app/discography/travis-scott)
+## [Travis Scott](https://ladacudiscografii.com/discography/travis-scott)
 
 Real name: Jacques Bermon Webster II · From: Houston, Texas · 8 projects, 16 singles, 27 features
 
@@ -768,7 +768,7 @@ Travis Scott is a rapper and producer from Houston. His sound is psychedelic and
 - Mixtapes: DAYS BEFORE RODEO (2014)
 - Collaborative albums: Huncho Jack, Jack Huncho (2017); JACKBOYS (2019); JACKBOYS 2 (July 13, 2025)
 
-## [Tyler, The Creator](https://lada-cu-discografii.vercel.app/discography/tyler-the-creator)
+## [Tyler, The Creator](https://ladacudiscografii.com/discography/tyler-the-creator)
 
 Real name: Tyler Gregory Okonma · From: Los Angeles, California · 11 projects, 14 singles, 3 features
 
@@ -778,7 +778,7 @@ Tyler, The Creator started the Odd Future collective as a teenager in Los Angele
 - EPs: Music Inspired by Illumination & Dr. Seuss' The Grinch (November 16, 2018)
 - Deluxe and expanded editions: CALL ME IF YOU GET LOST: The Estate Sale (2023); CHROMAKOPIA + (2024)
 
-## [Veeze](https://lada-cu-discografii.vercel.app/discography/veeze)
+## [Veeze](https://ladacudiscografii.com/discography/veeze)
 
 Real name: Karon Malcolm Vantrees · From: Detroit, Michigan, USA · 5 projects, 20 singles, 13 features
 
@@ -790,7 +790,7 @@ Veeze is from Detroit's West Side and has a relaxed, almost mumbled flow typical
 - Compilations and soundtracks: The Ganger Tour: Set List (April 4, 2024)
 - Deluxe and expanded editions: Ganger (Deluxe Edition) (October 13, 2023)
 
-## [Wiz Khalifa](https://lada-cu-discografii.vercel.app/discography/wiz-khalifa)
+## [Wiz Khalifa](https://ladacudiscografii.com/discography/wiz-khalifa)
 
 Real name: Cameron Jibril Thomaz · From: Pittsburgh, Pennsylvania · 43 projects, 60 singles, 76 features
 
@@ -803,7 +803,7 @@ Wiz Khalifa was born in North Dakota, but he belongs to Pittsburgh: "Black and Y
 - Compilations and soundtracks: Moses the Black Soundtrack (January 30, 2026)
 - Deluxe and expanded editions: O.N.I.F.C. (Deluxe) (December 4, 2012); Blacc Hollywood (Deluxe) (August 19, 2014); The Saga of Wiz Khalifa (Deluxe) (October 2, 2020); Rolling Papers (Deluxe 10 Year Anniversary Edition) (March 26, 2021); Multiverse (Deluxe) (October 21, 2022); Kush & Orange Juice (15th Anniversary) (November 14, 2025)
 
-## [Yeat](https://lada-cu-discografii.vercel.app/discography/yeat)
+## [Yeat](https://ladacudiscografii.com/discography/yeat)
 
 Real name: Noah Olivier Smith · From: Portland, Oregon · 18 projects, 29 singles, 52 features
 
@@ -814,7 +814,7 @@ Yeat came out of the SoundCloud underground with a sound all his own: rage beats
 - EPs: Deep Blue Strips (September 20, 2018); Different Creature (July 18, 2019); Trëndi (August 5, 2021); Lyfë (September 9, 2022); Dangerous Summer (August 1, 2025); Cocoon (September 18, 2026)
 - Deluxe and expanded editions: 2 Alivë (Geëk Pack) (April 1, 2022); 2093 (P2) (February 17, 2024)
 
-## [Young Thug](https://lada-cu-discografii.vercel.app/discography/young-thug)
+## [Young Thug](https://ladacudiscografii.com/discography/young-thug)
 
 Real name: Jeffery Lamar Williams · From: Atlanta, Georgia · 34 projects, 33 singles, 77 features
 
@@ -827,7 +827,7 @@ Young Thug is one of the most influential Atlanta rappers of the last 15 years. 
 - Compilations and soundtracks: Slime Language (2018); Slime Language 2 (2021); Slime Language 2 (Deluxe) (2021); Slime Language 3 (August 28, 2026)
 - Deluxe and expanded editions: So Much Fun (Deluxe) (2019); BUSINESS IS BUSINESS (Metro's Version) (2023); UY SCUTI (Supernova Edition) (October 3, 2025); Slime Language 3: Side A (August 27, 2026); Slime Language 3: Side B (August 27, 2026)
 
-## [YoungBoy Never Broke Again](https://lada-cu-discografii.vercel.app/discography/youngboy)
+## [YoungBoy Never Broke Again](https://ladacudiscografii.com/discography/youngboy)
 
 Real name: Kentrell DeSean Gaulden · From: Baton Rouge, Louisiana · 39 projects, 88 singles, 31 features
 
@@ -839,7 +839,7 @@ YoungBoy Never Broke Again (NBA YoungBoy) started recording as a teenager in Bat
 - Compilations and soundtracks: 4Respect 4Freedom 4Loyalty 4WhatImportant (2018); Lost Files (2022); Compliments of Grave Digger Mountain (March 8, 2024)
 - Deluxe and expanded editions: Until Death Call My Name (Reloaded) (2018)
 
-## [Zukenee](https://lada-cu-discografii.vercel.app/discography/zukenee)
+## [Zukenee](https://ladacudiscografii.com/discography/zukenee)
 
 From: Atlanta, Georgia · 13 projects, 24 singles, 35 features
 

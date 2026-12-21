@@ -7,7 +7,7 @@ Cheia e publică prin design: fișierul /f41d7ac9331d758c7aec65dae3a682eb.txt de
 import json, os, re, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SITE = 'https://lada-cu-discografii.vercel.app'
+SITE = 'https://ladacudiscografii.com'
 KEY = 'f41d7ac9331d758c7aec65dae3a682eb'
 
 urls = re.findall(r'<loc>([^<]+)</loc>', open(os.path.join(ROOT, 'public', 'sitemap.xml'), encoding='utf-8').read())

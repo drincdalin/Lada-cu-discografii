@@ -120,6 +120,6 @@ export async function shareTree(p, fmt, inc, lang) {
         (p.tags || []).length ? h('div', { display: 'flex', gap: 10, marginTop: 14 }, p.tags.map(t => { const [l, i, bg, fg] = TAG[t] || [String(t).toUpperCase(), '•', '#2a2a33', '#f1efe9']; return h('div', { display: 'flex', alignItems: 'center', gap: 8, padding: '6px 16px', borderRadius: 99, background: bg, color: fg, fontSize: 20, fontWeight: 800, letterSpacing: 2 }, i + ' ' + l); })) : null)),
     h('div', { display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: GAP * k, marginTop: story ? 70 : 42, flex: 1 }, S.map(sec)),
     h('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 24 },
-      h('div', { fontSize: 26, fontWeight: 800, color: ac, display: 'flex' }, `lada-cu-discografii.vercel.app/u/${p.username}`),
+      h('div', { fontSize: 26, fontWeight: 800, color: ac, display: 'flex' }, `ladacudiscografii.com/u/${p.username}`),
       h('div', { display: 'flex', alignItems: 'center', gap: 10, color: '#9a98a3', fontSize: 20, fontWeight: 800, letterSpacing: 2 }, 'LADA', img(LOGO, { width: 34, height: 34 }))));
 }

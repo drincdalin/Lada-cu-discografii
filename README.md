@@ -7,7 +7,7 @@
 **Your personal tracker for hip-hop, rap and trap discographies.**<br>
 Think Letterboxd for music, but without public ratings or reviews: what you listen to and how you rate it stays yours.
 
-[**🎧 Open the site →**](https://lada-cu-discografii.vercel.app) · [Privacy](https://lada-cu-discografii.vercel.app/confidentialitate) · [All discographies](https://lada-cu-discografii.vercel.app/discography) · [În română](https://lada-cu-discografii.vercel.app/discografie)
+[**🎧 Open the site →**](https://ladacudiscografii.com) · [Privacy](https://ladacudiscografii.com/confidentialitate) · [All discographies](https://ladacudiscografii.com/discography) · [În română](https://ladacudiscografii.com/discografie)
 
 ![Artists](https://img.shields.io/badge/artists-76-5fd4ff?style=flat-square)
 ![Entries](https://img.shields.io/badge/entries-5425-a47bff?style=flat-square)
