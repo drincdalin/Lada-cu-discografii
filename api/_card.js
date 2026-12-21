@@ -43,10 +43,11 @@ export function fonts() {
   return FONTS;
 }
 
+const AV_BASE = SB_URL + '/storage/v1/object/public/avatars/';
 export async function avatarData(url) { // satori nu citește webp, deci îl trimitem doar dacă e jpg/png
-  if (!url) return null;
+  if (!url || !String(url).startsWith(AV_BASE)) return null; // doar poze din bucket-ul nostru
   try {
-    const r = await fetch(url); if (!r.ok) return null;
+    const r = await fetch(url, { signal: AbortSignal.timeout(3000), redirect: 'error' }); if (!r.ok) return null;
     const t = (r.headers.get('content-type') || '').split(';')[0];
     if (!/image\/(png|jpe?g)/.test(t)) return null;
     return `data:${t};base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`;

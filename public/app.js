@@ -1996,10 +1996,20 @@ function feedHtml() {
 
 /* ---------- feed și clasament (faza 3–4) ---------- */
 let FEED = null, feedT = 0, lbPer = 'month', lbMet = 'p';
+// datele vin din conturile altora: numerele rămân numere, orice altceva (text, HTML) se aruncă
+function cleanFeed(p) {
+  const nr = x => typeof x === 'number' && isFinite(x) ? x : null, max = Date.now() + 864e5, checks = {};
+  for (const id in p.checks || {}) {
+    const x = p.checks[id]; if (!x || typeof x !== 'object') continue;
+    const ts = nr(x.ts);
+    checks[id] = { ts: ts > 0 && ts < max ? ts : 0, d: /^\d{4}-\d\d-\d\d$/.test(x.d) ? x.d : null, k: nr(x.k), t: nr(x.t) };
+  }
+  return { ...p, checks };
+}
 async function loadFeed(force) {
   if (!SB || !USER || !PROF) { FEED = null; return null; }
   if (!force && FEED && Date.now() - feedT < 120000) return FEED;
-  try { const { data, error } = await SB.rpc('friends_feed'); if (error) throw error; FEED = data || []; feedT = Date.now(); } catch (e) { console.warn('feed', e); FEED = FEED || []; }
+  try { const { data, error } = await SB.rpc('friends_feed'); if (error) throw error; FEED = (data || []).map(cleanFeed); feedT = Date.now(); } catch (e) { console.warn('feed', e); FEED = FEED || []; }
   return FEED;
 }
 function myFeedRow() { // eu, din datele locale (mereu la zi)
@@ -2022,7 +2032,7 @@ function feedEvents(limit = 40, withMe = false) {
   return ev.sort((x, y) => y.ts - x.ts).slice(0, limit);
 }
 function evHtml(e) {
-  const sc = e.c.k != null && (e.c.t || e.it.n) ? `${_t('{a}/{b} piese', { a: e.c.k, b: e.c.t || e.it.n })} · ${Math.round(e.c.k / (e.c.t || e.it.n) * 100)}%` : '';
+  const sc = e.c.k != null && (e.c.t || e.it.n) ? `${_t('{a}/{b} piese', { a: esc(e.c.k), b: esc(e.c.t || e.it.n) })} · ${Math.round(e.c.k / (e.c.t || e.it.n) * 100)}%` : '';
   const tc = e.tier ? (TIERS.find(t => t[0] === e.tier) || [])[1] : null;
   return `<div class="fev" style="--c:${A[e.it.a].color}">
     <a class="fev-av" href="#/u/${esc(e.p.username)}">${avHtml(e.p.name, e.p.avatar)}</a>

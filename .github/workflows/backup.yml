@@ -55,6 +55,9 @@ jobs:
           ls -1 lada-*.sql.gz | sort -r | tail -n +13 | xargs -r git rm -q   # păstrează ultimele 12 săptămâni
           git config user.name "lada-backup-bot"
           git config user.email "lada-backup-bot@users.noreply.github.com"
+          # un singur commit, fără istoric: altfel backup-urile „șterse” (și conturile șterse) ar rămâne pentru totdeauna în Git
+          B=$(git rev-parse --abbrev-ref HEAD)
+          git checkout -q --orphan curat
           git add -A
-          git commit -q -m "Backup $(date -u +%Y-%m-%d)" || echo "Nimic nou"
-          git push -q
+          git commit -q -m "Backup $(date -u +%Y-%m-%d)"
+          git push -q --force origin "curat:$B"
