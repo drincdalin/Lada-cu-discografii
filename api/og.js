@@ -16,7 +16,7 @@ export async function GET(request) {
   const token = /^[\w-]+\.[\w-]+\.[\w-]+$/.test(tk) ? tk : null;
   let p = null;
   try { p = await getProfile(u, token); } catch (e) { p = null; }
-  const cache = token ? 'private, no-store' : 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400';
+  const cache = token ? 'private, no-store' : 'public, max-age=60, s-maxage=300';
   let res;
   if (f === 'link' || !p) res = new ImageResponse(await cardTree(p, lang), { width: 1200, height: 630, fonts: fonts(), emoji: 'twemoji' });
   else {

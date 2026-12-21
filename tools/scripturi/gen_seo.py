@@ -3,6 +3,7 @@ import json, os, html, datetime, re
 
 SITE = 'https://ladacudiscografii.com'
 CONTACT = 'contact@ladacudiscografii.com'
+def jld(x): return json.dumps(x, ensure_ascii=False).replace('<', '\\u003c')   # un titlu cu </script> nu poate ieși din blocul JSON-LD
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))  # folderul proiectului
 WEB = os.path.join(ROOT, 'public')  # ce se publică pe site
 D = json.load(open(os.path.join(ROOT, 'tools', 'date', 'lada.json'), encoding='utf-8'))  # master-ul complet
@@ -111,7 +112,7 @@ def head(title, desc, path, ld, color='#5fd4ff', img='/og.png', L='ro', alt=None
 {FONTS}
 <link rel="stylesheet" href="/seo.css">
 <style>:root{{--c:{color}}}</style>
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{jld(ld)}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="{APP[L]}"><span class="logo"><i></i></span><span class="bt">Lada<b> cu discografii</b></span></a>
@@ -534,7 +535,7 @@ hld = {'@context': 'https://schema.org', '@graph': [
 _ht = re.search(r'<title>(.*?)</title>', idx).group(1)
 for pat in (r'(<meta property="og:title" content=")[^"]*(")', r'(<meta name="twitter:title" content=")[^"]*(")'):
     idx = re.sub(pat, lambda m: m.group(1) + _ht + m.group(2), idx)
-idx = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(hld, ensure_ascii=False) + '</script>', idx, count=1, flags=re.S)
+idx = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + jld(hld) + '</script>', idx, count=1, flags=re.S)
 # legăturile dintre versiunea română (/) și cea engleză (/en), ca Google să le arate pe fiecare cui trebuie
 HREF = f'<link rel="alternate" hreflang="ro" href="{SITE}/"><link rel="alternate" hreflang="en" href="{SITE}/en"><link rel="alternate" hreflang="x-default" href="{SITE}/en">'
 idx = re.sub(r'<link rel="alternate" hreflang[^\n]*\n', '', idx)
@@ -563,7 +564,7 @@ for n in hld_en['@graph']:
         n['isPartOf'] = {'@id': SITE + '/en#site'}
         n['featureList'] = ['Complete hip-hop, rap and trap discographies', 'Check off albums, singles and features', 'Your own ratings and tier list, with no public ratings or reviews', 'Stats and badges', 'Blind test', 'You pick who sees what: Public, Friends or Only me', 'Friends, a feed and a friends leaderboard']
     if n.get('@type') == 'Person': n['description'] = 'Romanian developer, creator of Lada cu discografii. Builds websites and web projects for fun.'
-en = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(hld_en, ensure_ascii=False) + '</script>', en, count=1, flags=re.S)
+en = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + jld(hld_en) + '</script>', en, count=1, flags=re.S)
 en_static = ('<main id="app"><div class="seo-home"><h1>Lada cu discografii</h1>'
              f'<p>Complete discographies for {len(ARTS)} hip-hop and rap artists, with {tot("projects")} projects, {tot("singles")} singles and {tot("features")} features. '
              "Lada is your tracker for hip-hop, rap and trap: check off the albums and songs you've heard, give your own scores, see your stats, play a blind test and unlock badges. No public ratings and no reviews, so nobody judges you for what you play. If you want, add friends and show them what you're listening to. Your progress is saved to your account, on any device. A Romanian project made by Luca Zima.</p>"

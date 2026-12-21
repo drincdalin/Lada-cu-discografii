@@ -63,7 +63,7 @@ export async function shareTree(p, fmt, inc, lang) {
     if (list.length) S.push(['b', list]);
   }
   if (inc.has('t') && p.tiers) { const L = Object.keys(p.tiers).filter(k => p.tiers[k] === 'S' && ITEM[k]).slice(0, 5); if (L.length) S.push(['t', L]); }
-  if (inc.has('r') && p.checks) { const L = proj.sort((x, y) => (y[1].ts || 0) - (x[1].ts || 0)).slice(0, 5).map(x => x[0]); if (L.length) S.push(['r', L]); }
+  if (inc.has('r') && p.checks && (p.can || {}).activity) { const L = proj.sort((x, y) => (y[1].ts || 0) - (x[1].ts || 0)).slice(0, 5).map(x => x[0]); if (L.length) S.push(['r', L]); }
   // cât loc ocupă fiecare secțiune la mărime normală; dacă nu încap, micșorez totul cu același factor
   const covW = n => Math.floor((W - 120 - 18 * (n - 1)) / Math.max(n, 4));
   const est = ([t, v]) => t === 's' ? 165 : t === 'f' ? (story ? 2 * 178 + 20 : 178) : t === 'b' ? 350 : 46 + covW(v.length);

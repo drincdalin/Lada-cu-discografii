@@ -27,7 +27,7 @@ const HOMEC = '#5fd4ff';
 const tx = (o, k) => (o && LANG === 'en' && o[k + '_en'] != null && o[k + '_en'] !== '' ? o[k + '_en'] : o ? o[k] : undefined);
 
 /* ---------- index ---------- */
-const A = {}, ITEM = {};
+const A = Object.create(null), ITEM = Object.create(null);
 L.artists.forEach(a => {
   A[a.key] = a;
   [['projects','p'],['singles','s'],['features','f']].forEach(([k, kind]) =>
@@ -35,7 +35,7 @@ L.artists.forEach(a => {
 });
 let ALL = Object.values(ITEM);
 // colaborări: același album/piesă la mai mulți artiști are un singur progres (id-ul canonic)
-const ALIAS = {};
+const ALIAS = Object.create(null);
 ALL.forEach(it => { if (it.g && ITEM[it.g]) ALIAS[it.id] = it.g; });
 const CK = id => ALIAS[id] || id;
 /* piesele și preview-urile stau în date/<artist>.<hash>.json și se încarcă doar când e nevoie */
@@ -80,8 +80,26 @@ const ckey = () => 'lada-acc:' + (USER ? USER.id : 'x');
 const fresh = () => ({ v: 3, checks: {}, tiers: {}, tt: {}, del: {}, blind: {}, meta: {}, unl: {}, resetAt: 0 });
 let S = fresh();
 let SNAP = { c: {}, t: {} };
+// Progresul poate veni dintr-un fișier importat sau din contul altcuiva: păstrez doar tipurile corecte (fără text sau HTML în loc de numere)
+function curata(o) {
+  const zi = d => typeof d === 'string' && /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d), nr = (x, max) => typeof x === 'number' && x >= 0 && x <= max;
+  for (const id in o.checks) {
+    const c = o.checks[id]; if (!c || typeof c !== 'object' || Array.isArray(c)) { delete o.checks[id]; continue; }
+    if (c.ts != null && !nr(c.ts, 4e12)) delete c.ts;
+    for (const k of ['kept', 'total']) if (c[k] != null && !nr(c[k], 9999)) delete c[k];
+    if (c.date != null && !zi(c.date)) c.date = null;
+    if (c.note != null && typeof c.note !== 'string') delete c.note;
+    if (c.hearts != null && !(Array.isArray(c.hearts) && c.hearts.every(h => ['string', 'number'].includes(typeof h)))) delete c.hearts;
+  }
+  for (const id in o.tiers) if (!['S', 'A', 'B', 'C', 'D'].includes(o.tiers[id])) delete o.tiers[id];
+  for (const k of ['tt', 'del']) for (const id in o[k]) if (!nr(o[k][id], 4e12)) delete o[k][id];
+  for (const id in o.unl) if (!zi(o.unl[id])) delete o.unl[id];
+  for (const k in o.blind) if (typeof o.blind[k] !== 'number' || !isFinite(o.blind[k])) delete o.blind[k];
+  if (!nr(o.resetAt, 4e12)) o.resetAt = 0;
+}
 function norm(x) {
   const o = Object.assign(fresh(), x || {}); ['checks', 'tiers', 'tt', 'del', 'blind', 'meta', 'unl'].forEach(k => { if (!o[k] || typeof o[k] !== 'object') o[k] = {}; });
+  curata(o);
   // mută progresul salvat pe id-ul vechi al unei colaborări pe id-ul comun (păstrează varianta mai nouă)
   for (const id in o.checks) { const k = CK(id); if (k === id) continue; const a = o.checks[id], b = o.checks[k]; if (!b || (a.ts || 0) > (b.ts || 0)) o.checks[k] = a; delete o.checks[id]; }
   for (const id in o.tiers) { const k = CK(id); if (k === id) continue; if (!o.tiers[k] || (o.tt[id] || 0) > (o.tt[k] || 0)) { o.tiers[k] = o.tiers[id]; if (o.tt[id]) o.tt[k] = o.tt[id]; } delete o.tiers[id]; }
@@ -490,7 +508,7 @@ function renderGen(y) {
 }
 /* „Preferatul lui …”: prietenii care au artistul ca preferat */
 function favMap() {
-  const m = {};
+  const m = Object.create(null);
   (FR || []).filter(f => f.rel === 'friends' && f.fav_artist && A[f.fav_artist]).forEach(f => (m[f.fav_artist] = m[f.fav_artist] || []).push(f));
   return m;
 }
@@ -1824,7 +1842,7 @@ async function renderProfile(uname) {
       <div class="kpi"><b>${R.got.length}<small>/${R.bl.length}</small></b><span>${_t('insigne')}</span></div></div>`;
     if (R.vit.list.length) body += `<div class="pvit"><div class="pvh"><h2 class="sec">${_t('Vitrina')}</h2>${mine ? `<button class="btn sm ghost" data-pa="pins">${R.vit.auto ? _t('📌 Alege ce arăți') : _t('📌 Schimbă')}</button>` : ''}</div>
       <div class="pvg">${R.vit.list.map(b => `<div class="pvb t${b.tier || 1}" style="--c:${b.c || pc}">${medal(b, true, 'xl')}<b>${esc(b.t)}</b><span>${esc(b.d)}</span><em>${BTIER[b.tier || 1]}</em></div>`).join('')}</div></div>`;
-    if (R.recent.length) body += `<h2 class="sec">${_t('Ascultate recent')}</h2><div class="prec">${R.recent.map(it => `<a class="prc" href="#/al/${esc(it.id)}" style="--c:${A[it.a].color}"><span class="cv">${cover(it, 200)}</span><b>${esc(it.t)}</b><span>${esc(A[it.a].name)}</span></a>`).join('')}</div>`;
+    if (R.recent.length && (mine || can.activity)) body += `<h2 class="sec">${_t('Ascultate recent')}</h2><div class="prec">${R.recent.map(it => `<a class="prc" href="#/al/${esc(it.id)}" style="--c:${A[it.a].color}"><span class="cv">${cover(it, 200)}</span><b>${esc(it.t)}</b><span>${esc(A[it.a].name)}</span></a>`).join('')}</div>`;
     if (R.tiers) body += `<h2 class="sec">Tier list</h2>${R.tiers.some(x => x[2].length) ? `<div class="ptiers">${R.tiers.map(([t, c, L2]) => `<div class="ptr" style="--tc:${c}"><b>${t}</b><div>${L2.map(it => `<a href="#/al/${esc(it.id)}" title="${esc(it.t)} · ${esc(A[it.a].name)}">${cover(it, 120)}</a>`).join('') || '<em>—</em>'}</div></div>`).join('')}</div>` : `<p class="d">${_t('Încă nimic în tier list.')}</p>`}`;
     else body += lockCard(_t('Tier list-ul și scorurile'), P, can.tiers, true);
     if (R.notes.length) body += `<h2 class="sec">${_t('Note')}</h2><div class="pnotes">${R.notes.map(([it, c]) => `<a class="pnote" href="#/al/${esc(it.id)}" style="--c:${A[it.a].color}"><span class="cv">${cover(it, 120)}</span><span><b>${esc(it.t)}</b><small>${esc(A[it.a].name)}</small><q>${esc(c.note)}</q></span></a>`).join('')}</div>`;
@@ -1871,8 +1889,9 @@ async function renderProfile(uname) {
     if (k === 'ban' || k === 'unban') {
       if (!confirm(k === 'ban' ? _t('Dai ban lui @{u}? Profilul dispare pentru ceilalți și poza se șterge.', { u: P.username }) : _t('Ridici ban-ul lui @{u}?', { u: P.username }))) return;
       const { error } = await SB.rpc('admin_ban', { uname: P.username, ban: k === 'ban' });
-      if (!error && k === 'ban') await SB.storage.from('avatars').remove([`${P.id}/avatar`]);
-      toast(error ? _t('Eroare: {e}', { e: error.message }) : k === 'ban' ? _t('Ban dat') : _t('Ban ridicat')); renderProfile(P.username);
+      let ramas = false;
+      if (!error && k === 'ban' && P.avatar) { const r = await SB.storage.from('avatars').remove([`${P.id}/avatar`]); ramas = !!r.error || !(r.data || []).length; }
+      toast(error ? _t('Eroare: {e}', { e: error.message }) : k === 'ban' ? ramas ? 'Ban dat, dar poza n-a putut fi ștearsă. Șterge-o din Supabase, Storage, avatars.' : _t('Ban dat') : _t('Ban ridicat')); renderProfile(P.username);
     }
   };
 }
