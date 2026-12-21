@@ -2,8 +2,9 @@
 import json, os, html, datetime, re
 
 SITE = 'https://lada-cu-discografii.vercel.app'
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))  # folderul site-ului
-D = json.load(open(os.path.join(ROOT, 'unelte', 'date', 'lada.json'), encoding='utf-8'))  # master-ul complet
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))  # folderul proiectului
+WEB = os.path.join(ROOT, 'public')  # ce se publică pe site
+D = json.load(open(os.path.join(ROOT, 'tools', 'date', 'lada.json'), encoding='utf-8'))  # master-ul complet
 ARTS = D['artists']
 # ce nu e pe Spotify RO e ascuns și în aplicație
 for _a in ARTS:
@@ -139,7 +140,7 @@ FOOT = foot('ro')
 
 # lastmod per artist: data se schimbă doar când se schimbă datele artistului (amprenta lor), ca Google să știe ce pagini să recitească
 import hashlib
-_LMF = os.path.join(ROOT, 'unelte', 'date', 'lastmod.json')
+_LMF = os.path.join(ROOT, 'tools', 'date', 'lastmod.json')
 _lm = json.load(open(_LMF, encoding='utf-8')) if os.path.exists(_LMF) else {}
 LASTMOD = {}
 _first = not _lm   # prima rulare: toți pornesc de la data datelor, nu de la azi
@@ -386,8 +387,8 @@ def artist_page(a, L):
            if en else f'Vrei să ții evidența a ce ai ascultat din discografia lui {e(name)}? Fă-ți cont gratuit, bifează albume și piese, dă note, deblochează insigne și compară-te cu prietenii.')
     h.append(f'<section class="end"><p>{end}</p><a class="cta" href="{app}/a/{k}">{"Open in Lada cu discografii →" if en else "Deschide în Lada cu discografii →"}</a></section></main>')
     h.append(foot(L))
-    os.makedirs(os.path.join(ROOT, base.strip('/')), exist_ok=True)
-    open(os.path.join(ROOT, base.strip('/'), f'{k}.html'), 'w', encoding='utf-8').write('\n'.join(h))
+    os.makedirs(os.path.join(WEB, base.strip('/')), exist_ok=True)
+    open(os.path.join(WEB, base.strip('/'), f'{k}.html'), 'w', encoding='utf-8').write('\n'.join(h))
     pages.append((f'{base}/{k}', '0.8', f'{other}/{k}'))
 
 
@@ -475,7 +476,7 @@ def hub_page(L):
     h.append(about)
     h.append('</main>')
     h.append(foot(L))
-    open(os.path.join(ROOT, base.strip('/'), 'index.html'), 'w', encoding='utf-8').write('\n'.join(h))
+    open(os.path.join(WEB, base.strip('/'), 'index.html'), 'w', encoding='utf-8').write('\n'.join(h))
     pages.insert(0, (base, '0.9', other))
 
 
@@ -489,11 +490,11 @@ def _alts(u, alt):
     if not alt: return ''
     ro_u, en_u = (alt, u) if u.startswith(('/en', '/discography')) else (u, alt)
     return f'<xhtml:link rel="alternate" hreflang="ro" href="{SITE}{ro_u}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en_u}"/>'
-open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
+open(os.path.join(WEB, 'sitemap.xml'), 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
     ''.join(f'  <url><loc>{SITE}{u}</loc>{_alts(u, alt)}<lastmod>{LASTMOD.get(u.rsplit("/", 1)[-1], LASTMOD_MAX) if u.startswith(("/discografie/", "/discography/")) else LASTMOD_MAX}</lastmod><priority>{p}</priority></url>\n' for u, p, alt in urls) +
     '</urlset>\n')
-open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(
+open(os.path.join(WEB, 'robots.txt'), 'w', encoding='utf-8').write(
     '# Toată lumea e binevenită, inclusiv motoarele de căutare cu AI (ChatGPT, Claude, Perplexity, Gemini, Copilot).\n'
     'User-agent: *\nAllow: /\nDisallow: /animate/\n\n' +
     ''.join(f'User-agent: {b}\n' for b in ('Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
@@ -502,7 +503,7 @@ open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(
     f'Sitemap: {SITE}/sitemap.xml\n')
 
 # ---------- bloc static in index.html (pentru Google si fara JS) ----------
-idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+idx = open(os.path.join(WEB, 'index.html'), encoding='utf-8').read()
 static = ('<main id="app"><div class="seo-home"><h1>Lada cu discografii</h1>'
           f'<p>Discografiile complete pentru {len(ARTS)} artiști de hip-hop și rap, cu {tot("projects")} de proiecte, {tot("singles")} de single-uri și {tot("features")} de featuring-uri. '
           'Lada e trackerul tău pentru hip-hop, rap și trap: bifezi albumele și piesele pe care le-ai ascultat, îți dai propriile note, vezi statistici, joci blind test și deblochezi insigne. Fără note publice și fără review-uri, deci nimeni nu te judecă pentru ce asculți. Dacă vrei, adaugi prieteni și le arăți ce asculți. Progresul se salvează în cont, pe orice dispozitiv. Un proiect românesc făcut de Luca Zima.</p>'
@@ -536,7 +537,7 @@ idx = re.sub(r'<link rel="alternate" hreflang[^\n]*\n', '', idx)
 idx = idx.replace(f'<link rel="canonical" href="{SITE}/">\n', f'<link rel="canonical" href="{SITE}/">\n{HREF}\n', 1)
 
 # ---------- /en: aceeași aplicație, cu textele fixe și meta-urile în engleză ----------
-ENJS = os.path.join(ROOT, 'i18n', 'en.js')
+ENJS = os.path.join(WEB, 'i18n', 'en.js')
 EN = json.loads(open(ENJS, encoding='utf-8').read().split('window.LADA_EN=', 1)[1].rstrip().rstrip(';')) if os.path.exists(ENJS) else {}
 en = idx.replace('<html lang="ro">', '<html lang="en">', 1)
 ETITLE = 'Lada cu discografii: hip-hop and rap discography tracker'
@@ -575,7 +576,7 @@ if bm and bm.group(1).lower() in RM:
     en = re.sub(r'<span id="fdate">.*?</span>', f'<span id="fdate">Data from Spotify plus my own research, updated {EM[RM.index(bm.group(1).lower())]} {bm.group(2)}.</span>', en, count=1)
 en = en.replace('<a href="/discografie" data-t>', '<a href="/discography" data-t>')
 en = en.replace(f'{SITE}/og.png', f'{SITE}/og-en.png')
-open(os.path.join(ROOT, 'en.html'), 'w', encoding='utf-8').write(en)
+open(os.path.join(WEB, 'en.html'), 'w', encoding='utf-8').write(en)
 llms = [f'# Lada cu discografii', '', f'> {FAQ[0][1]}', '',
         f'Site: {SITE}/  ·  Creat de: Luca Zima ({AUTHOR_URL}), România  ·  Genuri: hip-hop, rap, trap  ·  Limbi: română și engleză ({SITE}/en)  ·  Gratuit', '',
         '## Despre', ''] + [f'**{q}** {a}' + '\n' for q, a in FAQ[1:]] + [
@@ -585,8 +586,8 @@ llms = [f'# Lada cu discografii', '', f'> {FAQ[0][1]}', '',
         '## Discografii', ''] + [f'- [Discografia {a["name"]}]({SITE}/discografie/{a["key"]}): {len(a["projects"])} proiecte, {len(a["singles"])} single-uri, {len(a["features"])} featuring-uri' for a in ARTS] + [
         '', '## Discographies (English)', ''] + [f'- [{a["name"]} discography]({SITE}/discography/{a["key"]}): {len(a["projects"])} projects, {len(a["singles"])} singles, {len(a["features"])} features' for a in ARTS] + [
         '', '## Pagini', '', f'- [Toate discografiile, cu albumele în ordine, într-un singur fișier (engleză)]({SITE}/llms-full.txt)', f'- [Toate discografiile]({SITE}/discografie)', f'- [All discographies (English)]({SITE}/discography)', f'- [Aplicația]({SITE}/)', f'- [The app in English]({SITE}/en)', f'- [Confidențialitate]({SITE}/confidentialitate)', '']
-open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(llms))
-open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(idx)
+open(os.path.join(WEB, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(llms))
+open(os.path.join(WEB, 'index.html'), 'w', encoding='utf-8').write(idx)
 
 
 # ---------- llms-full.txt: toate discografiile într-un singur fișier, pentru asistenții AI ----------
@@ -607,6 +608,6 @@ for a in sorted(ARTS, key=lambda a: a['name'].lower()):
         x = line(tys)
         if x: LF += [f'- {lab}: {x}']
     LF += ['']
-open(os.path.join(ROOT, 'llms-full.txt'), 'w', encoding='utf-8').write('\n'.join(LF))
+open(os.path.join(WEB, 'llms-full.txt'), 'w', encoding='utf-8').write('\n'.join(LF))
 
 print(len(pages), 'pagini;', tot('projects'), tot('singles'), tot('features'))

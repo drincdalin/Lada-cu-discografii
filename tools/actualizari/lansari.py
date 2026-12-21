@@ -1,21 +1,21 @@
 """Lansări noi pentru Lada: caută săptămânal ce au scos artiștii și le propune într-un issue pe GitHub.
 
 Rulează singur din GitHub Actions (.github/workflows/lansari.yml):
-  python unelte/actualizari/lansari.py cauta    caută lansările din ultimele ZILE zile și deschide un issue cu ele
-  python unelte/actualizari/lansari.py aplica   la închiderea issue-ului: pune pe site ce a rămas bifat
+  python tools/actualizari/lansari.py cauta    caută lansările din ultimele ZILE zile și deschide un issue cu ele
+  python tools/actualizari/lansari.py aplica   la închiderea issue-ului: pune pe site ce a rămas bifat
 
 Surse:
   Apple Music (API-ul public iTunes, fără cheie): albume, EP-uri, mixtape-uri, single-uri, cu piese și preview-uri.
   Spotify (opțional, doar dacă există secretele SPOTIFY_CLIENT_ID și SPOTIFY_CLIENT_SECRET): featuring-uri și link-uri Spotify.
 
-Starea (id-urile Apple ale artiștilor, ce ai respins, modul automat) stă în unelte/actualizari/stare.json.
+Starea (id-urile Apple ale artiștilor, ce ai respins, modul automat) stă în tools/actualizari/stare.json.
 Doar Python 3, fără pachete în plus.
 """
 import base64, datetime, json, os, re, subprocess, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path.insert(0, os.path.join(ROOT, 'unelte', 'scripturi'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'scripturi'))
 import date_lada  # noqa: E402
 
 STARE = os.path.join(HERE, 'stare.json')
@@ -386,7 +386,7 @@ def corp_issue(props, D):
 # ---------- pașii ----------
 def reface_site():
     for s in ('link_dupes.py', 'gen_seo.py'):
-        subprocess.run([sys.executable, os.path.join(ROOT, 'unelte', 'scripturi', s)], check=True, cwd=ROOT)
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'scripturi', s)], check=True, cwd=ROOT)
 
 
 def adauga(D, props, sp):

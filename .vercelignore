@@ -1,17 +1,18 @@
+# Ce nu urcă pe Vercel. Site-ul e doar public/ (plus api/ pentru cardurile de profil).
 *.bat
 *.sql
 lada-*.json
 _raw
 _de_sters
-animate/CITESTE.txt
 CITESTE.txt
 docs
+sql
+tools
 README.md
 LICENSE
 .gitignore
-animate/*_artwork_square*.mp4
-animate/*_animated_square*.mp4
 .github
 package-lock.json
 backup-pentru-github.yml
-unelte
+public/animate/*_artwork_square*.mp4
+public/animate/*_animated_square*.mp4

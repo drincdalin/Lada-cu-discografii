@@ -1,4 +1,5 @@
 {
+  "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
@@ -73,7 +74,7 @@
   ],
   "functions": {
     "api/og.js": {
-      "includeFiles": "{fonts/**,data.js}"
+      "includeFiles": "{public/fonts/**,public/data.js}"
     }
   }
 }

@@ -1,15 +1,15 @@
 """Textele în engleză pentru Lada (bio, momente, note la proiecte).
 
   python bilingv.py export        -> scrie de-tradus.json (tot ce e în română și încă n-are engleză)
-  python bilingv.py merge en.json -> pune traducerile în date (unelte/date/lada.json + data.js) (bio_en, moments_en, note_en)
+  python bilingv.py merge en.json -> pune traducerile în date (tools/date/lada.json + public/data.js) (bio_en, moments_en, note_en)
   python bilingv.py check         -> spune ce mai lipsește în engleză
 
-Rulează din orice folder; găsește singur datele (unelte/date/lada.json).
+Rulează din orice folder; găsește singur datele (tools/date/lada.json).
 """
 import json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-sys.path.insert(0, os.path.join(ROOT, 'unelte', 'scripturi'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'scripturi'))
 import date_lada
 HERE = os.path.dirname(os.path.abspath(__file__))
 KINDS = ('projects', 'singles', 'features')

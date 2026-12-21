@@ -13,9 +13,9 @@ const TIERC = ['', ['#8a5a35', '#f3c49a'], ['#80868f', '#f4f7fa'], ['#a87b16', '
 const TIERN = ['', 'BRONZ', 'ARGINT', 'AUR', 'DIAMANT'];
 
 let DATA = null;
-function data() { // data.js (indexul site-ului): titluri, coperți, minute
+function data() { // public/data.js (indexul site-ului): titluri, coperți, minute
   if (DATA) return DATA;
-  const t = readFileSync(join(process.cwd(), 'data.js'), 'utf8');
+  const t = readFileSync(join(process.cwd(), 'public', 'data.js'), 'utf8');
   const L = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
   const A = {}, ITEM = {};
   for (const a of L.artists) {

@@ -8,8 +8,8 @@ Thumbs.db
 desktop.ini
 
 # originalele mari pentru coperte animate (se pastreaza doar <id>.mp4)
-animate/*_artwork_square*.mp4
-animate/*_animated_square*.mp4
+public/animate/*_artwork_square*.mp4
+public/animate/*_animated_square*.mp4
 
 # reparații SQL de unică folosință (rulate deja în Supabase)
 sql/supabase-fix-*.sql
@@ -19,5 +19,5 @@ supabase-fix-*.sql
 backup-pentru-github.yml
 
 # lista generata de Curatenie.bat
-unelte/de-sters.txt
+tools/de-sters.txt
 __pycache__/

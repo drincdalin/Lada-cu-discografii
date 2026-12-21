@@ -34,7 +34,7 @@ export function summary(p, lang) {
 let FONTS = null;
 export function fonts() {
   if (FONTS) return FONTS;
-  const f = n => readFileSync(join(process.cwd(), 'fonts', n));
+  const f = n => readFileSync(join(process.cwd(), 'public', 'fonts', n));
   FONTS = [
     { name: 'Anton', data: f('Anton-Regular.ttf'), weight: 400, style: 'normal' },
     { name: 'Manrope', data: f('manrope-500.ttf'), weight: 500, style: 'normal' }, // latin + latin-ext într-un singur fișier (ă, ș, ț)

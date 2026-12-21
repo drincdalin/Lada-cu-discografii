@@ -1,0 +1,28 @@
+Scripturile cu care se construiesc datele și paginile pentru Google.
+Le rulează Claude; tu nu trebuie să faci nimic cu ele.
+
+Cum e organizat proiectul:
+  public/                 tot ce se publică pe site (Vercel servește doar folderul ăsta, plus api/)
+  tools/                  scripturile, datele master și actualizările săptămânale (nu ajung pe site)
+
+Unde stau datele:
+  tools/date/lada.json    master-ul complet (aici se fac toate modificările)
+  public/data.js          index mic, se încarcă la fiecare vizită (generat, nu-l edita de mână)
+  public/date/            piesele și preview-urile fiecărui artist + titlurile pentru căutare (generate)
+
+date_lada.py    refă public/data.js și folderul public/date/ din master
+link_dupes.py   leagă colaborările (același album la doi artiști are un singur progres), apoi refă public/data.js și public/date/
+gen_seo.py      refă paginile din public/discografie/ și public/discography/, sitemap.xml, robots.txt, llms.txt și textul static din index.html și en.html (aplicația în engleză, la /en)
+
+Engleza:
+  tools/traduceri/interfata-en.json    textele interfeței în engleză (cheia = textul românesc din app.js)
+  python tools/traduceri/interfata.py check    ce texte n-au încă engleză
+  python tools/traduceri/interfata.py build    refă public/i18n/en.js (apoi gen_seo.py, pentru en.html)
+  tools/traduceri/bilingv.py                   biografiile, momentele și notele în engleză
+
+Rulare (din folderul proiectului):
+  python tools/scripturi/link_dupes.py
+  python tools/scripturi/gen_seo.py
+
+Lansări noi: tools/actualizari/lansari.py (rulează singur pe GitHub în fiecare luni, vezi tools/actualizari/CITESTE.txt)
+Curățenie: tools/Curatenie.bat (arată ce nu mai folosește site-ul și șterge doar dacă confirmi)

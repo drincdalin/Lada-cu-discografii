@@ -1,7 +1,7 @@
 """Textele interfeței în engleză (meniuri, butoane, mesaje).
 
   python interfata.py check  -> spune ce texte din app.js / index.html n-au încă engleză (și ce traduceri nu mai sunt folosite)
-  python interfata.py build  -> scrie i18n/en.js din interfata-en.json (apoi rulează gen_seo.py, ca să se refacă și en.html)
+  python interfata.py build  -> scrie public/i18n/en.js din interfata-en.json (apoi rulează gen_seo.py, ca să se refacă și en.html)
 
 Cum funcționează: în app.js fiecare text e scris în română într-un _t('...') sau _n(n, '...', '...', '...').
 Textul românesc e cheia; în interfata-en.json pui traducerea lui. Ce nu e tradus apare în română, nu se strică nimic.
@@ -9,13 +9,14 @@ Textul românesc e cheia; în interfata-en.json pui traducerea lui. Ce nu e trad
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+WEB = os.path.join(ROOT, 'public')  # ce se publică pe site
 SRC = os.path.join(HERE, 'interfata-en.json')
 LIT = r"'((?:\\.|[^'\\])*)'"
 
 
 def keys():
-    src = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
-    idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    src = open(os.path.join(WEB, 'app.js'), encoding='utf-8').read()
+    idx = open(os.path.join(WEB, 'index.html'), encoding='utf-8').read()
     out = []
     def add(k):
         k = k.replace("\\'", "'").replace('\\n', '\n').replace('\\\\', '\\')
@@ -56,12 +57,12 @@ def check():
 
 def build():
     D = json.load(open(SRC, encoding='utf-8'))
-    os.makedirs(os.path.join(ROOT, 'i18n'), exist_ok=True)
+    os.makedirs(os.path.join(WEB, 'i18n'), exist_ok=True)
     js = ('/* Lada cu discografii: textele interfeței în engleză. Cheia e textul românesc din app.js / index.html.\n'
-          '   Nu edita aici: se generează din unelte/traduceri/interfata-en.json cu interfata.py build. */\n'
+          '   Nu edita aici: se generează din tools/traduceri/interfata-en.json cu interfata.py build. */\n'
           'window.LADA_EN=' + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + ';\n')
-    open(os.path.join(ROOT, 'i18n', 'en.js'), 'w', encoding='utf-8').write(js)
-    print('i18n/en.js scris:', len(D), 'texte. Rulează și gen_seo.py ca să se refacă en.html.')
+    open(os.path.join(WEB, 'i18n', 'en.js'), 'w', encoding='utf-8').write(js)
+    print('public/i18n/en.js scris:', len(D), 'texte. Rulează și gen_seo.py ca să se refacă en.html.')
 
 
 if __name__ == '__main__':
