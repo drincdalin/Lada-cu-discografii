@@ -57,7 +57,8 @@ export async function avatarData(url) { // satori nu citește webp, deci îl tri
 export const h = (type, style, ...children) => ({ type, props: { style, children: children.flat().filter(c => c !== null && c !== undefined && c !== false) } });
 export const img = (src, style) => ({ type: 'img', props: { src, style } });
 const AC = '#5fd4ff';
-export const TAG = { founder: ['FOUNDER', '✦', 'linear-gradient(135deg,#ffe58a,#f5b83d)', '#1a1200'], og: ['OG', '★', '#2a2a33', '#f1efe9'], mod: ['MODERATOR', '⚑', '#2a2a33', '#f1efe9'] };
+// Iconițele tag-urilor sunt desenate (SVG 24×24), nu caractere: fontul de pe carduri nu are ✦ ★ ⚑ și ieșeau pătrățele
+export const TAG = { founder: ['FOUNDER', 'M12 1.500c1 6.300 4.200 9.500 10.500 10.500-6.300 1-9.500 4.200-10.500 10.500-1-6.300-4.200-9.500-10.500-10.500 6.300-1 9.500-4.200 10.500-10.500z', 'linear-gradient(135deg,#ffe58a,#f5b83d)', '#1a1200'], og: ['OG', 'M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z', '#2a2a33', '#f1efe9'], mod: ['MODERATOR', 'M5 2h2v1.500h12l-3 4.500 3 4.500H7V22H5z', '#2a2a33', '#f1efe9'] };
 export const CHECK = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#3ea6ff" d="M12 2l2.4 1.8 3-.2 1 2.8 2.6 1.6-.7 2.9L21.5 12l-1.2 2.7.7 2.9-2.6 1.6-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8L3 16l.7-2.9L2.5 12l1.2-2.7L3 6.4l2.6-1.6 1-2.8 3 .2z"/><path d="m8 12.2 2.7 2.7L16.2 9.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>').toString('base64');
 export const LOGO = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#111"/><circle cx="32" cy="32" r="25" fill="none" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="32" cy="32" r="20" fill="none" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="32" cy="32" r="10" fill="#5fd4ff"/><circle cx="32" cy="32" r="2.5" fill="#111"/></svg>').toString('base64');
 
@@ -72,8 +73,8 @@ export function tagPill(t, lang, icon, pad) {
   const a = String(t).startsWith('cur-') ? artist(String(t).slice(4)) : null;
   const st = { display: 'flex', alignItems: 'center', gap: 10, padding: pad, borderRadius: 99, fontSize: 20, fontWeight: 800, letterSpacing: 2 };
   if (a) return h('div', { ...st, background: '#0b0b0d', color: a.color, border: `2px solid ${a.color}` }, img(DISC(a.color), { width: 26, height: 26 }), (lang === 'en' ? `${a.name} curator` : `Curator ${a.name}`).toUpperCase());
-  const [l, i, bg, fg] = (Object.hasOwn(TAG, t) && TAG[t]) || [String(t).toUpperCase(), '•', '#2a2a33', '#f1efe9'];
-  return h('div', { ...st, gap: 8, background: bg, color: fg }, icon ? i + ' ' + l : l);
+  const [l, i, bg, fg] = (Object.hasOwn(TAG, t) && TAG[t]) || [String(t).toUpperCase(), '', '#2a2a33', '#f1efe9'];
+  return h('div', { ...st, gap: 8, background: bg, color: fg }, icon && i ? img(`data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="${fg}" d="${i}"/></svg>`).toString('base64')}`, { width: 20, height: 20 }) : null, l);
 }
 
 // Desenul (1200×630) – același stil ca site-ul
