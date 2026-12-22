@@ -2,7 +2,7 @@
 // Omul alege ce intră pe card: statistici, vitrina de insigne, favorite, tier S, ascultate recent.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { h, img, avatarData, LOGO, CHECK, TAG } from './_card.js';
+import { h, img, avatarData, LOGO, CHECK, tagPill } from './_card.js';
 
 // insignele fixe (aceleași ca în app.js): id -> [icon, titlu, raritate]
 const BADGES = {"first": ["🎧", "Primul disc", 1], "p10": ["💿", "Colecționar", 1], "p25": ["📀", "Raft plin", 2], "p50": ["🗄️", "Arhivar", 2], "p100": ["🏛️", "Muzeu", 3], "p250": ["🌌", "Biblioteca din Alexandria", 4], "h10": ["⏱️", "10 ore", 1], "h24": ["🌙", "O zi întreagă", 2], "h50": ["🔋", "Maratonist", 3], "h100": ["🌍", "Turneu mondial", 4], "perf1": ["💯", "Fără skip", 1], "perf5": ["✨", "Gust impecabil", 3], "critic": ["🧊", "Critic dur", 2], "tier10": ["🏆", "Tier master", 2], "tierS": ["👑", "Doar legende", 2], "sf50": ["🎯", "Vânător de single-uri", 2], "sf200": ["📻", "Radio ambulant", 3], "sf500": ["🛰️", "Antena satelit", 4], "old": ["🦕", "Arheolog", 2], "fresh": ["📅", "La zi", 2], "tour": ["🧳", "Turistul", 3], "pick3": ["🎲", "Lasă soarta", 1], "vs": ["⚔️", "Duelist", 1], "bl10": ["👂", "Ureche fină", 1], "bl50": ["🎼", "Shazam uman", 2], "st5": ["🔥", "În formă", 2], "st10": ["☄️", "De neoprit", 3], "bl6k": ["🧠", "Enciclopedie", 4], "night": ["🦉", "Bufnița", 2], "binge": ["🍿", "Binge", 2], "loyal": ["🫡", "Fan devotat", 3]};
@@ -117,7 +117,7 @@ export async function shareTree(p, fmt, inc, lang) {
           h('div', { fontFamily: 'Anton', fontSize: big, lineHeight: 1, textTransform: 'uppercase', display: 'flex' }, name),
           p.verified ? img(CHECK, { width: big * .5, height: big * .5, marginLeft: 14 }) : null),
         h('div', { fontSize: 34, fontWeight: 800, color: ac, marginTop: 10, display: 'flex' }, '@' + p.username),
-        (p.tags || []).length ? h('div', { display: 'flex', gap: 10, marginTop: 14 }, p.tags.map(t => { const [l, i, bg, fg] = TAG[t] || [String(t).toUpperCase(), '•', '#2a2a33', '#f1efe9']; return h('div', { display: 'flex', alignItems: 'center', gap: 8, padding: '6px 16px', borderRadius: 99, background: bg, color: fg, fontSize: 20, fontWeight: 800, letterSpacing: 2 }, i + ' ' + l); })) : null)),
+        (p.tags || []).length ? h('div', { display: 'flex', gap: 10, marginTop: 14 }, p.tags.map(t => tagPill(t, lang, true, '6px 16px'))) : null)),
     h('div', { display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: GAP * k, marginTop: story ? 70 : 42, flex: 1 }, S.map(sec)),
     h('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 24 },
       h('div', { fontSize: 26, fontWeight: 800, color: ac, display: 'flex' }, `ladacudiscografii.com/u/${p.username}`),

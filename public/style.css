@@ -501,6 +501,7 @@ kbd{font:700 11px var(--ui);padding:2px 6px;border-radius:5px;border:1px solid #
 :root[data-theme=light] kbd{background:#fff;border-color:#ccc;color:#444}
 :root[data-theme=light] .ovl{background:#0005}
 :root[data-theme=light] .ovl.mg{background:#0002}
+:root[data-theme=light] .ovl.onb{--bg:#0b0b0d;--bg2:#121216;--card:#17171c;--card2:#1e1e25;--line:#2a2a33;--tx:#f1efe9;--mut:#9a98a3;--dim:#6b6974;--w03:#ffffff08;--w05:#ffffff0d;--w08:#ffffff14;--w10:#ffffff1a;--panel:#0007;--inp:#0009;--surf:#141418;color:var(--tx);background:radial-gradient(900px 500px at 50% 0,color-mix(in srgb,var(--ac) 22%,transparent),transparent),#07070ad9} /* fereastra de cont e închisă la culoare și pe tema deschisă */
 :root[data-theme=light] .tg:not(.on) .sw{background:#ccc}
 :root[data-theme=light] .hb span:first-child{filter:brightness(.8)}
 :root[data-theme=light] .mt2 b,:root[data-theme=light] .vn,:root[data-theme=light] .bsn:not(.off){filter:brightness(.82) saturate(1.2)}
@@ -885,6 +886,10 @@ body[data-page=home] .kpis{margin-bottom:0}
 .atabs button{padding:8px 16px;font-size:13.5px}
 .gbtn{width:100%;justify-content:center;gap:10px;height:46px;background:#fff;color:#1f1f1f;border-color:#fff;font-weight:800}
 .gbtn:hover{background:#f1f1f1}
+.inapp{text-align:left;padding:13px 15px;border-radius:14px;background:var(--w08);border:1px solid var(--w10)}
+.inapp b{font:800 14.5px/1.3 var(--ui)}
+.ob.auth .inapp p{font-size:13.5px;line-height:1.45;margin:4px 0 11px}
+.inapp div{display:flex;flex-wrap:wrap;gap:8px}
 .or{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--mut);font-size:12.5px;font-weight:700}
 .or:before,.or:after{content:"";flex:1;height:1px;background:var(--w10)}
 .aform{display:flex;flex-direction:column;gap:10px}
@@ -902,6 +907,7 @@ body[data-page=home] .kpis{margin-bottom:0}
 .syl{display:flex;align-items:center;gap:10px;padding:6px 12px 10px;color:var(--mut);font-size:12.5px;font-weight:700}
 .syl .sy{position:static;box-shadow:none}
 :root[data-theme=light] .amsg.err{color:#a3182b}:root[data-theme=light] .amsg.ok{color:#1d6b2a}
+:root[data-theme=light] .onb .amsg.err{color:#ff9aa6}:root[data-theme=light] .onb .amsg.ok{color:#9be8a6}
 .aform .obi{padding:0 14px}
 
 /* bloc static pentru SEO, inlocuit de aplicatie la pornire */
@@ -1157,6 +1163,10 @@ h2.sec .more{font:700 13px var(--ui);text-transform:none;color:var(--ac);margin-
 .ptag i{font-style:normal}
 .ptag.t-founder{color:#1a1200;background:linear-gradient(135deg,#ffe58a,#f5b83d 55%,#ffd76a);border-color:#ffe9a8;box-shadow:0 0 22px -6px #ffc94a}
 .ftag{font:800 9.5px var(--ui);letter-spacing:1px;text-transform:uppercase;color:#1a1200;background:linear-gradient(135deg,#ffe58a,#f5b83d);padding:2px 6px;border-radius:99px;vertical-align:2px;font-style:normal}
+.ptag.t-cur{color:color-mix(in srgb,var(--c) 78%,#fff);background:linear-gradient(120deg,color-mix(in srgb,var(--c) 30%,#0b0b0d),#0b0b0d 75%);border-color:color-mix(in srgb,var(--c) 65%,#0b0b0d);box-shadow:0 0 22px -7px var(--c);text-decoration:none}
+.ptag.t-cur i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#0b0b0d 0 9%,var(--c) 11% 40%,#25252d 43% 60%,#121217 62% 78%,#2c2c35 80%);transition:transform .8s var(--ease)}
+.ptag.t-cur:hover i{transform:rotate(360deg) scale(1.15)}
+.ftag.f-cur{color:color-mix(in srgb,var(--c) 78%,#fff);background:#0b0b0d;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 65%,#0b0b0d)}
 .pfv{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#3ea6ff 12%,var(--card));margin-bottom:16px;font-size:13px}
 
 /* distribuie profilul */

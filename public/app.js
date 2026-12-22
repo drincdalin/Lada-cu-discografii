@@ -1468,6 +1468,10 @@ function backSave() { try { localStorage.setItem('lada-back', JSON.stringify({ h
 function backGo() { try { const b = JSON.parse(localStorage.getItem('lada-back') || 'null'); localStorage.removeItem('lada-back'); if (b && Date.now() - b.t < 7200000 && b.h && b.h !== location.hash && b.h !== '#/') location.hash = b.h; } catch (e) {} }
 
 /* ---------- onboarding & profil ---------- */
+// Browserul din Instagram, TikTok, Facebook etc.: Google refuză logarea acolo (403 disallowed_useragent), deci trimitem omul în browserul lui sau la email.
+const INAPP = (u => { const m = [['Instagram', /Instagram/], ['TikTok', /musical_ly|Bytedance|TikTok/i], ['Facebook', /FBAN|FBAV|FB_IAB/], ['LinkedIn', /LinkedInApp/], ['Snapchat', /Snapchat/], ['X', /Twitter for|TwitterAndroid/]].find(([, r]) => r.test(u)); return m ? m[0] : /Android.*; wv\)/.test(u) ? _t('aplicația asta') : ''; })(navigator.userAgent);
+const ANDROID = /Android/.test(navigator.userAgent);
+const inappBox = () => { const l = location.origin + location.pathname; return `<div class="inapp"><b>${esc(_t('Google nu te lasă să intri din {a}', { a: INAPP }))}</b><p>${ANDROID ? _t('Deschide site-ul în browserul tău, sau folosește emailul, care merge și aici.') : _t('Apasă pe meniul ··· și alege „Deschide în browser”, sau folosește emailul, care merge și aici.')}</p><div>${ANDROID ? `<a class="btn sm pri" href="intent://${location.host}${location.pathname}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(l)};end">${_t('Deschide în browser')}</a>` : ''}<button class="btn sm" type="button" data-ob="copy">${_t('Copiază linkul')}</button></div></div>`; };
 function onboarding(mode, why) {
   mode = mode || 'in';
   if (why !== undefined) onboarding.why = why; else if (!$('.onb', layer)) onboarding.why = '';
@@ -1480,7 +1484,7 @@ function onboarding(mode, why) {
     <h1>Lada cu<br><em>discografii</em></h1>
     <p>${_t('Trackerul tău pentru discografiile a {n} artiști de hip-hop, rap și trap. Fără note publice și fără review-uri, deci nimeni nu te judecă pentru ce asculți. Progresul tău stă în cont, pe orice dispozitiv.', { n: L.artists.length })}</p>
     ${SB ? `<div class="seg atabs"><button data-am="in" class="${mode === 'in' ? 'on' : ''}">${_t('Intră în cont')}</button><button data-am="up" class="${mode === 'up' ? 'on' : ''}">${_t('Cont nou')}</button></div>
-    <button class="btn gbtn" data-ob="google">${G} ${_t('Continuă cu Google')}</button>
+    ${INAPP ? inappBox() : `<button class="btn gbtn" data-ob="google">${G} ${_t('Continuă cu Google')}</button>`}
     <div class="or"><span>${_t('sau cu email')}</span></div>
     <form class="aform" autocomplete="on">
       ${mode === 'up' ? `<input class="obi" name="name" placeholder="${_t('Cum să-ți spunem?')}" maxlength="24" autocomplete="nickname" required>` : ''}
@@ -1499,6 +1503,7 @@ function onboarding(mode, why) {
   o.addEventListener('click', async e => {
     if (e.target.closest('[data-obx]')) return closeLayer();
     const am = e.target.closest('[data-am]'); if (am) { e.preventDefault(); return onboarding(am.dataset.am); }
+    if (e.target.closest('[data-ob="copy"]')) { const l = location.origin + location.pathname; try { await navigator.clipboard.writeText(l); toast(_t('Link copiat')); } catch (err) { prompt(_t('Copiază link-ul:'), l); } return; }
     if (e.target.closest('[data-ob="google"]')) {
       const { error } = await SB.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
       if (error) msg(error.message.includes('provider is not enabled') ? _t('Login-ul cu Google nu e activat încă în Supabase.') : error.message);
@@ -1607,7 +1612,10 @@ const PLV = [['public', _t('Public')], ['friends', _t('Prieteni')], ['private', 
 const RESERVED = new Set(['admin', 'admini', 'root', 'lada', 'discografie', 'discografii', 'api', 'u', 'null', 'undefined', 'support', 'help', 'login', 'settings', 'setari', 'profil']);
 const VCHK = `<svg class="vchk" viewBox="0 0 24 24" aria-label="${_t('Verificat')}"><title>${_t('Email verificat')}</title><path d="M12 2l2.4 1.8 3-.2 1 2.8 2.6 1.6-.7 2.9L21.5 12l-1.2 2.7.7 2.9-2.6 1.6-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8L3 16l.7-2.9L2.5 12l1.2-2.7L3 6.4l2.6-1.6 1-2.8 3 .2z"/><path d="m8 12.2 2.7 2.7L16.2 9.4" class="ck"/></svg>`;
 const TAGL = { founder: ['Founder', '✦'], og: ['OG', '★'], mod: ['Moderator', '⚑'] };
-const tagsHtml = t => (t || []).length ? `<span class="ptags">${t.map(x => { const [l, i] = TAGL[x] || [x, '•']; return `<span class="ptag t-${esc(x)}"><i>${i}</i>${esc(l)}</span>`; }).join('')}</span>` : '';
+// Curator de artist: tag-ul „cur-<cheia artistului>” (ex. cur-yeat), pentru cine ajută la verificarea unei discografii. Îl dă doar adminul, din Supabase.
+const curA = x => { const k = String(x).startsWith('cur-') ? String(x).slice(4) : ''; return k && Object.prototype.hasOwnProperty.call(A, k) ? A[k] : null; };
+const curHtml = (a, cls) => `<a class="${cls}" href="#/a/${esc(a.key)}" style="--c:${a.color}" title="${esc(_t('A ajutat la verificarea discografiei {a}', { a: a.name }))}"><i></i>${esc(_t('Curator {a}', { a: a.name }))}</a>`;
+const tagsHtml = t => (t || []).length ? `<span class="ptags">${t.map(x => { const ca = curA(x); if (ca) return curHtml(ca, 'ptag t-cur'); const [l, i] = TAGL[x] || [x, '•']; return `<span class="ptag t-${esc(x)}"><i>${i}</i>${esc(l)}</span>`; }).join('')}</span>` : '';
 const profLink = u => `${location.origin}/u/${u}${LANG === 'en' ? '?l=en' : ''}`; // ?l=en: previzualizarea și pagina se deschid în engleză
 const profShow = u => `${location.host}/u/${u}`;
 function avHtml(name, url, cls = '') {
@@ -1958,7 +1966,7 @@ function frBtns(rel, id, u, sm = 'sm') {
   return `<button class="btn ${sm} pri" data-fa="add" ${d}>${_t('+ Adaugă prieten')}</button>`;
 }
 function frRow(f, btns = true) {
-  return `<div class="frw"><a href="#/u/${esc(f.username)}" class="frp">${avHtml(f.name, f.avatar)}<span><b>${esc(f.name)}${f.verified ? VCHK : ''}${(f.tags || []).includes('founder') ? ' <em class="ftag">Founder</em>' : ''}</b><small>@${esc(f.username)}</small></span></a>${btns ? `<div class="frb">${frBtns(f.rel, f.id, f.username)}</div>` : ''}</div>`;
+  return `<div class="frw"><a href="#/u/${esc(f.username)}" class="frp">${avHtml(f.name, f.avatar)}<span><b>${esc(f.name)}${f.verified ? VCHK : ''}${(f.tags || []).includes('founder') ? ' <em class="ftag">Founder</em>' : ''}${(f.tags || []).map(curA).filter(Boolean).slice(0, 1).map(a => ` <em class="ftag f-cur" style="--c:${a.color}">${esc(_t('Curator {a}', { a: a.name }))}</em>`).join('')}</b><small>@${esc(f.username)}</small></span></a>${btns ? `<div class="frb">${frBtns(f.rel, f.id, f.username)}</div>` : ''}</div>`;
 }
 async function renderFriends() {
   feedN = 5;
