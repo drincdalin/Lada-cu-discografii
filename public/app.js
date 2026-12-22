@@ -1749,7 +1749,7 @@ function openProfileEdit(first) {
       const m = String(err.message || err);
       const lim = m.match(/USERNAME_LIMIT:(\d{4}-\d\d-\d\d)/);
       if (lim) { msg(_t('Username-ul se poate schimba o dată la 30 de zile. Următoarea dată: {d}.', { d: fmtDate(lim[1]) })); btn.disabled = false; return; }
-      msg(/duplicate|unique/i.test(m) ? _t('Username-ul e luat. Alege altul.') : /mime|type/i.test(m) ? _t('Formatul pozei nu e acceptat.') : /size|large/i.test(m) ? _t('Poza e prea mare.') : _t('Nu s-a putut salva: {e}', { e: m }));
+      msg(/profiles_nume_ok/.test(m) ? _t('Numele, username-ul sau descrierea conține un cuvânt interzis. Alege altceva.') : /duplicate|unique/i.test(m) ? _t('Username-ul e luat. Alege altul.') : /mime|type/i.test(m) ? _t('Formatul pozei nu e acceptat.') : /size|large/i.test(m) ? _t('Poza e prea mare.') : _t('Nu s-a putut salva: {e}', { e: m }));
     }
     btn.disabled = false;
   };
@@ -1966,7 +1966,8 @@ function frBtns(rel, id, u, sm = 'sm') {
   return `<button class="btn ${sm} pri" data-fa="add" ${d}>${_t('+ Adaugă prieten')}</button>`;
 }
 function frRow(f, btns = true) {
-  return `<div class="frw"><a href="#/u/${esc(f.username)}" class="frp">${avHtml(f.name, f.avatar)}<span><b>${esc(f.name)}${f.verified ? VCHK : ''}${(f.tags || []).includes('founder') ? ' <em class="ftag">Founder</em>' : ''}${(f.tags || []).map(curA).filter(Boolean).slice(0, 1).map(a => ` <em class="ftag f-cur" style="--c:${a.color}">${esc(_t('Curator {a}', { a: a.name }))}</em>`).join('')}</b><small>@${esc(f.username)}</small></span></a>${btns ? `<div class="frb">${frBtns(f.rel, f.id, f.username)}</div>` : ''}</div>`;
+  const tg = ((f.tags || []).includes('founder') ? '<em class="ftag">Founder</em>' : '') + (f.tags || []).map(curA).filter(Boolean).slice(0, 1).map(a => `<em class="ftag f-cur" style="--c:${a.color}">${esc(_t('Curator {a}', { a: a.name }))}</em>`).join('');
+  return `<div class="frw"><a href="#/u/${esc(f.username)}" class="frp">${avHtml(f.name, f.avatar)}<span><b><span class="nm">${esc(f.name)}</span>${f.verified ? VCHK : ''}</b><small>@${esc(f.username)}</small>${tg ? `<span class="frt">${tg}</span>` : ''}</span></a>${btns ? `<div class="frb">${frBtns(f.rel, f.id, f.username)}</div>` : ''}</div>`;
 }
 async function renderFriends() {
   feedN = 5;

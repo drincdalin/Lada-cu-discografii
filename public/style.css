@@ -1097,17 +1097,20 @@ body[data-page=home] .kpis{margin-bottom:0}
 .frl{display:flex;flex-direction:column;gap:8px}
 .frl.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .frw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--w05)}
-.frp{display:flex;align-items:center;gap:12px;min-width:0}
+.frp{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.frp>span:last-child{min-width:0;flex:1}
+.frp small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .frp .av{width:44px;height:44px;font-size:22px}
-.frp b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frp small{color:var(--mut);font-size:12.5px}
+.frp b{display:flex;align-items:center;gap:5px;font-size:15px;white-space:nowrap}.frp b>*{flex:none}.frp b .nm{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.frp b .vchk{margin-left:0}
+.frt{display:flex;gap:5px;margin-top:5px;min-width:0}.frt .ftag{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frp small{color:var(--mut);font-size:12.5px}
 .frb{display:flex;gap:6px;flex:none}
 .frok span:after{content:""}
-.frok:hover span{display:none}.frok:hover:after{content:"Șterge prietenul";color:#ff7a8a}
+.frok:hover span{display:none}.frok:hover:after{content:"Șterge prietenul";color:#ff7a8a}:root[lang=en] .frok:hover:after{content:"Remove friend"}
 .psince a{color:var(--tx);font-weight:700}
 @media (max-width:760px){
   .frs{padding-top:18px}
   .frw{flex-wrap:wrap}.frb{width:100%}.frb .btn{flex:1;justify-content:center}
-  .frok:hover span{display:inline}.frok:hover:after{content:""}
+  .frok:hover span{display:inline}.frok:hover:after,:root[lang=en] .frok:hover:after{content:""}
 }
 
 /* ---------- feed și clasament ---------- */
